@@ -1,5 +1,7 @@
 #include "core/win.h"
 
+#include <algorithm>
+#include <cstdarg>
 #include <cstdio>
 
 namespace dm {
@@ -18,6 +20,15 @@ std::wstring to_wide(std::string_view s) {
     std::wstring w(n, L'\0');
     MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), w.data(), n);
     return w;
+}
+
+std::string strprintf(const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    char buf[512];
+    const int n = vsnprintf(buf, sizeof buf, fmt, args);
+    va_end(args);
+    return n < 0 ? std::string() : std::string(buf, std::min<size_t>(static_cast<size_t>(n), sizeof buf - 1));
 }
 
 std::string hr_string(HRESULT hr) {

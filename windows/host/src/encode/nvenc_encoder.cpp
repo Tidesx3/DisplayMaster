@@ -1,58 +1,104 @@
 // NVIDIA NVENC via nvEncodeAPI64.dll (loaded at runtime; ships with the driver).
+//
+// Compiled twice: here against the current SDK header (third_party/nvenc), and from
+// nvenc_encoder_compat.cpp (DM_NVENC_COMPAT) against SDK 11.1 (third_party/nvenc/v11) for
+// drivers that don't support the current API. A driver accepts programs built for its API
+// version or older, so the choice only depends on the driver (see create_nvenc_encoder).
 #include <windows.h>
 
+#include <algorithm>
 #include <unordered_map>
+#include <utility>
+#include <vector>
 
 #include "core/log.h"
 #include "core/win.h"
 #include "encode/encoder.h"
+
+#ifdef DM_NVENC_COMPAT
+#include "v11/nvEncodeAPI.h"
+#define DM_NVENC_FACTORY create_nvenc_compat_encoder
+#define DM_NVENC_NAME "NVENC (compatibility)"
+static_assert(dm::nvenc_api(NVENCAPI_MAJOR_VERSION, NVENCAPI_MINOR_VERSION) == dm::kNvencCompatApi);
+#else
 #include "nvEncodeAPI.h"
+#define DM_NVENC_FACTORY create_nvenc_current_encoder
+#define DM_NVENC_NAME "NVENC"
+static_assert(dm::nvenc_api(NVENCAPI_MAJOR_VERSION, NVENCAPI_MINOR_VERSION) == dm::kNvencCurrentApi);
+#endif
+
+// AV1 encoding arrived with SDK 12.0 (and Ada GPUs).
+#define DM_NVENC_AV1 (NVENCAPI_MAJOR_VERSION >= 12)
 
 namespace dm {
 namespace {
 
+#if NVENCAPI_MAJOR_VERSION < 12
+// SDK 11 takes plain ITU-T H.273 numbers here; later SDKs name them.
+constexpr uint32_t NV_ENC_VUI_VIDEO_FORMAT_UNSPECIFIED = 5;
+constexpr uint32_t NV_ENC_VUI_COLOR_PRIMARIES_BT709 = 1;
+constexpr uint32_t NV_ENC_VUI_TRANSFER_CHARACTERISTIC_BT709 = 1;
+constexpr uint32_t NV_ENC_VUI_MATRIX_COEFFS_BT709 = 1;
+#endif
+
 class NvencEncoder final : public IEncoder {
 public:
     ~NvencEncoder() override { shutdown(); }
-    const char* name() const override { return "NVENC"; }
+    const char* name() const override { return DM_NVENC_NAME; }
 
-    bool init(ID3D11Device* device, const EncoderConfig& cfg) override {
+    InitResult init(ID3D11Device* device, const EncoderConfig& cfg) override {
         cfg_ = cfg;
         lib_ = LoadLibraryW(L"nvEncodeAPI64.dll");
-        if (!lib_) return false;
+        if (!lib_) return unsupported("no_encoder", "no NVIDIA driver with NVENC (nvEncodeAPI64.dll not found)");
         using CreateFn = NVENCSTATUS(NVENCAPI*)(NV_ENCODE_API_FUNCTION_LIST*);
         using MaxVerFn = NVENCSTATUS(NVENCAPI*)(uint32_t*);
         auto create = reinterpret_cast<CreateFn>(GetProcAddress(lib_, "NvEncodeAPICreateInstance"));
         auto max_ver = reinterpret_cast<MaxVerFn>(GetProcAddress(lib_, "NvEncodeAPIGetMaxSupportedVersion"));
-        if (!create || !max_ver) return false;
+        if (!create || !max_ver) return unsupported("no_encoder", "nvEncodeAPI64.dll has no NVENC entry points");
 
         uint32_t driver_ver = 0;
         max_ver(&driver_ver);
-        const uint32_t needed = (NVENCAPI_MAJOR_VERSION << 4) | NVENCAPI_MINOR_VERSION;
+        const uint32_t needed = nvenc_api(NVENCAPI_MAJOR_VERSION, NVENCAPI_MINOR_VERSION);
         if (driver_ver < needed) {
-            DM_LOGW("NVENC: driver supports API %u.%u, need %u.%u - update the NVIDIA driver", driver_ver >> 4,
-                    driver_ver & 0xF, NVENCAPI_MAJOR_VERSION, NVENCAPI_MINOR_VERSION);
-            return false;
+            DM_LOGW("NVENC: driver supports API %u.%u, this build needs %u.%u", driver_ver >> 4, driver_ver & 0xF,
+                    NVENCAPI_MAJOR_VERSION, NVENCAPI_MINOR_VERSION);
+#ifdef DM_NVENC_COMPAT
+            const char* hint = " (NVIDIA driver 471.41 or newer)";
+#else
+            const char* hint = "";
+#endif
+            return unsupported("driver_too_old",
+                               strprintf("NVIDIA driver supports NVENC API %u.%u, %u.%u or newer is needed%s",
+                                         driver_ver >> 4, driver_ver & 0xF, NVENCAPI_MAJOR_VERSION,
+                                         NVENCAPI_MINOR_VERSION, hint));
         }
         nv_.version = NV_ENCODE_API_FUNCTION_LIST_VER;
-        if (create(&nv_) != NV_ENC_SUCCESS) return false;
+        if (const NVENCSTATUS st = create(&nv_); st != NV_ENC_SUCCESS)
+            return unsupported("no_encoder", strprintf("NvEncodeAPICreateInstance failed (%d)", st));
 
         NV_ENC_OPEN_ENCODE_SESSION_EX_PARAMS sp{};
         sp.version = NV_ENC_OPEN_ENCODE_SESSION_EX_PARAMS_VER;
         sp.deviceType = NV_ENC_DEVICE_TYPE_DIRECTX;
         sp.device = device;
         sp.apiVersion = NVENCAPI_VERSION;
-        if (nv_.nvEncOpenEncodeSessionEx(&sp, &enc_) != NV_ENC_SUCCESS) {
-            enc_ = nullptr;  // not an NVIDIA device
-            return false;
+        if (const NVENCSTATUS st = nv_.nvEncOpenEncodeSessionEx(&sp, &enc_); st != NV_ENC_SUCCESS) {
+            enc_ = nullptr;  // e.g. not an NVIDIA device, or every encoder session in use
+            if (st == NV_ENC_ERR_NO_ENCODE_DEVICE || st == NV_ENC_ERR_UNSUPPORTED_DEVICE)
+                return unsupported("no_encoder", strprintf("this GPU has no NVENC (error %d)", st));
+            DM_LOGD("NVENC: opening an encode session failed %d", st);
+            return InitResult::Failed;
         }
 
         GUID codec_guid;
         switch (cfg.codec) {
             case proto::Codec::H264: codec_guid = NV_ENC_CODEC_H264_GUID; break;
             case proto::Codec::HEVC: codec_guid = NV_ENC_CODEC_HEVC_GUID; break;
+#if DM_NVENC_AV1
             case proto::Codec::AV1: codec_guid = NV_ENC_CODEC_AV1_GUID; break;
-            default: return false;
+#else
+            case proto::Codec::AV1: return unsupported("no_encoder", "AV1 needs a current NVIDIA driver");
+#endif
+            default: return InitResult::Failed;
         }
 
         NV_ENC_PRESET_CONFIG preset{};
@@ -61,7 +107,10 @@ public:
         if (nv_.nvEncGetEncodePresetConfigEx(enc_, codec_guid, NV_ENC_PRESET_P1_GUID,
                                              NV_ENC_TUNING_INFO_ULTRA_LOW_LATENCY, &preset) != NV_ENC_SUCCESS) {
             DM_LOGW("NVENC: %s not supported", codec_name(cfg.codec));
-            return false;
+            // Only final if the GPU doesn't offer the codec at all (HEVC on Kepler, AV1 before Ada).
+            if (!offers_codec(codec_guid))
+                return unsupported("no_encoder", strprintf("NVENC on this GPU can't encode %s", codec_name(cfg.codec)));
+            return InitResult::Failed;
         }
         config_ = preset.presetCfg;
         // Reference frame invalidation (HEVC/AV1; H.264 decoders on Android cope badly with the
@@ -92,6 +141,7 @@ public:
                 set_vui(h.hevcVUIParameters);
                 break;
             }
+#if DM_NVENC_AV1
             case proto::Codec::AV1: {
                 auto& a = config_.encodeCodecConfig.av1Config;
                 a.idrPeriod = NVENC_INFINITE_GOPLENGTH;
@@ -104,6 +154,8 @@ public:
                 a.colorRange = 0;
                 break;
             }
+#endif
+            default: break;
         }
 
         init_params_ = {};
@@ -121,14 +173,14 @@ public:
         if (st != NV_ENC_SUCCESS) {
             DM_LOGW("NVENC: nvEncInitializeEncoder(%s %ux%u) failed %d", codec_name(cfg.codec), cfg.width,
                     cfg.height, st);
-            return false;
+            return InitResult::Failed;
         }
 
         NV_ENC_CREATE_BITSTREAM_BUFFER bb{};
         bb.version = NV_ENC_CREATE_BITSTREAM_BUFFER_VER;
-        if (nv_.nvEncCreateBitstreamBuffer(enc_, &bb) != NV_ENC_SUCCESS) return false;
+        if (nv_.nvEncCreateBitstreamBuffer(enc_, &bb) != NV_ENC_SUCCESS) return InitResult::Failed;
         bitstream_ = bb.bitstreamBuffer;
-        return true;
+        return InitResult::Ok;
     }
 
     bool encode(ID3D11Texture2D* nv12, bool force_keyframe, uint64_t frame_id, EncodedPacket& out) override {
@@ -193,6 +245,17 @@ public:
     }
 
 private:
+    // Does the GPU offer this codec at all? True when it can't be told.
+    bool offers_codec(const GUID& codec) {
+        uint32_t count = 0;
+        if (nv_.nvEncGetEncodeGUIDCount(enc_, &count) != NV_ENC_SUCCESS || count == 0) return true;
+        std::vector<GUID> guids(count);
+        if (nv_.nvEncGetEncodeGUIDs(enc_, guids.data(), count, &count) != NV_ENC_SUCCESS) return true;
+        for (uint32_t i = 0; i < count; ++i)
+            if (IsEqualGUID(guids[i], codec)) return true;
+        return false;
+    }
+
     void apply_rate_control(uint32_t kbps) {
         auto& rc = config_.rcParams;
         rc.rateControlMode = NV_ENC_PARAMS_RC_CBR;
@@ -261,6 +324,6 @@ private:
 
 }  // namespace
 
-std::unique_ptr<IEncoder> create_nvenc_encoder() { return std::make_unique<NvencEncoder>(); }
+std::unique_ptr<IEncoder> DM_NVENC_FACTORY() { return std::make_unique<NvencEncoder>(); }
 
 }  // namespace dm

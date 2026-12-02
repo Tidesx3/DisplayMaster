@@ -40,6 +40,13 @@ struct HostOptions {
     bool stream_from_cli = false;
     // Saved screen position for a device (by its device id); set by the Host.
     std::function<Placement(const std::string& device_id)> placement_for;
+    // Set by the Host. A session found no usable encoder on its GPU (`adapter_luid`)...
+    std::function<void(const std::string& device_name, const std::string& gpu, uint64_t adapter_luid,
+                       const EncoderProblem& problem)>
+        on_no_encoder;
+    // ...and when every GPU of this PC is known to have none, devices are turned away at once,
+    // before a virtual monitor is created.
+    std::function<std::optional<EncoderProblem>()> known_no_encoder;
     PressureCurve pen_curve;            // shaping applied to pen pressure
     // Moves PC windows onto the device's screen (set by the Host; null: no such feature).
     WindowMover* windows = nullptr;
@@ -109,7 +116,8 @@ private:
     bool log_input(const proto::RawMessage& m);
     // WindowListRequest / MoveWindow from the device.
     void handle_windows(const proto::RawMessage& m);
-    bool setup_pipeline(class VideoPipeline& pipe);
+    // False: video can't start (yet). `no_encoder`: and never will on this GPU (see pipe.problem()).
+    bool setup_pipeline(class VideoPipeline& pipe, bool& no_encoder);
     std::vector<proto::Codec> codec_order() const;
     proto::DisplayMode effective_mode(proto::DisplayMode requested) const;
     template <typename T>

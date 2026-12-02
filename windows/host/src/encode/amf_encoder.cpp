@@ -98,23 +98,30 @@ public:
     }
     const char* name() const override { return "AMF"; }
 
-    bool init(ID3D11Device* device, const EncoderConfig& cfg) override {
+    InitResult init(ID3D11Device* device, const EncoderConfig& cfg) override {
         cfg_ = cfg;
         switch (cfg.codec) {
             case proto::Codec::H264: p_ = &kAvc; break;
             case proto::Codec::HEVC: p_ = &kHevc; break;
             case proto::Codec::AV1: p_ = &kAv1; break;
-            default: return false;
+            default: return InitResult::Failed;
         }
         lib_ = LoadLibraryW(AMF_DLL_NAME);
-        if (!lib_) return false;
+        if (!lib_) return unsupported("no_encoder", "no AMD driver with AMF (amfrt64.dll not found)");
         auto init_fn = reinterpret_cast<AMFInit_Fn>(GetProcAddress(lib_, AMF_INIT_FUNCTION_NAME));
-        if (!init_fn || init_fn(AMF_FULL_VERSION, &factory_) != AMF_OK) return false;
-        if (factory_->CreateContext(&ctx_) != AMF_OK) return false;
-        if (ctx_->InitDX11(device, amf::AMF_DX11_1) != AMF_OK) return false;  // fails on non-AMD devices
-        if (factory_->CreateComponent(ctx_, p_->component, &enc_) != AMF_OK) {
-            DM_LOGW("AMF: %s not supported on this GPU", codec_name(cfg.codec));
-            return false;
+        if (!init_fn) return unsupported("no_encoder", "amfrt64.dll has no AMFInit");
+        if (const AMF_RESULT r = init_fn(AMF_FULL_VERSION, &factory_); r != AMF_OK)
+            return unsupported("no_encoder", strprintf("the AMD driver's AMF runtime refused to start (%d)", r));
+        if (factory_->CreateContext(&ctx_) != AMF_OK) return InitResult::Failed;
+        // Fails on non-AMD devices (create_encoder counts that as unsupported) and on a removed device.
+        if (ctx_->InitDX11(device, amf::AMF_DX11_1) != AMF_OK) return InitResult::Failed;
+        if (const AMF_RESULT r = factory_->CreateComponent(ctx_, p_->component, &enc_); r != AMF_OK) {
+            DM_LOGW("AMF: %s not supported on this GPU (%d)", codec_name(cfg.codec), r);
+            // Only final when the driver says the GPU has no such encoder (AV1 before RDNA 3, ...).
+            if (r == AMF_ENCODER_NOT_PRESENT || r == AMF_CODEC_NOT_SUPPORTED || r == AMF_NOT_SUPPORTED ||
+                r == AMF_NOT_FOUND)
+                return unsupported("no_encoder", strprintf("AMF on this GPU can't encode %s", codec_name(cfg.codec)));
+            return InitResult::Failed;
         }
 
         // Static properties (before Init).
@@ -155,9 +162,9 @@ public:
         const AMF_RESULT r = enc_->Init(amf::AMF_SURFACE_NV12, cfg.width, cfg.height);
         if (r != AMF_OK) {
             DM_LOGW("AMF: Init(%s %ux%u) failed %d", codec_name(cfg.codec), cfg.width, cfg.height, r);
-            return false;
+            return InitResult::Failed;
         }
-        return true;
+        return InitResult::Ok;
     }
 
     bool encode(ID3D11Texture2D* nv12, bool force_keyframe, uint64_t /*frame_id*/, EncodedPacket& out) override {

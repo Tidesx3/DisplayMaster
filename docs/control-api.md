@@ -48,3 +48,14 @@ Unknown commands return `{"ok":false,"error":"unknown command"}`.
 
 Sessions appear only after the handshake (and, for new Wi-Fi devices, approval) completed.
 Live numbers (`sent_fps`, `mbps`, `encode_ms`, `decode_ms`) update once per second.
+
+When a device couldn't get video because no encoder works on this PC's GPU, the status also has
+(until a device streams again; a new error gets a new `id`):
+
+```json
+"video_error": {"id": 1, "device": "Galaxy S23 FE", "gpu": "NVIDIA GeForce GT 730",
+                "code": "driver_too_old", "detail": "NVIDIA driver supports NVENC API 9.0, 11.1 or newer is needed (NVIDIA driver 471.41 or newer)"}
+```
+
+`code` is `driver_too_old` (NVIDIA driver older than NVENC API 11.1) or `no_encoder`; `detail` is
+English and technical.

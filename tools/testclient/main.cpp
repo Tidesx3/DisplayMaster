@@ -375,9 +375,11 @@ Result run_client(const Options& o, int index) {
                     if (auto p = proto::decode<proto::Pong>(msg.payload))
                         r.rtt_ms = (mono_us() - p->echo_time_us) / 1000.0;
                     break;
-                case proto::MsgType::Bye:
-                    r.error = "host said bye";
+                case proto::MsgType::Bye: {
+                    const auto bye = proto::decode<proto::Bye>(msg.payload);
+                    r.error = "host said bye: " + (bye ? bye->reason : std::string("?"));
                     break;
+                }
                 default: break;
             }
         }

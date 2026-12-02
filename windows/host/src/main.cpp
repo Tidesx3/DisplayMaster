@@ -7,6 +7,8 @@
 //     --mode extend|mirror      force a display mode (default: what the device asks for)
 //     --codec h264|hevc|av1     force a codec (default: best the device decodes)
 //     --encoder auto|nvenc|amf  force an encoder backend
+//               nvenc-compat    tests: the NVENC build for older drivers, even on a current one
+//               none            tests: no encoder at all (the "no encoder" path)
 //     --bitrate <kbps>          fixed bitrate (default: automatic)
 //     --fps <n>                 frame-rate cap (default 120)
 //     --scale <f>               virtual monitor resolution relative to the device (1.0)
@@ -111,7 +113,11 @@ int wmain(int argc, wchar_t** argv) {
             opts.stream_from_cli = true;
         } else if (a == "--encoder") {
             const auto v = next();
-            opts.backend = v == "nvenc" ? EncoderBackend::Nvenc : v == "amf" ? EncoderBackend::Amf : EncoderBackend::Auto;
+            opts.backend = v == "nvenc"          ? EncoderBackend::Nvenc
+                           : v == "amf"          ? EncoderBackend::Amf
+                           : v == "nvenc-compat" ? EncoderBackend::NvencCompat
+                           : v == "none"         ? EncoderBackend::None
+                                                 : EncoderBackend::Auto;
         } else if (a == "--bitrate") {
             opts.bitrate_kbps = static_cast<uint32_t>(std::stoul(next()));
             opts.stream_from_cli = true;

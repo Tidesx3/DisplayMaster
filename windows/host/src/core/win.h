@@ -15,6 +15,8 @@ using Microsoft::WRL::ComPtr;
 std::string to_utf8(std::wstring_view w);
 std::wstring to_wide(std::string_view s);
 std::string hr_string(HRESULT hr);
+// printf into a std::string.
+std::string strprintf(const char* fmt, ...);
 
 // Monotonic microseconds (QueryPerformanceCounter).
 uint64_t now_us();

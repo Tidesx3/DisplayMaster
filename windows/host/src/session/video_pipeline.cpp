@@ -1,5 +1,7 @@
 #include "session/video_pipeline.h"
 
+#include <dxgi.h>
+
 #include <algorithm>
 
 #include "core/log.h"
@@ -15,13 +17,30 @@ uint32_t VideoPipeline::auto_bitrate_kbps(uint32_t w, uint32_t h, uint32_t fps, 
     return static_cast<uint32_t>(std::clamp(kbps, 5000.0, usb ? 150000.0 : 60000.0));
 }
 
-bool VideoPipeline::init(const PipelineParams& p) {
+namespace {
+
+uint64_t luid_of(ID3D11Device* device) {
+    ComPtr<IDXGIDevice> dxgi;
+    ComPtr<IDXGIAdapter> adapter;
+    DXGI_ADAPTER_DESC desc{};
+    if (FAILED(device->QueryInterface(IID_PPV_ARGS(&dxgi))) || FAILED(dxgi->GetAdapter(&adapter)) ||
+        FAILED(adapter->GetDesc(&desc)))
+        return 0;
+    return (static_cast<uint64_t>(static_cast<uint32_t>(desc.AdapterLuid.HighPart)) << 32) | desc.AdapterLuid.LowPart;
+}
+
+}  // namespace
+
+VideoPipeline::Init VideoPipeline::init(const PipelineParams& p) {
     have_frame_ = false;
     encoder_.reset();
+    problem_ = {};
+    adapter_luid_ = 0;
     capture_ = SharedCapture::get(p.gdi_name);
-    if (!capture_) return false;
+    if (!capture_) return Init::Failed;
     seen_version_ = 0;  // take the newest frame the hub has
     ID3D11Device* device = capture_->device();
+    adapter_luid_ = luid_of(device);
 
     const uint32_t mon_w = capture_->width(), mon_h = capture_->height();
     video_w_ = (p.video_w ? p.video_w : mon_w) & ~1u;
@@ -35,12 +54,13 @@ bool VideoPipeline::init(const PipelineParams& p) {
         dest = {static_cast<int32_t>(content_.x * video_w_), static_cast<int32_t>(content_.y * video_h_),
                 static_cast<int32_t>(content_.w * video_w_), static_cast<int32_t>(content_.h * video_h_)};
     }
-    if (!converter_.init(device, mon_w, mon_h, video_w_, video_h_, dest)) return false;
+    if (!converter_.init(device, mon_w, mon_h, video_w_, video_h_, dest)) return Init::Failed;
     frame_ = converter_.create_input_texture();
     nv12_ = converter_.create_output_texture();
-    if (!frame_ || !nv12_) return false;
+    if (!frame_ || !nv12_) return Init::Failed;
     have_frame_ = p.blank_start;  // new textures are zero-filled: a valid, dark picture
 
+    std::vector<EncoderAttempt> attempts;
     for (auto c : p.codecs) {
         EncoderConfig cfg;
         cfg.codec = c;
@@ -48,14 +68,21 @@ bool VideoPipeline::init(const PipelineParams& p) {
         cfg.height = video_h_;
         cfg.fps = fps_;
         cfg.bitrate_kbps = p.bitrate_kbps ? p.bitrate_kbps : auto_bitrate_kbps(video_w_, video_h_, fps_, c, p.usb);
-        encoder_ = create_encoder(device, cfg, p.backend);
+        EncoderAttempt attempt;
+        encoder_ = create_encoder(device, cfg, p.backend, &attempt);
         if (encoder_) {
             codec_ = c;
             bitrate_kbps_ = cfg.bitrate_kbps;
-            return true;
+            return Init::Ok;
         }
+        attempts.push_back(std::move(attempt));
     }
-    return false;
+    const EncoderAttempt all = combine_attempts(attempts);
+    // A GPU in the middle of a reset fails every encoder: that's the retry path (the capture
+    // gets a new device), never "this PC has no encoder".
+    if (!all.permanent || device->GetDeviceRemovedReason() != S_OK) return Init::Failed;
+    problem_ = all.problem;
+    return Init::NoEncoder;
 }
 
 VideoPipeline::Step VideoPipeline::step(uint32_t timeout_ms, bool force_keyframe, bool force_frame, uint64_t frame_id,

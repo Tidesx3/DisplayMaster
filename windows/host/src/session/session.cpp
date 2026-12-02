@@ -12,6 +12,12 @@
 
 namespace dm {
 
+namespace {
+// Starts like the generic "Could not start video" Bye, which older device apps already show
+// (and don't retry); newer ones recognize the whole phrase.
+constexpr char kByeNoEncoder[] = "Could not start video: no video encoder on this PC";
+}  // namespace
+
 Session::Session(uint32_t id, std::unique_ptr<Connection> conn, const HostOptions& opts, VirtualDisplayManager& vdm,
                  ApprovalBroker& approvals, const noise::KeyPair& identity)
     : id_(id),
@@ -186,6 +192,9 @@ bool Session::handle_hello(const proto::Hello& h) {
         w.reason = "Protocol version mismatch - update the app on both devices";
     } else if (!h.geometry.width_px || !h.geometry.height_px) {
         w.reason = "Invalid display size";
+    } else if (const auto none = opts_.known_no_encoder ? opts_.known_no_encoder() : std::nullopt) {
+        // An earlier session found no encoder on any GPU of this PC: say so right away.
+        w.reason = std::string(kByeNoEncoder) + " (" + none->detail + ")";
     } else if (!usb_ && opts_.test_mode &&
                (!approvals_.is_trusted(device_key_) || (h.flags & proto::kHelloConfirmPairing))) {
         // Tests can't click Allow; the log line lets them check both sides computed the same code.
@@ -435,7 +444,8 @@ std::vector<proto::Codec> Session::codec_order() const {
     return order;
 }
 
-bool Session::setup_pipeline(VideoPipeline& pipe) {
+bool Session::setup_pipeline(VideoPipeline& pipe, bool& no_encoder) {
+    no_encoder = false;
     proto::DisplayGeometry geo;
     proto::ClientSettings settings;
     std::vector<proto::Codec> codecs;
@@ -485,7 +495,11 @@ bool Session::setup_pipeline(VideoPipeline& pipe) {
         return false;
     }
     p.gdi_name = mon->gdi_name;
-    if (!pipe.init(p)) return false;
+    const auto init = pipe.init(p);
+    if (init != VideoPipeline::Init::Ok) {
+        no_encoder = init == VideoPipeline::Init::NoEncoder;
+        return false;
+    }
 
     input_.set_target(mon->rect, pipe.content());
     proto::VideoConfig vc;
@@ -534,7 +548,18 @@ void Session::video_loop() {
 
     while (running_) {
         if (!ready || reconfigure_.exchange(false)) {
-            ready = setup_pipeline(pipe);
+            bool no_encoder = false;
+            ready = setup_pipeline(pipe, no_encoder);
+            if (!ready && no_encoder) {
+                // No GPU encoder for any codec, and retrying can't change that: end now, saying why.
+                const auto& problem = pipe.problem();
+                DM_LOGE("Session %u: no video encoder on %s - %s", id_, pipe.adapter_name().c_str(),
+                        problem.detail.c_str());
+                if (opts_.on_no_encoder) opts_.on_no_encoder(device_name(), pipe.adapter_name(), pipe.adapter_luid(), problem);
+                send(proto::Bye{std::string(kByeNoEncoder) + " (" + problem.detail + ")"});
+                conn_->close();
+                break;
+            }
             if (!ready) {
                 if (++failures > 20) {
                     send(proto::Bye{"Could not start video on this PC - see host log"});
