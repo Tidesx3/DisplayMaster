@@ -1,0 +1,80 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem!
+
+        **The log file helps most.** In the DisplayMaster app on the PC, open **Settings → Export logs**. It saves `DisplayMaster-logs-<date>.txt` on your desktop with your Windows version, graphics cards and drivers, monitors and the engine log. It contains device names and network addresses, but no keys and nothing from your screen. If the app won't open, run `DisplayMaster.exe --export-logs` from the install folder instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If you know how to make it happen again.
+      placeholder: |
+        1. Connect the tablet over USB
+        2. Switch to Extend
+        3. ...
+
+  - type: input
+    id: version
+    attributes:
+      label: DisplayMaster version
+      description: Shown in the PC app under Settings → About.
+      placeholder: "0.6.1"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Android device and Android version
+      placeholder: "Galaxy Tab S7+, Android 14"
+    validations:
+      required: true
+
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card(s)
+      description: Optional, the log has the details. Helps when looking through the issue list.
+      placeholder: "NVIDIA RTX 3060 / AMD Radeon 780M"
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      multiple: true
+      options:
+        - USB
+        - Wi-Fi
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Display mode
+      multiple: true
+      options:
+        - Extend
+        - Mirror
+        - Tablet
+        - It doesn't get that far
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log file
+      description: Drag the exported `DisplayMaster-logs-<date>.txt` into this box. If you can't export it (for example, installation failed), write why.
+    validations:
+      required: true
