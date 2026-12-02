@@ -9,18 +9,24 @@
 #     driver\                                                    virtual display driver (signed, MIT)
 #     setup\setup-helpers.ps1                                    used by the installer
 #
-# Usage: powershell -ExecutionPolicy Bypass -File tools\package.ps1 [-Version 0.1.0] [-SkipAndroid] [-Publish]
+# Usage: powershell -ExecutionPolicy Bypass -File tools\package.ps1 [-Version 0.1.0] [-SkipAndroid] [-Publish] [-Signing <dir>]
 #   -Publish  also creates GitHub release v<Version> with the installer (needs `gh auth login`).
 #             Installed apps find it through their update check (Services\UpdateService.cs).
+#   -Signing  folder with the Android signing keys (default %USERPROFILE%\DisplayMaster-signing,
+#             see docs\android-signing.md). Without it, use -SkipAndroid.
 param(
     [string] $Out = (Join-Path $PSScriptRoot '..\dist\DisplayMaster'),
     [string] $Version = '0.1.0',
     [switch] $SkipAndroid,
-    [switch] $Publish
+    [switch] $Publish,
+    [string] $Signing = (Join-Path $env:USERPROFILE 'DisplayMaster-signing')
 )
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 Set-Location $root  # CMake presets are resolved from the working directory
+if (-not $SkipAndroid -and -not (Test-Path (Join-Path $Signing 'signing.properties'))) {
+    throw "No Android signing keys in $Signing - see docs\android-signing.md, or use -SkipAndroid"
+}
 
 # Virtual Display Driver release bundled in the installer (pinned + verified).
 $VddUrl = 'https://github.com/VirtualDrivers/Virtual-Display-Driver/releases/download/25.7.23/VirtualDisplayDriver-x86.Driver.Only.zip'
@@ -100,7 +106,9 @@ if (-not $SkipAndroid) {
         if ($LASTEXITCODE) { throw 'android build failed' }
     } finally { Pop-Location }
     New-Item -ItemType Directory -Force "$Out\android" | Out-Null
-    Copy-Item "$root\android\app\build\outputs\apk\release\app-release.apk" "$Out\android\DisplayMaster.apk"
+    # With the project's keys, so installed apps accept it as an update (docs/android-signing.md).
+    & "$PSScriptRoot\sign_apk.ps1" -Apk "$root\android\app\build\outputs\apk\release\app-release.apk" `
+        -Out "$Out\android\DisplayMaster.apk" -Signing $Signing
 
     # Native code looks up Kotlin callbacks by name; one stripped by R8 crashes the app at launch.
     $jni = Select-String -Path "$root\android\app\src\main\cpp\jni_bridge.cpp" -Pattern 'GetMethodID\(cls, "(\w+)"' -AllMatches |
