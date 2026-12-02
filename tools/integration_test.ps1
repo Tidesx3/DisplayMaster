@@ -51,6 +51,18 @@ try {
         if ($r.Output -notmatch 'windows: (\d+) listed') { throw 'no window list' }
         if ($r.Output -notmatch 'pull last window: not extended') { throw 'a mirroring device must not move windows' }
     }
+    Check 'same device connects again: the older session ends, the new one streams' {
+        $outFile = Join-Path $env:TEMP 'dm-integration-first.txt'
+        $first = Start-Process $client -ArgumentList "--port $Port --clients 1 --seconds 8 --size 1280x800 --device-id same-phone" `
+            -PassThru -WindowStyle Hidden -RedirectStandardOutput $outFile
+        Start-Sleep -Seconds 3
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1280x800 --device-id same-phone"
+        $first.WaitForExit(15000) | Out-Null
+        $firstOut = Get-Content $outFile -Raw
+        Write-Host "first: $($firstOut.TrimEnd())"
+        if ($r.Code) { throw 'the new connection failed' }
+        if ($firstOut -notmatch 'Connected again from this device') { throw 'the older session was not ended' }
+    }
 } finally {
     Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
 }

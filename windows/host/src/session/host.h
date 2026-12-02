@@ -45,6 +45,8 @@ private:
     std::string status_json();
     // Screens of the devices that extend the desktop, in connection order.
     std::vector<RectI> device_screens();
+    // Ends the other sessions of `device_id` and waits (briefly) until they're gone.
+    void end_other_sessions(uint32_t keep_id, const std::string& device_id);
     // "No encoder" results (see HostOptions::on_no_encoder / known_no_encoder).
     void note_no_encoder(const std::string& device_name, const std::string& gpu, uint64_t adapter_luid,
                          const EncoderProblem& problem);

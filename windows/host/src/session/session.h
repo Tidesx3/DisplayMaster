@@ -40,6 +40,10 @@ struct HostOptions {
     bool stream_from_cli = false;
     // Saved screen position for a device (by its device id); set by the Host.
     std::function<Placement(const std::string& device_id)> placement_for;
+    // Set by the Host. A device was accepted: end its other sessions first (a phone that
+    // switched from Wi-Fi to USB must not get a second virtual monitor). Returns once they
+    // have released their monitors.
+    std::function<void(uint32_t session_id, const std::string& device_id)> claim_device;
     // Set by the Host. A session found no usable encoder on its GPU (`adapter_luid`)...
     std::function<void(const std::string& device_name, const std::string& gpu, uint64_t adapter_luid,
                        const EncoderProblem& problem)>

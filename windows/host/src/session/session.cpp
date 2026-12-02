@@ -218,6 +218,8 @@ bool Session::handle_hello(const proto::Hello& h) {
         return false;
     }
 
+    // Before this session takes a virtual monitor: end the device's older sessions.
+    if (opts_.claim_device && !h.device_id.empty()) opts_.claim_device(id_, h.device_id);
     {
         std::lock_guard lock(mu_);
         hello_ = h;

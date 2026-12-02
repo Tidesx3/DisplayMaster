@@ -2,6 +2,8 @@
 #include "transport/apk_server.h"
 
 #include <algorithm>
+#include <chrono>
+#include <thread>
 
 #include <winsock2.h>
 #include <iphlpapi.h>
@@ -130,9 +132,33 @@ Host::Host(const HostOptions& opts) : opts_(opts), vdm_(std::make_unique<MttVddP
     opts_.placement_for = [this](const std::string& device_id) {
         return placement_from_name(config_.get_string("place." + device_id, "right")).value_or(Placement::Right);
     };
+    opts_.claim_device = [this](uint32_t id, const std::string& device_id) { end_other_sessions(id, device_id); };
     opts_.on_no_encoder = [this](const std::string& device, const std::string& gpu, uint64_t luid,
                                  const EncoderProblem& problem) { note_no_encoder(device, gpu, luid, problem); };
     opts_.known_no_encoder = [this] { return known_no_encoder(); };
+}
+
+void Host::end_other_sessions(uint32_t keep_id, const std::string& device_id) {
+    std::vector<uint32_t> ending;
+    {
+        std::lock_guard lock(mu_);
+        for (const auto& [id, s] : sessions_) {
+            if (id == keep_id || s->finished() || s->device_id() != device_id) continue;
+            DM_LOGI("Session %u: same device connected again (session %u) - ending this one", id, keep_id);
+            s->kick("Connected again from this device");
+            ending.push_back(id);
+        }
+    }
+    // Until they released their virtual monitors, so the new session reuses the slot instead
+    // of reloading the driver with two. Bounded: a stuck session must not block this one.
+    for (int i = 0; i < 100 && !ending.empty(); ++i) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        std::lock_guard lock(mu_);
+        std::erase_if(ending, [&](uint32_t id) {
+            const auto it = sessions_.find(id);
+            return it == sessions_.end() || it->second->finished();
+        });
+    }
 }
 
 void Host::note_no_encoder(const std::string& device_name, const std::string& gpu, uint64_t adapter_luid,
