@@ -8,6 +8,8 @@
 //     --codec h264|hevc|av1     force a codec (default: best the device decodes)
 //     --encoder auto|nvenc|amf  force an encoder backend
 //               nvenc-compat    tests: the NVENC build for older drivers, even on a current one
+//               mf              the GPU's encoder through Windows Media Foundation (as for Intel)
+//               software        Windows' H.264 encoder on the CPU (the last resort)
 //               none            tests: no encoder at all (the "no encoder" path)
 //     --bitrate <kbps>          fixed bitrate (default: automatic)
 //     --fps <n>                 frame-rate cap (default 120)
@@ -116,6 +118,8 @@ int wmain(int argc, wchar_t** argv) {
             opts.backend = v == "nvenc"          ? EncoderBackend::Nvenc
                            : v == "amf"          ? EncoderBackend::Amf
                            : v == "nvenc-compat" ? EncoderBackend::NvencCompat
+                           : v == "mf"           ? EncoderBackend::MfHardware
+                           : v == "software"     ? EncoderBackend::Software
                            : v == "none"         ? EncoderBackend::None
                                                  : EncoderBackend::Auto;
         } else if (a == "--bitrate") {

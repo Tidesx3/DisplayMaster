@@ -122,7 +122,9 @@ int probe_encoders() {
         };
         const Probe probes[] = {{"NVENC", create_nvenc_encoder},
                                 {"NVENC-compat", create_nvenc_compat_encoder},
-                                {"AMF", create_amf_encoder}};
+                                {"AMF", create_amf_encoder},
+                                {"MF", create_mf_hardware_encoder},
+                                {"Software", create_software_encoder}};
         for (const auto& probe : probes) {
             for (auto codec : {proto::Codec::H264, proto::Codec::HEVC, proto::Codec::AV1}) {
                 const char* bname = probe.name;

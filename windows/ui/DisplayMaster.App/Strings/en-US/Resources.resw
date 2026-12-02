@@ -370,6 +370,9 @@
   <data name="Video_Encoder" xml:space="preserve">
     <value>{0} on {1}</value>
   </data>
+  <data name="Video_EncoderCpu" xml:space="preserve">
+    <value>Encoded on the processor (CPU): the graphics card has no video encoder DisplayMaster can use, so the picture is limited to about 1920 × 1200 at 60 Hz</value>
+  </data>
   <data name="Devices_None" xml:space="preserve">
     <value>No devices connected</value>
   </data>
@@ -462,7 +465,7 @@
     <comment>{0}: device name</comment>
   </data>
   <data name="VideoError_NoEncoder" xml:space="preserve">
-    <value>DisplayMaster encodes the video on the graphics card, and {0} has no video encoder it can use. It needs an NVIDIA or AMD Radeon graphics card. Details: {1}</value>
+    <value>Neither {0} nor Windows could encode the video. On a Windows N edition, install the Media Feature Pack (Settings › Apps › Optional features). Details: {1}</value>
     <comment>{0}: graphics card name; {1}: technical details in English</comment>
   </data>
   <data name="VideoError_DriverTooOld" xml:space="preserve">

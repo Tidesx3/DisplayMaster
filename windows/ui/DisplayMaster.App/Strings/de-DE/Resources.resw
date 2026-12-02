@@ -370,6 +370,9 @@
   <data name="Video_Encoder" xml:space="preserve">
     <value>{0} auf {1}</value>
   </data>
+  <data name="Video_EncoderCpu" xml:space="preserve">
+    <value>Kodiert vom Prozessor (CPU): Die Grafikkarte hat keinen Video-Encoder, den DisplayMaster nutzen kann, daher ist das Bild auf etwa 1920 × 1200 bei 60 Hz begrenzt</value>
+  </data>
   <data name="Devices_None" xml:space="preserve">
     <value>Keine Geräte verbunden</value>
   </data>
@@ -462,7 +465,7 @@
     <comment>{0}: device name</comment>
   </data>
   <data name="VideoError_NoEncoder" xml:space="preserve">
-    <value>DisplayMaster kodiert das Video auf der Grafikkarte, und {0} hat keinen Video-Encoder, den es nutzen kann. Nötig ist eine Grafikkarte von NVIDIA oder AMD Radeon. Details: {1}</value>
+    <value>Weder {0} noch Windows konnte das Video kodieren. Unter einer Windows-N-Edition installiere das Media Feature Pack (Einstellungen › Apps › Optionale Features). Details: {1}</value>
     <comment>{0}: graphics card name; {1}: technical details in English</comment>
   </data>
   <data name="VideoError_DriverTooOld" xml:space="preserve">

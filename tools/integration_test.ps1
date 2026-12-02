@@ -89,6 +89,44 @@ if (Test-Path "$env:WINDIR\System32\nvEncodeAPI64.dll") {
     Write-Host "`n--- NVENC compatibility build: skipped (no NVIDIA driver)" -ForegroundColor Yellow
 }
 
+# Windows' encoders, forced (Auto uses them only where NVENC/AMF can't run, e.g. Intel GPUs):
+# the GPU's encoder through Media Foundation, and the CPU, which also gets a smaller picture.
+$mlog = Join-Path $env:TEMP 'dm-integration-mf.log'
+Remove-Item $mlog -ErrorAction SilentlyContinue
+$engine = Start-Process $hostExe -ArgumentList "--port $Port --no-adb --no-input --test-frames --encoder mf --log `"$mlog`"" -PassThru -WindowStyle Hidden
+Start-Sleep -Seconds 2
+try {
+    foreach ($codec in 'hevc', 'h264') {
+        Check "GPU encoder through Windows (Media Foundation), $codec" {
+            $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1600x1000 --codec $codec"
+            if (Select-String -Path $mlog -Pattern 'no Windows hardware' -Quiet) { Write-Host 'skipped: no Media Foundation encoder for this GPU'; return }
+            if ($r.Code) { throw 'client failed' }
+            if (-not (Select-String -Path $mlog -Pattern 'via Media Foundation' -Quiet)) { throw 'not encoded through Media Foundation' }
+        }
+    }
+} finally {
+    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+}
+
+$clog = Join-Path $env:TEMP 'dm-integration-cpu.log'
+Remove-Item $clog -ErrorAction SilentlyContinue
+$engine = Start-Process $hostExe -ArgumentList "--port $Port --no-adb --no-input --test-frames --encoder software --log `"$clog`"" -PassThru -WindowStyle Hidden
+Start-Sleep -Seconds 2
+try {
+    Check 'CPU encoder: H.264 even when HEVC is preferred' {
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1280x800 --codec hevc"
+        if ($r.Code) { throw 'client failed' }
+        if ($r.Output -notmatch 'PASS\s+H\.264 1280x800') { throw 'expected H.264 at the full size' }
+    }
+    Check 'CPU encoder: a big screen is sent smaller, same shape' {
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 2800x1752 --codec h264"
+        if ($r.Code) { throw 'client failed' }
+        if ($r.Output -notmatch 'PASS\s+H\.264 1918x1200') { throw 'expected 1918x1200 (2800x1752 scaled to the CPU limit)' }
+    }
+} finally {
+    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+}
+
 # No encoder at all: the device is told why at once instead of after ~10 s of retries.
 $nlog = Join-Path $env:TEMP 'dm-integration-noenc.log'
 Remove-Item $nlog -ErrorAction SilentlyContinue
@@ -165,3 +203,4 @@ try {
 
 if ($failed) { Write-Host "`n$failed case(s) failed - engine logs: $log, $slog" -ForegroundColor Red; exit 1 }
 Write-Host "`nAll integration cases passed." -ForegroundColor Green
+exit 0  # not the last client's exit code (several cases expect a refusal)
