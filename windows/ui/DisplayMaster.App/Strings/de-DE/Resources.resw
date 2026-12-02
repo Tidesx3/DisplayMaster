@@ -457,4 +457,19 @@
   <data name="Export_Failed" xml:space="preserve">
     <value>Protokolle konnten nicht exportiert werden: {0}</value>
   </data>
+  <data name="VideoError_Title" xml:space="preserve">
+    <value>Video konnte auf {0} nicht starten</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="VideoError_NoEncoder" xml:space="preserve">
+    <value>DisplayMaster kodiert das Video auf der Grafikkarte, und {0} hat keinen Video-Encoder, den es nutzen kann. Nötig ist eine Grafikkarte von NVIDIA oder AMD Radeon. Details: {1}</value>
+    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+  </data>
+  <data name="VideoError_DriverTooOld" xml:space="preserve">
+    <value>Der NVIDIA-Treiber für {0} ist zu alt, um Video zu kodieren. Installiere den NVIDIA-Treiber 471.41 oder neuer. Gibt es für diese Grafikkarte keinen neueren Treiber, kann sie für DisplayMaster kein Video kodieren. Details: {1}</value>
+    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+  </data>
+  <data name="VideoError_ThisGpu" xml:space="preserve">
+    <value>die Grafikkarte dieses PCs</value>
+  </data>
 </root>

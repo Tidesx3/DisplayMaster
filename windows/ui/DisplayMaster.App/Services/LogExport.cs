@@ -27,7 +27,7 @@ public static class LogExport
         // host.old.log holds what came before host.log (the engine rotates it at 4 MB).
         var engine = ReadLines(Path.Combine(dir, "host.old.log")).Concat(ReadLines(Path.Combine(dir, "host.log")));
         Section(sb, $"Engine log (last {EngineLogLines} lines)", engine.TakeLast(EngineLogLines).DefaultIfEmpty("(empty)"));
-        Section(sb, "App crashes", ReadLines(Path.Combine(dir, "app-crash.log")).TakeLast(CrashLogLines).DefaultIfEmpty("(none)"));
+        Section(sb, "App crashes and handled errors", ReadLines(Path.Combine(dir, "app-crash.log")).TakeLast(CrashLogLines).DefaultIfEmpty("(none)"));
 
         var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
             $"DisplayMaster-logs-{DateTime.Now:yyyyMMdd-HHmmss}.txt");

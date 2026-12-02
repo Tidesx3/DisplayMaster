@@ -9,7 +9,14 @@ namespace DisplayMaster.Services;
 // Mirrors Host::status_json() in windows/host/src/session/host.cpp.
 public sealed record StatusResponse(
     bool Ok, string? Version, HostInfo? Host, List<SessionInfo>? Sessions,
-    List<PendingDevice>? Pending, List<TrustedDevice>? Trusted);
+    List<PendingDevice>? Pending, List<TrustedDevice>? Trusted, VideoError? VideoError = null);
+
+/// <summary>
+/// Video couldn't start on a device because the PC has no usable encoder (cleared once a device
+/// streams). <c>Code</c>: "driver_too_old" or "no_encoder"; <c>Detail</c>: English, technical.
+/// A new error gets a new <c>Id</c>.
+/// </summary>
+public sealed record VideoError(int Id, string Device, string Gpu, string Code, string Detail);
 
 /// <summary>A Wi-Fi device waiting for the user to allow it. <c>Code</c>: pairing code, also shown on the device.</summary>
 public sealed record PendingDevice(int Id, string Name, string Model, string Address, string? Code = null);
@@ -50,6 +57,8 @@ public sealed class HostClient : IDisposable
     };
 
     private readonly SemaphoreSlim _lock = new(1, 1);
+    // Cancelled by Dispose: requests still running end quietly instead of touching a disposed client.
+    private readonly CancellationTokenSource _disposed = new();
     private NamedPipeClientStream? _pipe;
     private DateTime _lastLaunchAttempt = DateTime.MinValue;
 
@@ -68,7 +77,13 @@ public sealed class HostClient : IDisposable
     public Task SetWifiAsync(bool enabled) =>
         RequestAsync($"{{\"cmd\":\"set_wifi\",\"enabled\":{(enabled ? "true" : "false")}}}");
 
-    public Task ShutdownHostAsync() => RequestAsync("{\"cmd\":\"shutdown\"}");
+    public Task ShutdownHostAsync()
+    {
+        // Asked to exit (quitting, or restarting elevated): a status poll in the meantime must
+        // not start it again.
+        _lastLaunchAttempt = DateTime.UtcNow;
+        return RequestAsync("{\"cmd\":\"shutdown\"}");
+    }
 
     public Task ApproveAsync(int id, bool allow, bool remember) =>
         RequestAsync($"{{\"cmd\":\"approve\",\"id\":{id},\"allow\":{Bool(allow)},\"remember\":{Bool(remember)}}}");
@@ -90,9 +105,19 @@ public sealed class HostClient : IDisposable
         RequestAsync(string.Create(System.Globalization.CultureInfo.InvariantCulture,
             $"{{\"cmd\":\"set_pen\",\"min\":{min:0.###},\"max\":{max:0.###},\"gamma\":{gamma:0.###}}}"));
 
-    private async Task<string?> RequestAsync(string request, CancellationToken ct = default)
+    private async Task<string?> RequestAsync(string request, CancellationToken cancel = default)
     {
-        await _lock.WaitAsync(ct);
+        if (_disposed.IsCancellationRequested) return null;
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancel, _disposed.Token);
+        var ct = linked.Token;
+        try
+        {
+            await _lock.WaitAsync(ct);
+        }
+        catch (OperationCanceledException)
+        {
+            return null;
+        }
         try
         {
             for (var attempt = 0; attempt < 2; attempt++)
@@ -115,6 +140,10 @@ public sealed class HostClient : IDisposable
         catch (OperationCanceledException)
         {
             return null;
+        }
+        catch (ObjectDisposedException)
+        {
+            return null;  // Dispose closed the pipe under this request
         }
         finally
         {
@@ -167,7 +196,7 @@ public sealed class HostClient : IDisposable
 
     private void TryLaunchHost()
     {
-        if (!LaunchEngine) return;
+        if (!LaunchEngine || _disposed.IsCancellationRequested) return;
         if (DateTime.UtcNow - _lastLaunchAttempt < TimeSpan.FromSeconds(10)) return;
         _lastLaunchAttempt = DateTime.UtcNow;
         if (Process.GetProcessesByName("DisplayMasterHost").Length > 0) return;
@@ -191,8 +220,11 @@ public sealed class HostClient : IDisposable
 
     public void Dispose()
     {
+        if (_disposed.IsCancellationRequested) return;
+        _disposed.Cancel();
         DropConnection();
-        _lock.Dispose();
+        // _lock stays: a request still unwinding releases it (disposing it under that request
+        // crashed the app on quit with ObjectDisposedException). It holds no handle to leak.
     }
 }
 

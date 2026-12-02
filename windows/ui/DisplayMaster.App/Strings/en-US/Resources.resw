@@ -457,4 +457,19 @@
   <data name="Export_Failed" xml:space="preserve">
     <value>Couldn't export the logs: {0}</value>
   </data>
+  <data name="VideoError_Title" xml:space="preserve">
+    <value>Video couldn't start on {0}</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="VideoError_NoEncoder" xml:space="preserve">
+    <value>DisplayMaster encodes the video on the graphics card, and {0} has no video encoder it can use. It needs an NVIDIA or AMD Radeon graphics card. Details: {1}</value>
+    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+  </data>
+  <data name="VideoError_DriverTooOld" xml:space="preserve">
+    <value>The NVIDIA driver for {0} is too old to encode video. Install NVIDIA driver 471.41 or newer. If there is no newer driver for this graphics card, it can't encode video for DisplayMaster. Details: {1}</value>
+    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+  </data>
+  <data name="VideoError_ThisGpu" xml:space="preserve">
+    <value>this PC's graphics card</value>
+  </data>
 </root>

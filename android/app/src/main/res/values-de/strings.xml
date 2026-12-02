@@ -70,6 +70,7 @@
     <string name="err_app_outdated">Aktualisiere die DisplayMaster-App auf diesem Gerät, um über WLAN zu verbinden</string>
     <string name="err_version">DisplayMaster-Versionen passen nicht zusammen – bitte auf beiden Geräten aktualisieren</string>
     <string name="err_no_video">Der PC konnte das Video nicht starten – siehe Protokoll auf dem PC</string>
+    <string name="err_no_encoder">Die Grafikkarte dieses PCs kann das Video nicht kodieren. Die DisplayMaster-App auf dem PC zeigt, warum.</string>
 
     <!-- Stream quick panel -->
     <string name="connected">Verbunden</string>

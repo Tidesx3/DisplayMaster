@@ -26,6 +26,7 @@ fun localizedMessage(message: String): String = when {
     message == "Disconnected from the PC" -> stringResource(R.string.err_kicked)
     message.startsWith("Update the DisplayMaster app") -> stringResource(R.string.err_app_outdated)
     message.startsWith("Protocol version mismatch") -> stringResource(R.string.err_version)
+    message.startsWith("Could not start video: no video encoder") -> stringResource(R.string.err_no_encoder)
     message.startsWith("Could not start video") -> stringResource(R.string.err_no_video)
     else -> message
 }

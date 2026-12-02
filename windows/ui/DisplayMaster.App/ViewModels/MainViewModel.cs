@@ -191,6 +191,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             _applyingHostState = false;
             SyncDevices(status?.Sessions ?? new List<SessionInfo>());
             SyncTrusted(status?.Trusted ?? new List<TrustedDevice>());
+            SyncVideoError(status?.VideoError);
             var pending = status?.Pending ?? new List<PendingDevice>();
             foreach (var p in pending)
                 if (_announcedApprovals.Add(p.Id)) ApprovalRequested?.Invoke(p);
@@ -199,6 +200,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 _announcedApprovals.Remove(gone);
                 ApprovalResolved?.Invoke(gone);
             }
+        }
+        catch (Exception e)
+        {
+            // Runs from a timer every second: one bad reply must not take the app down.
+            AppLog.Handled("Status poll", e);
         }
         finally
         {
@@ -230,6 +236,50 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
         _synced = true;
         DevicesChanged?.Invoke(Devices.Count);
+    }
+
+    // ---- Video that couldn't start (no usable encoder on this PC)
+
+    [ObservableProperty] public partial string VideoErrorTitle { get; set; } = "";
+    [ObservableProperty] public partial string VideoErrorText { get; set; } = "";
+    /// <summary>Shown on the Devices page; closing the banner hides that error (a new one shows again).</summary>
+    [ObservableProperty] public partial bool HasVideoError { get; set; }
+
+    /// <summary>A new video error (title, text), for a notification.</summary>
+    public event Action<string, string>? VideoErrorRaised;
+    private int _videoErrorId, _dismissedVideoErrorId;
+    private bool _syncingVideoError;
+
+    private void SyncVideoError(VideoError? error)
+    {
+        _syncingVideoError = true;
+        try
+        {
+            if (error is null)
+            {
+                HasVideoError = false;
+                return;
+            }
+            var gpu = string.IsNullOrEmpty(error.Gpu) ? Loc.S("VideoError_ThisGpu") : error.Gpu;
+            VideoErrorTitle = Loc.F("VideoError_Title", error.Device);
+            VideoErrorText = Loc.F(error.Code == "driver_too_old" ? "VideoError_DriverTooOld" : "VideoError_NoEncoder",
+                                   gpu, error.Detail);
+            HasVideoError = error.Id != _dismissedVideoErrorId;
+            if (error.Id != _videoErrorId)
+            {
+                _videoErrorId = error.Id;
+                VideoErrorRaised?.Invoke(VideoErrorTitle, VideoErrorText);
+            }
+        }
+        finally
+        {
+            _syncingVideoError = false;
+        }
+    }
+
+    partial void OnHasVideoErrorChanged(bool value)
+    {
+        if (!value && !_syncingVideoError) _dismissedVideoErrorId = _videoErrorId;  // the user closed it
     }
 
     private void SyncTrusted(List<TrustedDevice> trusted)
