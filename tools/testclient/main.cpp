@@ -10,6 +10,8 @@
 //   random (parity must repair most), --udp-blocked drops all (must fall back to TCP).
 //   --windows: also asks for the PC's window list and to pull the last used window here
 //   (run the engine with --no-input: it answers without moving anything).
+//   --device-id <id>: the device id in Hello (default testclient-<n>); two runs with the same
+//   id act like one phone connecting twice.
 //
 // Exit code 0 when every client passed.
 #include <winsock2.h>
@@ -50,6 +52,7 @@ struct Options {
     bool udp_blocked = false;
     bool rfi = true;  // announce recovery-frame support (like the app); --no-rfi: keyframes only
     bool windows = false;
+    std::string device_id;  // --device-id: the same for every client (default: one per client)
 };
 
 struct Result {
@@ -158,7 +161,7 @@ Result run_client(const Options& o, int index) {
     }
 
     proto::Hello hello;
-    hello.device_id = "testclient-" + std::to_string(index);
+    hello.device_id = o.device_id.empty() ? "testclient-" + std::to_string(index) : o.device_id;
     hello.device_name = "Test client " + std::to_string(index + 1);
     hello.model = "dm_testclient";
     hello.sdk_int = 34;
@@ -375,9 +378,11 @@ Result run_client(const Options& o, int index) {
                     if (auto p = proto::decode<proto::Pong>(msg.payload))
                         r.rtt_ms = (mono_us() - p->echo_time_us) / 1000.0;
                     break;
-                case proto::MsgType::Bye:
-                    r.error = "host said bye";
+                case proto::MsgType::Bye: {
+                    const auto bye = proto::decode<proto::Bye>(msg.payload);
+                    r.error = "host said bye: " + (bye ? bye->reason : std::string("?"));
                     break;
+                }
                 default: break;
             }
         }
@@ -438,6 +443,8 @@ int main(int argc, char** argv) {
             o.rfi = false;
         } else if (a == "--windows") {
             o.windows = true;
+        } else if (a == "--device-id") {
+            o.device_id = next();
         }
     }
     WSADATA wsa;

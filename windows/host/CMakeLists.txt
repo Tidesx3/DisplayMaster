@@ -11,6 +11,7 @@ add_library(dm_host_core STATIC
   src/capture/shared_capture.cpp
   src/encode/encoder_factory.cpp
   src/encode/nvenc_encoder.cpp
+  src/encode/nvenc_encoder_compat.cpp
   src/encode/amf_encoder.cpp
   src/transport/connection.cpp
   src/transport/adb.cpp
@@ -45,7 +46,7 @@ target_link_options(DisplayMasterHost PRIVATE /ENTRY:wmainCRTStartup)
 
 if(DM_BUILD_TESTS)
   add_executable(dm_host_tests tests/virtual_display_test.cpp tests/display_config_test.cpp tests/cursor_test.cpp tests/json_test.cpp tests/approval_test.cpp
-    tests/window_mover_test.cpp)
+    tests/window_mover_test.cpp tests/encoder_test.cpp)
   target_link_libraries(dm_host_tests PRIVATE dm_host_core GTest::gtest_main)
   include(GoogleTest)
   gtest_discover_tests(dm_host_tests)

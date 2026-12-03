@@ -51,6 +51,59 @@ try {
         if ($r.Output -notmatch 'windows: (\d+) listed') { throw 'no window list' }
         if ($r.Output -notmatch 'pull last window: not extended') { throw 'a mirroring device must not move windows' }
     }
+    Check 'same device connects again: the older session ends, the new one streams' {
+        $outFile = Join-Path $env:TEMP 'dm-integration-first.txt'
+        $first = Start-Process $client -ArgumentList "--port $Port --clients 1 --seconds 8 --size 1280x800 --device-id same-phone" `
+            -PassThru -WindowStyle Hidden -RedirectStandardOutput $outFile
+        Start-Sleep -Seconds 3
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1280x800 --device-id same-phone"
+        $first.WaitForExit(15000) | Out-Null
+        $firstOut = Get-Content $outFile -Raw
+        Write-Host "first: $($firstOut.TrimEnd())"
+        if ($r.Code) { throw 'the new connection failed' }
+        if ($firstOut -notmatch 'Connected again from this device') { throw 'the older session was not ended' }
+    }
+} finally {
+    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+}
+
+# ---------------------------------------------------------------- encoders
+# The NVENC build for older drivers, forced on this (current) driver: same picture, same checks.
+if (Test-Path "$env:WINDIR\System32\nvEncodeAPI64.dll") {
+    $clog = Join-Path $env:TEMP 'dm-integration-compat.log'
+    Remove-Item $clog -ErrorAction SilentlyContinue
+    $engine = Start-Process $hostExe -ArgumentList "--port $Port --no-adb --no-input --test-frames --encoder nvenc-compat --log `"$clog`"" -PassThru -WindowStyle Hidden
+    Start-Sleep -Seconds 2
+    try {
+        foreach ($codec in 'hevc', 'h264') {
+            Check "NVENC compatibility build, $codec" {
+                $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1600x1000 --codec $codec"
+                if ($r.Code) { throw 'client failed' }
+                if (-not (Select-String -Path $clog -Pattern 'via NVENC \(compatibility\)' -Quiet)) { throw 'not encoded by the compatibility build' }
+            }
+        }
+    } finally {
+        Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    }
+} else {
+    Write-Host "`n--- NVENC compatibility build: skipped (no NVIDIA driver)" -ForegroundColor Yellow
+}
+
+# No encoder at all: the device is told why at once instead of after ~10 s of retries.
+$nlog = Join-Path $env:TEMP 'dm-integration-noenc.log'
+Remove-Item $nlog -ErrorAction SilentlyContinue
+$engine = Start-Process $hostExe -ArgumentList "--port $Port --no-adb --no-input --test-frames --encoder none --log `"$nlog`"" -PassThru -WindowStyle Hidden
+Start-Sleep -Seconds 2
+try {
+    Check 'no encoder: the session ends at once and says why' {
+        $watch = [Diagnostics.Stopwatch]::StartNew()
+        $r = Run-Client "--port $Port --clients 1 --seconds 10 --size 1280x800"
+        $secs = $watch.Elapsed.TotalSeconds
+        if (-not $r.Code) { throw 'video started without an encoder' }
+        if ($r.Output -notmatch 'Could not start video: no video encoder on this PC') { throw 'no clear reason' }
+        if ($secs -gt 6) { throw "took $([int]$secs) s" }
+        Write-Host "ended after $([math]::Round($secs, 1)) s"
+    }
 } finally {
     Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
 }

@@ -2,6 +2,7 @@
 ;   ISCC /DAppVersion=0.1.0 /DSourceDir=..\..\dist\DisplayMaster DisplayMaster.iss
 ; Silent install on other machines:  DisplayMaster-Setup.exe /VERYSILENT [/TASKS="vdd,firewall"]
 ; In-app updates run it with /SILENT /relaunch=1 (keeps the previous choices, starts the app again).
+; Language: asked at the start (preselected from Windows' display language); /LANG=de picks one.
 
 #ifndef AppVersion
   #define AppVersion "0.1.0"
@@ -36,16 +37,24 @@ SolidCompression=yes
 CloseApplications=force
 RestartApplications=no
 LicenseFile=..\..\LICENSE
+; Always offer the language choice, not only when Windows' language has no translation.
+ShowLanguageDialog=yes
+
+; Each language: Inno Setup's translation of its own pages, then ours (lang\*.isl). The first
+; entry is the fallback when Windows' language isn't listed. To add one, see lang\en.isl.
+[Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl,lang\en.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl,lang\de.isl"
 
 [Tasks]
-Name: "vdd"; Description: "Install the virtual display driver (needed to extend the desktop)"; GroupDescription: "Components:"
-Name: "firewall"; Description: "Allow devices on private Wi-Fi networks to connect"; GroupDescription: "Components:"
+Name: "vdd"; Description: "{cm:TaskVdd}"; GroupDescription: "{cm:ComponentsGroup}"
+Name: "firewall"; Description: "{cm:TaskFirewall}"; GroupDescription: "{cm:ComponentsGroup}"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\DisplayMaster"; Filename: "{app}\DisplayMaster.exe"; Comment: "Use your Android tablet or phone as a second screen"
+Name: "{autoprograms}\DisplayMaster"; Filename: "{app}\DisplayMaster.exe"; Comment: "{cm:ShortcutComment}"
 
 [Registry]
 ; Start at sign-in is a switch in the app (Settings; per user, HKCU). Earlier installers set it
@@ -59,10 +68,10 @@ Root: HKLM; Subkey: "Software\DisplayMaster"; ValueType: dword; ValueName: "Inst
 
 [Run]
 Filename: "{app}\DisplayMasterHost.exe"; Parameters: "--install-vdd ""{app}\driver"" --log auto"; \
-  StatusMsg: "Installing the virtual display driver (Windows may ask you to confirm)..."; Flags: runhidden waituntilterminated; Tasks: vdd
+  StatusMsg: "{cm:StatusInstallVdd}"; Flags: runhidden waituntilterminated; Tasks: vdd
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\setup\setup-helpers.ps1"" -Action Install -AppDir ""{app}"" {code:FirewallSwitch}"; \
-  StatusMsg: "Registering the DisplayMaster engine..."; Flags: runhidden waituntilterminated
-Filename: "{app}\DisplayMaster.exe"; Description: "Open DisplayMaster"; Flags: postinstall nowait skipifsilent runasoriginaluser
+  StatusMsg: "{cm:StatusRegisterEngine}"; Flags: runhidden waituntilterminated
+Filename: "{app}\DisplayMaster.exe"; Description: "{cm:LaunchProgram,DisplayMaster}"; Flags: postinstall nowait skipifsilent runasoriginaluser
 Filename: "{app}\DisplayMaster.exe"; Flags: nowait runasoriginaluser; Check: RelaunchRequested
 
 [UninstallRun]
@@ -93,8 +102,7 @@ begin
   // The driver may be shared with other tools (e.g. game streaming): only remove it if we added it, and ask.
   if RegQueryDWordValue(HKLM, 'Software\DisplayMaster', 'InstalledVdd', Installed) and (Installed = 1) then
     if UninstallSilent or
-       (MsgBox('Also remove the virtual display driver?' + #13#10 +
-               'Keep it if other apps (for example game streaming) use virtual displays.',
+       (MsgBox(CustomMessage('RemoveVddQuestion') + #13#10 + CustomMessage('RemoveVddHint'),
                mbConfirmation, MB_YESNO) = IDYES) then
       Exec(ExpandConstant('{app}\DisplayMasterHost.exe'), '--uninstall-vdd', '', SW_HIDE, ewWaitUntilTerminated, Code);
 end;

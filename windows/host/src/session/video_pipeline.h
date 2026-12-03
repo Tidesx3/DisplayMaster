@@ -29,8 +29,14 @@ struct PipelineParams {
 class VideoPipeline {
 public:
     enum class Step { Frame, Idle, Lost, Error };
+    // NoEncoder: no backend can encode any of the codecs on this GPU, and trying again can't
+    // change that (problem() says why). Failed: anything else; may work on a later try.
+    enum class Init { Ok, NoEncoder, Failed };
 
-    bool init(const PipelineParams& p);
+    Init init(const PipelineParams& p);
+    const EncoderProblem& problem() const { return problem_; }
+    // The captured monitor's GPU (valid once init got that far; 0 otherwise).
+    uint64_t adapter_luid() const { return adapter_luid_; }
 
     // Waits up to timeout_ms for a desktop or pointer change and encodes it as frame
     // `frame_id`. With force_keyframe or force_frame and no change, re-encodes the last frame.
@@ -64,6 +70,8 @@ private:
     proto::Codec codec_ = proto::Codec::HEVC;
     uint32_t video_w_ = 0, video_h_ = 0, fps_ = 60, bitrate_kbps_ = 0;
     RectF content_;
+    EncoderProblem problem_;
+    uint64_t adapter_luid_ = 0;
 };
 
 }  // namespace dm

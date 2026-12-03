@@ -2,10 +2,13 @@
 #include "transport/apk_server.h"
 
 #include <algorithm>
+#include <chrono>
+#include <thread>
 
 #include <winsock2.h>
 #include <iphlpapi.h>
 #include <ws2tcpip.h>
+#include <dxgi.h>
 
 #include "core/json.h"
 #include "core/log.h"
@@ -129,6 +132,63 @@ Host::Host(const HostOptions& opts) : opts_(opts), vdm_(std::make_unique<MttVddP
     opts_.placement_for = [this](const std::string& device_id) {
         return placement_from_name(config_.get_string("place." + device_id, "right")).value_or(Placement::Right);
     };
+    opts_.claim_device = [this](uint32_t id, const std::string& device_id) { end_other_sessions(id, device_id); };
+    opts_.on_no_encoder = [this](const std::string& device, const std::string& gpu, uint64_t luid,
+                                 const EncoderProblem& problem) { note_no_encoder(device, gpu, luid, problem); };
+    opts_.known_no_encoder = [this] { return known_no_encoder(); };
+}
+
+void Host::end_other_sessions(uint32_t keep_id, const std::string& device_id) {
+    std::vector<uint32_t> ending;
+    {
+        std::lock_guard lock(mu_);
+        for (const auto& [id, s] : sessions_) {
+            if (id == keep_id || s->finished() || s->device_id() != device_id) continue;
+            DM_LOGI("Session %u: same device connected again (session %u) - ending this one", id, keep_id);
+            s->kick("Connected again from this device");
+            ending.push_back(id);
+        }
+    }
+    // Until they released their virtual monitors, so the new session reuses the slot instead
+    // of reloading the driver with two. Bounded: a stuck session must not block this one.
+    for (int i = 0; i < 100 && !ending.empty(); ++i) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        std::lock_guard lock(mu_);
+        std::erase_if(ending, [&](uint32_t id) {
+            const auto it = sessions_.find(id);
+            return it == sessions_.end() || it->second->finished();
+        });
+    }
+}
+
+void Host::note_no_encoder(const std::string& device_name, const std::string& gpu, uint64_t adapter_luid,
+                           const EncoderProblem& problem) {
+    std::lock_guard lock(video_error_mu_);
+    video_error_ = VideoError{++video_error_seq_, device_name, gpu, problem};
+    if (adapter_luid) no_encoder_gpus_[adapter_luid] = problem;
+}
+
+std::optional<EncoderProblem> Host::known_no_encoder() {
+    std::lock_guard lock(video_error_mu_);
+    if (no_encoder_gpus_.empty()) return std::nullopt;
+    // Only when every GPU is known to have none: the next session might use another one.
+    // (A driver update gives the GPU a new LUID, so it gets tried again.)
+    ComPtr<IDXGIFactory1> factory;
+    if (FAILED(CreateDXGIFactory1(IID_PPV_ARGS(&factory)))) return std::nullopt;
+    std::optional<EncoderProblem> found;
+    ComPtr<IDXGIAdapter1> adapter;
+    for (UINT i = 0; factory->EnumAdapters1(i, &adapter) != DXGI_ERROR_NOT_FOUND; ++i) {
+        DXGI_ADAPTER_DESC1 desc{};
+        adapter->GetDesc1(&desc);
+        constexpr UINT kVendorMicrosoft = 0x1414;  // Basic Render Driver: never captures a monitor
+        if ((desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) || desc.VendorId == kVendorMicrosoft) continue;
+        const uint64_t luid =
+            (static_cast<uint64_t>(static_cast<uint32_t>(desc.AdapterLuid.HighPart)) << 32) | desc.AdapterLuid.LowPart;
+        const auto it = no_encoder_gpus_.find(luid);
+        if (it == no_encoder_gpus_.end()) return std::nullopt;
+        if (!found) found = it->second;
+    }
+    return found;
 }
 
 Host::~Host() {
@@ -367,12 +427,14 @@ std::string Host::status_json() {
         w.begin_object().field("device_id", device_key).field("name", device_name).end_object();
     w.end_array();
 
+    bool any_streaming = false;
     w.key("sessions").begin_array();
     std::lock_guard lock(mu_);
     for (const auto& [id, s] : sessions_) {
         if (s->finished()) continue;
         const auto st = s->status();
         if (st.id == 0) continue;  // still in handshake / waiting for approval
+        any_streaming = any_streaming || st.streaming;
         w.begin_object()
             .field("id", st.id)
             .field("name", st.device_name)
@@ -407,6 +469,21 @@ std::string Host::status_json() {
         w.end_object();
     }
     w.end_array();
+
+    // Why video couldn't start (no encoder). Gone once any device streams.
+    {
+        std::lock_guard elock(video_error_mu_);
+        if (any_streaming) video_error_.reset();
+        if (video_error_)
+            w.key("video_error")
+                .begin_object()
+                .field("id", video_error_->id)
+                .field("device", video_error_->device)
+                .field("gpu", video_error_->gpu)
+                .field("code", video_error_->problem.code)
+                .field("detail", video_error_->problem.detail)
+                .end_object();
+    }
     return w.end_object().str();
 }
 

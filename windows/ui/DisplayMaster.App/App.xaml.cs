@@ -34,20 +34,7 @@ public partial class App : Application
         AppDomain.CurrentDomain.UnhandledException += (_, e) => LogCrash(e.ExceptionObject as Exception);
     }
 
-    private static void LogCrash(Exception? e)
-    {
-        try
-        {
-            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DisplayMaster");
-            Directory.CreateDirectory(dir);
-            File.AppendAllText(Path.Combine(dir, "app-crash.log"),
-                $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} DisplayMaster {Services.UpdateService.CurrentVersion}{Environment.NewLine}{e}{Environment.NewLine}{Environment.NewLine}");
-        }
-        catch
-        {
-            // Nothing sensible left to do while crashing.
-        }
-    }
+    private static void LogCrash(Exception? e) => AppLog.Crash(e);
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
@@ -103,11 +90,20 @@ public partial class App : Application
         };
         ViewModel.DeviceConnected += device => Notify(Loc.F("Notify_Connected", device.Name), $"{device.TransportText} · {device.ModeText}");
         ViewModel.DeviceDisconnected += name => Notify(Loc.F("Notify_Disconnected", name), Loc.S("Notify_DisconnectedText"));
+        // Not a connect/disconnect message: shown even with those switched off.
+        ViewModel.VideoErrorRaised += (title, text) => Notify(title, text, always: true);
         ViewModel.DevicesChanged += count =>
         {
             RebuildTrayMenu();
-            if (_tray is not null)
-                _tray.ToolTipText = count == 0 ? "DisplayMaster" : Loc.F(count == 1 ? "Tray_OneDevice" : "Tray_Devices", count);
+            if (!TryShowTrayIcon()) return;  // also retries a tray icon that failed to appear
+            try
+            {
+                _tray!.ToolTipText = count == 0 ? "DisplayMaster" : Loc.F(count == 1 ? "Tray_OneDevice" : "Tray_Devices", count);
+            }
+            catch (Exception e)
+            {
+                AppLog.Handled("Tray tooltip", e);
+            }
         };
 
         // Started at logon with --tray: stay in the notification area.
@@ -139,10 +135,17 @@ public partial class App : Application
         });
     }
 
-    private void Notify(string title, string message)
+    private void Notify(string title, string message, bool always = false)
     {
-        if (_tray is null || !ViewModel.Settings.NotifyDevices) return;
-        _tray.ShowNotification(title, message);
+        if (!TrayReady || (!always && !ViewModel.Settings.NotifyDevices)) return;
+        try
+        {
+            _tray!.ShowNotification(title, message);
+        }
+        catch (Exception e)
+        {
+            AppLog.Handled("Notification", e);
+        }
     }
 
     private readonly MenuFlyout _menu = new();
@@ -196,7 +199,31 @@ public partial class App : Application
             NoLeftClickDelay = true,
             LeftClickCommand = new RelayCommand(ShowWindow),
         };
-        _tray.ForceCreate(enablesEfficiencyMode: false);
+        TryShowTrayIcon();
+    }
+
+    private bool TrayReady => _tray is { IsCreated: true };
+    private DateTime _lastTrayAttempt = DateTime.MinValue;
+
+    /// <summary>
+    /// Puts the icon in the notification area. That can fail (Windows refuses it, e.g. while
+    /// Explorer is still starting): the app then runs without it and tries again every 10 s.
+    /// </summary>
+    private bool TryShowTrayIcon()
+    {
+        if (_tray is null) return false;
+        if (_tray.IsCreated) return true;
+        if (DateTime.UtcNow - _lastTrayAttempt < TimeSpan.FromSeconds(10)) return false;
+        _lastTrayAttempt = DateTime.UtcNow;
+        try
+        {
+            _tray.ForceCreate(enablesEfficiencyMode: false);
+        }
+        catch (Exception e)
+        {
+            AppLog.Handled("Tray icon", e);
+        }
+        return _tray.IsCreated;
     }
 
     /// <summary>"Allow this device?" for unknown Wi-Fi devices (they could otherwise control the PC).</summary>
@@ -250,11 +277,18 @@ public partial class App : Application
     private void HideToTray()
     {
         if (_window is null) return;
+        if (!TryShowTrayIcon())
+        {
+            // No tray icon: hiding would leave no way back to the window. Stay on the taskbar.
+            if (_window.AppWindow.Presenter is OverlappedPresenter { State: not OverlappedPresenterState.Minimized } p)
+                p.Minimize();
+            return;
+        }
         _window.AppWindow.Hide();
-        if (_trayHintShown || _tray is null) return;
+        if (_trayHintShown) return;
         // Once per run, so it doesn't look like the app quit (Quit is in the tray menu).
         _trayHintShown = true;
-        _tray.ShowNotification(Loc.S("Tray_StillRunning"), Loc.S("Tray_StillRunningText"));
+        Notify(Loc.S("Tray_StillRunning"), Loc.S("Tray_StillRunningText"), always: true);
     }
 
     private void ShowWindow()

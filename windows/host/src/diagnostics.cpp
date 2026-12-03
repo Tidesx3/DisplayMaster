@@ -37,8 +37,8 @@ int selftest(int seconds, const std::string& out_path, const HostOptions& opts) 
     p.bitrate_kbps = opts.bitrate_kbps;
     p.backend = opts.backend;
     VideoPipeline pipe;
-    if (!pipe.init(p)) {
-        DM_LOGE("Pipeline init failed");
+    if (pipe.init(p) != VideoPipeline::Init::Ok) {
+        DM_LOGE("Pipeline init failed%s%s", pipe.problem().detail.empty() ? "" : ": ", pipe.problem().detail.c_str());
         return 1;
     }
     DM_LOGI("Selftest: %s %ux%u via %s on %s for %d s - move a window around to generate frames",
@@ -58,7 +58,7 @@ int selftest(int seconds, const std::string& out_path, const HostOptions& opts) 
         const auto r = pipe.step(50, key, false, frames, pkt);
         if (r == VideoPipeline::Step::Lost || r == VideoPipeline::Step::Error) {
             DM_LOGW("Capture lost, re-initializing");
-            if (!pipe.init(p)) return 1;
+            if (pipe.init(p) != VideoPipeline::Init::Ok) return 1;
             continue;
         }
         if (r != VideoPipeline::Step::Frame) continue;
@@ -89,6 +89,11 @@ int probe_encoders() {
     for (uint32_t y = 0; y < H; ++y)
         for (uint32_t x = 0; x < W; ++x) nv12[y * W + x] = static_cast<uint8_t>(16 + (x + y) * 219 / (W + H));
 
+    if (const uint32_t api = nvenc_driver_api())
+        printf("NVIDIA driver: NVENC API %u.%u -> %s build (current build needs %u.%u)\n", api >> 4, api & 0xF,
+               choose_nvenc_build(api) == NvencBuild::Current ? "current" : "compatibility", kNvencCurrentApi >> 4,
+               kNvencCurrentApi & 0xF);
+
     ComPtr<IDXGIAdapter1> adapter;
     for (UINT a = 0; factory->EnumAdapters1(a, &adapter) != DXGI_ERROR_NOT_FOUND; ++a) {
         DXGI_ADAPTER_DESC1 desc;
@@ -109,12 +114,24 @@ int probe_encoders() {
             printf("  cannot create NV12 texture\n");
             continue;
         }
-        for (auto backend : {EncoderBackend::Nvenc, EncoderBackend::Amf}) {
+        // NVENC: the build this driver gets, then the compatibility build (always tried, so it
+        // can be checked on a current driver too).
+        struct Probe {
+            const char* name;
+            std::unique_ptr<IEncoder> (*make)();
+        };
+        const Probe probes[] = {{"NVENC", create_nvenc_encoder},
+                                {"NVENC-compat", create_nvenc_compat_encoder},
+                                {"AMF", create_amf_encoder}};
+        for (const auto& probe : probes) {
             for (auto codec : {proto::Codec::H264, proto::Codec::HEVC, proto::Codec::AV1}) {
-                const char* bname = backend == EncoderBackend::Nvenc ? "NVENC" : "AMF";
-                auto enc = backend == EncoderBackend::Nvenc ? create_nvenc_encoder() : create_amf_encoder();
-                if (!enc->init(dev.Get(), EncoderConfig{codec, W, H, 120, 40000})) {
-                    printf("  %-5s %-5s  -\n", bname, codec_name(codec));
+                const char* bname = probe.name;
+                auto enc = probe.make();
+                if (const auto r = enc->init(dev.Get(), EncoderConfig{codec, W, H, 120, 40000}); r != InitResult::Ok) {
+                    if (r == InitResult::Unsupported)
+                        printf("  %-12s %-5s  -  (%s)\n", bname, codec_name(codec), enc->problem().detail.c_str());
+                    else
+                        printf("  %-12s %-5s  -  (init failed)\n", bname, codec_name(codec));
                     continue;
                 }
                 EncodedPacket pkt;
@@ -129,10 +146,10 @@ int probe_encoders() {
                     bytes += pkt.data.size();
                 }
                 if (ok)
-                    printf("  %-5s %-5s  OK  1080p encode avg %.2f ms, max %.2f ms, %llu bytes\n", bname, codec_name(codec),
+                    printf("  %-12s %-5s  OK  1080p encode avg %.2f ms, max %.2f ms, %llu bytes\n", bname, codec_name(codec),
                            total / 1000.0 / kFrames, worst / 1000.0, bytes);
                 else
-                    printf("  %-5s %-5s  init OK, encode FAILED\n", bname, codec_name(codec));
+                    printf("  %-12s %-5s  init OK, encode FAILED\n", bname, codec_name(codec));
             }
         }
     }

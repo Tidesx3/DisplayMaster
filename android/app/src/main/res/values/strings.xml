@@ -72,6 +72,7 @@
     <string name="err_app_outdated">Update the DisplayMaster app on this device to connect over Wi-Fi</string>
     <string name="err_version">DisplayMaster versions don\'t match - update the app on both devices</string>
     <string name="err_no_video">The PC couldn\'t start the video - see the log on the PC</string>
+    <string name="err_no_encoder">This PC\'s graphics card can\'t encode the video. The DisplayMaster app on the PC shows why.</string>
 
     <!-- Stream quick panel -->
     <string name="connected">Connected</string>

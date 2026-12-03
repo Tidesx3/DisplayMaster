@@ -4,6 +4,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -44,6 +45,12 @@ private:
     std::string status_json();
     // Screens of the devices that extend the desktop, in connection order.
     std::vector<RectI> device_screens();
+    // Ends the other sessions of `device_id` and waits (briefly) until they're gone.
+    void end_other_sessions(uint32_t keep_id, const std::string& device_id);
+    // "No encoder" results (see HostOptions::on_no_encoder / known_no_encoder).
+    void note_no_encoder(const std::string& device_name, const std::string& gpu, uint64_t adapter_luid,
+                         const EncoderProblem& problem);
+    std::optional<EncoderProblem> known_no_encoder();
 
     HostOptions opts_;
     Config config_{host_data_dir(opts_) / L"host.ini"};
@@ -60,6 +67,17 @@ private:
     std::mutex mu_;
     std::map<uint32_t, std::unique_ptr<Session>> sessions_;
     uint32_t next_id_ = 1;
+
+    // Video that couldn't start for lack of an encoder: shown in the app until a device streams.
+    struct VideoError {
+        uint32_t id = 0;  // new error, new id (the app notifies once per id)
+        std::string device, gpu;
+        EncoderProblem problem;
+    };
+    std::mutex video_error_mu_;
+    std::optional<VideoError> video_error_;
+    uint32_t video_error_seq_ = 0;
+    std::map<uint64_t, EncoderProblem> no_encoder_gpus_;  // adapter LUID -> why
 };
 
 // IPv4 addresses devices on the LAN can reach (adapters with a default gateway, so no

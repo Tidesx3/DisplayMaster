@@ -19,7 +19,8 @@ Free, open source and built for low latency, an alternative to SuperDisplay.
 ## What you need
 
 - A **Windows 10 (version 1809 or newer) or Windows 11** PC, 64-bit
-- An **NVIDIA or AMD graphics card** (used for fast video encoding)
+- An **NVIDIA or AMD graphics card** (used for fast video encoding). NVIDIA needs driver 471.41 or
+  newer, which covers GeForce GTX 600-series (Kepler) cards and later on their final drivers.
 - An **Android phone or tablet** with Android 7 or newer
 - A **USB cable**, or both devices on the **same Wi-Fi network**
 
@@ -206,7 +207,7 @@ It starts with the app and stops on *Quit*.
 | `windows/ui/DisplayMaster.App/` | WinUI 3 app: tray icon, device cards with live stats, connection settings, Wi-Fi device approval. |
 | `android/` | Android app: Kotlin/Compose UI + NDK core (decoder, network client). |
 | `tools/` | Icon generator, window screenshot helper, packaging. |
-| `third_party/` | Vendored MIT headers: NVIDIA `nvEncodeAPI.h`, AMD AMF. |
+| `third_party/` | Vendored MIT headers: NVIDIA `nvEncodeAPI.h` (13.1, and 11.1 in `nvenc/v11` from FFmpeg's nv-codec-headers), AMD AMF. |
 
 ### Building
 
@@ -261,13 +262,14 @@ DisplayMasterHost.exe --probe-encoders             # which GPU encodes which cod
 DisplayMasterHost.exe --selftest 5 --out x.hevc    # capture+encode the main screen, no device needed
 DisplayMasterHost.exe -v --no-input                # verbose; log device input instead of injecting it
 ```
-Other flags: `--mode extend|mirror`, `--codec h264|hevc|av1`, `--encoder nvenc|amf`,
+Other flags: `--mode extend|mirror`, `--codec h264|hevc|av1`, `--encoder nvenc|amf` (tests: `nvenc-compat`, `none`),
 `--bitrate <kbps>`, `--fps <n>`, `--scale <f>`, `--port <n>`, `--wifi`, `--no-adb`, `--no-launch`, `--log <file>`.
 
 ### Technical details
 - **Video:** NVENC / AMF hardware encoding (H.264, HEVC, AV1 on RTX 40 / RDNA3), cursor
   composited on the GPU, 120 Hz with start-to-start frame pacing, one shared capture per monitor
-  for multiple devices.
+  for multiple devices. NVENC is built twice: against the current SDK (13.1) and against SDK 11.1
+  for drivers that don't support 13.1 yet; the engine picks by the driver's NVENC version.
 - **Wi-Fi transport:** UDP with adaptive Reed-Solomon loss repair and automatic TCP fallback.
   Lost frames are repaired with recovery frames (NVENC reference invalidation, HEVC/AV1),
   keyframe fallback on AMF / H.264.

@@ -20,6 +20,13 @@
                 IsClosable="False"
                 IsOpen="{x:Bind local:Bind.Not(ViewModel.HostReachable), Mode=OneWay}"
                 Severity="Error" />
+            <!-- Video couldn't start: no usable encoder on this PC (text from the view model) -->
+            <InfoBar Title="{x:Bind ViewModel.VideoErrorTitle, Mode=OneWay}"
+                Message="{x:Bind ViewModel.VideoErrorText, Mode=OneWay}"
+                Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasVideoError), Mode=OneWay}"
+                IsClosable="True"
+                IsOpen="{x:Bind ViewModel.HasVideoError, Mode=TwoWay}"
+                Severity="Error" />
             <InfoBar x:Uid="DevicesPage_3"
                 Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.UsbPromptPending), Mode=OneWay}"
                 IsClosable="False"
