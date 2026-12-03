@@ -249,7 +249,9 @@ powershell -ExecutionPolicy Bypass -File tools\package.ps1 -Version 0.1.0
 powershell -ExecutionPolicy Bypass -File tools\package.ps1 -Version 0.2.0 -Publish
 # also creates GitHub release v0.2.0 -> installed apps offer the update
 ```
-`-Version` sets the engine, PC app and Android app versions alike.
+`-Version` sets the engine, PC app and Android app versions alike. The Android app is signed with
+the project's release keys, which only the maintainer has ([docs/android-signing.md](docs/android-signing.md));
+without them, add `-SkipAndroid`.
 
 Silent install: `DisplayMaster-Setup-<version>.exe /VERYSILENT /TASKS="vdd,firewall"`
 Silent uninstall: `unins000.exe /VERYSILENT`

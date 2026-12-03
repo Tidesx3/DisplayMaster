@@ -15,3 +15,8 @@ windows/ui/**/bin/
 windows/ui/**/obj/
 /dist/
 /third_party/vdd/
+# Signing keys never belong in the repo (docs/android-signing.md)
+*.jks
+*.keystore
+*.p12
+signing.properties

@@ -139,7 +139,14 @@ void AdbManager::ensure_app_installed(const std::wstring& adb, const std::wstrin
     else
         DM_LOGI("ADB: updating the DisplayMaster app on %s (%s -> %s)", to_utf8(serial).c_str(), installed.c_str(),
                 DM_VERSION);
-    if (run(adb + L" -s " + serial + L" install -r \"" + apk.wstring() + L"\"", out, 120000) != 0)
+    if (run(adb + L" -s " + serial + L" install -r \"" + apk.wstring() + L"\"", out, 120000) == 0) return;
+    if (out.find("INSTALL_FAILED_UPDATE_INCOMPATIBLE") != std::string::npos)
+        // Releases are signed so installed apps always update (docs/android-signing.md); this
+        // means a copy signed by someone else, e.g. built from source.
+        DM_LOGW("ADB: can't update the DisplayMaster app on %s: it was signed with another key (a self-built "
+                "copy?). Uninstall it on the device once, then reconnect.",
+                to_utf8(serial).c_str());
+    else
         DM_LOGW("ADB: install failed: %s", out.c_str());
 }
 

@@ -35,7 +35,9 @@ android {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")  // personal use; replace for distribution
+            // Builds from here are signed with your debug key, so you can install them. Releases
+            // are re-signed by tools\package.ps1 with the project's keys (docs/android-signing.md).
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     externalNativeBuild {
