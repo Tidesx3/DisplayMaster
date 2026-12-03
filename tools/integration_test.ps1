@@ -27,6 +27,15 @@ function Run-Client([string] $clientArgs) {
     return @{ Output = $out; Code = $LASTEXITCODE }
 }
 
+# Waits until the engine is gone: the next one listens on the same port.
+function Stop-Engine($process) {
+    Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+    if (-not $process.WaitForExit(15000)) {
+        $script:failed++
+        Write-Host "FAILED: engine $($process.Id) still running 15 s after it was stopped" -ForegroundColor Red
+    }
+}
+
 # ---------------------------------------------------------------- USB-style (plain) connections
 $log = Join-Path $env:TEMP 'dm-integration-host.log'
 Remove-Item $log -ErrorAction SilentlyContinue
@@ -64,7 +73,7 @@ try {
         if ($firstOut -notmatch 'Connected again from this device') { throw 'the older session was not ended' }
     }
 } finally {
-    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    Stop-Engine $engine
 }
 
 # ---------------------------------------------------------------- encoders
@@ -83,10 +92,48 @@ if (Test-Path "$env:WINDIR\System32\nvEncodeAPI64.dll") {
             }
         }
     } finally {
-        Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+        Stop-Engine $engine
     }
 } else {
     Write-Host "`n--- NVENC compatibility build: skipped (no NVIDIA driver)" -ForegroundColor Yellow
+}
+
+# Windows' encoders, forced (Auto uses them only where NVENC/AMF can't run, e.g. Intel GPUs):
+# the GPU's encoder through Media Foundation, and the CPU, which also gets a smaller picture.
+$mlog = Join-Path $env:TEMP 'dm-integration-mf.log'
+Remove-Item $mlog -ErrorAction SilentlyContinue
+$engine = Start-Process $hostExe -ArgumentList "--port $Port --no-adb --no-input --test-frames --encoder mf --log `"$mlog`"" -PassThru -WindowStyle Hidden
+Start-Sleep -Seconds 2
+try {
+    foreach ($codec in 'hevc', 'h264') {
+        Check "GPU encoder through Windows (Media Foundation), $codec" {
+            $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1600x1000 --codec $codec"
+            if (Select-String -Path $mlog -Pattern 'no Windows hardware' -Quiet) { Write-Host 'skipped: no Media Foundation encoder for this GPU'; return }
+            if ($r.Code) { throw 'client failed' }
+            if (-not (Select-String -Path $mlog -Pattern 'via Media Foundation' -Quiet)) { throw 'not encoded through Media Foundation' }
+        }
+    }
+} finally {
+    Stop-Engine $engine
+}
+
+$clog = Join-Path $env:TEMP 'dm-integration-cpu.log'
+Remove-Item $clog -ErrorAction SilentlyContinue
+$engine = Start-Process $hostExe -ArgumentList "--port $Port --no-adb --no-input --test-frames --encoder software --log `"$clog`"" -PassThru -WindowStyle Hidden
+Start-Sleep -Seconds 2
+try {
+    Check 'CPU encoder: H.264 even when HEVC is preferred' {
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1280x800 --codec hevc"
+        if ($r.Code) { throw 'client failed' }
+        if ($r.Output -notmatch 'PASS\s+H\.264 1280x800') { throw 'expected H.264 at the full size' }
+    }
+    Check 'CPU encoder: a big screen is sent smaller, same shape' {
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 2800x1752 --codec h264"
+        if ($r.Code) { throw 'client failed' }
+        if ($r.Output -notmatch 'PASS\s+H\.264 1918x1200') { throw 'expected 1918x1200 (2800x1752 scaled to the CPU limit)' }
+    }
+} finally {
+    Stop-Engine $engine
 }
 
 # No encoder at all: the device is told why at once instead of after ~10 s of retries.
@@ -105,7 +152,7 @@ try {
         Write-Host "ended after $([math]::Round($secs, 1)) s"
     }
 } finally {
-    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    Stop-Engine $engine
 }
 
 # ---------------------------------------------------------------- encrypted Wi-Fi (test mode)
@@ -159,9 +206,10 @@ try {
         if ($r.Output -notmatch 'Update the DisplayMaster app') { throw 'no update hint' }
     }
 } finally {
-    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    Stop-Engine $engine
     Remove-Item $data -Recurse -Force -ErrorAction SilentlyContinue
 }
 
 if ($failed) { Write-Host "`n$failed case(s) failed - engine logs: $log, $slog" -ForegroundColor Red; exit 1 }
 Write-Host "`nAll integration cases passed." -ForegroundColor Green
+exit 0  # not the last client's exit code (several cases expect a refusal)

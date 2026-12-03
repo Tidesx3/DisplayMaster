@@ -13,6 +13,7 @@ add_library(dm_host_core STATIC
   src/encode/nvenc_encoder.cpp
   src/encode/nvenc_encoder_compat.cpp
   src/encode/amf_encoder.cpp
+  src/encode/mf_encoder.cpp
   src/transport/connection.cpp
   src/transport/adb.cpp
   src/transport/apk_server.cpp
@@ -31,7 +32,9 @@ add_library(dm_host_core STATIC
 target_include_directories(dm_host_core
   PUBLIC src
   PRIVATE ${PROJECT_SOURCE_DIR}/third_party/nvenc ${PROJECT_SOURCE_DIR}/third_party/amf/include)
-target_link_libraries(dm_host_core PUBLIC dm_protocol d3d11 dxgi d3dcompiler ws2_32 iphlpapi advapi32 dnsapi shell32 ole32 setupapi newdev user32 crypt32 dwmapi version)
+target_link_libraries(dm_host_core PUBLIC dm_protocol d3d11 dxgi d3dcompiler ws2_32 iphlpapi advapi32 dnsapi shell32 ole32 setupapi newdev user32 crypt32 dwmapi version mfplat mfuuid wmcodecdspuuid delayimp)
+# Media Foundation (mf_encoder.cpp) is missing on Windows N editions: load it only when used.
+target_link_options(dm_host_core INTERFACE /DELAYLOAD:mfplat.dll)
 # Synthetic pointer API needs the Windows 10 1809 headers.
 target_compile_definitions(dm_host_core PUBLIC _WIN32_WINNT=0x0A00 NTDDI_VERSION=0x0A000006)
 # Release version (tools\package.ps1 -Version passes it in; the app compares it for updates).

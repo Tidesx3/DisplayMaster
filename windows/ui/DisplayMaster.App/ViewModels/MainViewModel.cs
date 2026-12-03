@@ -74,7 +74,8 @@ public sealed partial class DeviceViewModel : ObservableObject
             : Glyphs.Tablet;
         ModeText = s.Mode switch { "extend" => Loc.S("Mode_Extend"), "mirror" => Loc.S("Mode_Mirror"), _ => Loc.S("Mode_Tablet") };
         VideoText = s.Streaming ? $"{s.Width} × {s.Height} · {s.Fps} Hz · {s.Codec}" : Loc.S("Video_Starting");
-        EncoderText = s.Streaming ? Loc.F("Video_Encoder", s.Encoder, s.Gpu) : "";
+        // The engine's name for its last-resort encoder (mf_encoder.cpp): not on the GPU at all.
+        EncoderText = !s.Streaming ? "" : s.Encoder == "Software (CPU)" ? Loc.S("Video_EncoderCpu") : Loc.F("Video_Encoder", s.Encoder, s.Gpu);
         FpsText = s.Streaming ? $"{s.SentFps:0}" : "–";
         BitrateText = s.Streaming ? $"{s.Mbps:0.0}" : "–";
         EncodeText = s.Streaming ? $"{s.EncodeMs:0.0}" : "–";

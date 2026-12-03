@@ -47,6 +47,8 @@ Unknown commands return `{"ok":false,"error":"unknown command"}`.
 ```
 
 Sessions appear only after the handshake (and, for new Wi-Fi devices, approval) completed.
+`encoder` is `NVENC`, `NVENC (compatibility)`, `AMF`, `Media Foundation (<Windows' name for the
+GPU's encoder>)` or `Software (CPU)` (no GPU encoder; the app words that one itself).
 Live numbers (`sent_fps`, `mbps`, `encode_ms`, `decode_ms`) update once per second.
 
 When a device couldn't get video because no encoder works on this PC's GPU, the status also has
@@ -58,4 +60,5 @@ When a device couldn't get video because no encoder works on this PC's GPU, the 
 ```
 
 `code` is `driver_too_old` (NVIDIA driver older than NVENC API 11.1) or `no_encoder`; `detail` is
-English and technical.
+English and technical. Since the CPU encoder can take over, this only happens when Windows can't
+encode either (Windows N without the Media Feature Pack).
