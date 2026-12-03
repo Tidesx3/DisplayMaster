@@ -27,6 +27,15 @@ function Run-Client([string] $clientArgs) {
     return @{ Output = $out; Code = $LASTEXITCODE }
 }
 
+# Waits until the engine is gone: the next one listens on the same port.
+function Stop-Engine($process) {
+    Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+    if (-not $process.WaitForExit(15000)) {
+        $script:failed++
+        Write-Host "FAILED: engine $($process.Id) still running 15 s after it was stopped" -ForegroundColor Red
+    }
+}
+
 # ---------------------------------------------------------------- USB-style (plain) connections
 $log = Join-Path $env:TEMP 'dm-integration-host.log'
 Remove-Item $log -ErrorAction SilentlyContinue
@@ -64,7 +73,7 @@ try {
         if ($firstOut -notmatch 'Connected again from this device') { throw 'the older session was not ended' }
     }
 } finally {
-    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    Stop-Engine $engine
 }
 
 # ---------------------------------------------------------------- encoders
@@ -83,7 +92,7 @@ if (Test-Path "$env:WINDIR\System32\nvEncodeAPI64.dll") {
             }
         }
     } finally {
-        Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+        Stop-Engine $engine
     }
 } else {
     Write-Host "`n--- NVENC compatibility build: skipped (no NVIDIA driver)" -ForegroundColor Yellow
@@ -105,7 +114,7 @@ try {
         }
     }
 } finally {
-    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    Stop-Engine $engine
 }
 
 $clog = Join-Path $env:TEMP 'dm-integration-cpu.log'
@@ -124,7 +133,7 @@ try {
         if ($r.Output -notmatch 'PASS\s+H\.264 1918x1200') { throw 'expected 1918x1200 (2800x1752 scaled to the CPU limit)' }
     }
 } finally {
-    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    Stop-Engine $engine
 }
 
 # No encoder at all: the device is told why at once instead of after ~10 s of retries.
@@ -143,7 +152,7 @@ try {
         Write-Host "ended after $([math]::Round($secs, 1)) s"
     }
 } finally {
-    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    Stop-Engine $engine
 }
 
 # ---------------------------------------------------------------- encrypted Wi-Fi (test mode)
@@ -197,7 +206,7 @@ try {
         if ($r.Output -notmatch 'Update the DisplayMaster app') { throw 'no update hint' }
     }
 } finally {
-    Stop-Process -Id $engine.Id -Force -ErrorAction SilentlyContinue
+    Stop-Engine $engine
     Remove-Item $data -Recurse -Force -ErrorAction SilentlyContinue
 }
 
