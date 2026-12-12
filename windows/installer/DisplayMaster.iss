@@ -31,12 +31,18 @@ OutputBaseFilename=DisplayMaster-Setup-{#AppVersion}
 SetupIconFile=..\ui\DisplayMaster.App\Assets\AppIcon.ico
 UninstallDisplayIcon={app}\DisplayMaster.exe
 UninstallDisplayName=DisplayMaster
-WizardStyle=modern
+; Windows 11 look, light or dark like Windows itself. Pictures: tools\make_icons.py.
+WizardStyle=modern dynamic windows11
+WizardImageFile=images\panel-*.png
+WizardSmallImageFile=images\logo-*.png
+; Welcome, folder, options, done. The options page is the last one before installing, so there's
+; no separate "ready" page (CurPageChanged names its button).
+DisableWelcomePage=no
+DisableReadyPage=yes
 Compression=lzma2/ultra64
 SolidCompression=yes
 CloseApplications=force
 RestartApplications=no
-LicenseFile=..\..\LICENSE
 ; Always offer the language choice, not only when Windows' language has no translation.
 ShowLanguageDialog=yes
 
@@ -45,6 +51,7 @@ ShowLanguageDialog=yes
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl,lang\en.isl"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl,lang\de.isl"
+Name: "zh_CN"; MessagesFile: "compiler:Languages\ChineseSimplified.isl,lang\zh_CN.isl"
 
 [Tasks]
 Name: "vdd"; Description: "{cm:TaskVdd}"; GroupDescription: "{cm:ComponentsGroup}"
@@ -90,6 +97,16 @@ end;
 function FirewallSwitch(Param: String): String;
 begin
   if WizardIsTaskSelected('firewall') then Result := '-Firewall' else Result := '';
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID in [wpSelectTasks, wpReady] then
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonInstall)
+  else if CurPageID = wpFinished then
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonFinish)
+  else
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonNext);
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
