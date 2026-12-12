@@ -109,6 +109,8 @@ Intel graphics support is new. [Tell us how it works for you!](https://github.co
 
 The installer isn't signed with a paid certificate, so Windows may say "Windows protected your PC". Click **More info**, then **Run anyway**. Only download it from the [Releases page](https://github.com/Tidesx3/DisplayMaster/releases).
 
+If it says **Smart App Control** blocked it, there's no "Run anyway": Windows 11 has no exceptions for single apps. DisplayMaster then only runs with Smart App Control turned off (Windows Security > App & browser control > Smart App Control settings). That turns it off for all apps, so read [what it does](https://support.microsoft.com/windows/smart-app-control-faq-285ea03d-fa88-4d56-882e-6698afdb7003) first and decide whether that's OK for you.
+
 During setup, Windows may also ask whether you trust **SignPath Foundation**. That's the publisher of the virtual display driver, which is needed to extend your desktop.
 </details>
 
