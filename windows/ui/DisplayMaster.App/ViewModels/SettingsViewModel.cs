@@ -23,6 +23,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private readonly HostClient _host;
     private readonly DispatcherQueueTimer _debounce;
+    private readonly EngineSwitch _hotkeySwitch, _installSwitch;
     private bool _loaded, _applying;
 
     public IReadOnlyList<Choice<int>> FrameRates { get; } =
@@ -68,6 +69,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     public SettingsViewModel(HostClient host, DispatcherQueue dispatcher)
     {
         _host = host;
+        _hotkeySwitch = new EngineSwitch(host.SetWindowHotkeyAsync);
+        _installSwitch = new EngineSwitch(host.SetAdbAutoInstallAsync);
         // The timer first: setting a property below counts as a change and would use it.
         _debounce = dispatcher.CreateTimer();
         _debounce.Interval = TimeSpan.FromMilliseconds(400);
@@ -103,7 +106,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public void LoadWindowHotkey(bool enabled, bool active)
     {
-        if (_hotkeyChanging) return;  // the engine hasn't seen the user's change yet
+        if (!_hotkeySwitch.OnStatus()) return;
         _applying = true;
         WindowHotkey = enabled;
         _applying = false;
@@ -112,42 +115,20 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public void LoadAdbAutoInstall(bool enabled)
     {
-        if (_installChanging) return;
+        if (!_installSwitch.OnStatus()) return;
         _applying = true;
         AdbAutoInstall = enabled;
         _applying = false;
     }
 
-    private bool _installChanging;
-
-    async partial void OnAdbAutoInstallChanged(bool value)
+    partial void OnAdbAutoInstallChanged(bool value)
     {
-        if (_applying) return;
-        _installChanging = true;
-        try
-        {
-            await _host.SetAdbAutoInstallAsync(value);
-        }
-        finally
-        {
-            _installChanging = false;
-        }
+        if (!_applying) _installSwitch.Set(value);
     }
 
-    private bool _hotkeyChanging;
-
-    async partial void OnWindowHotkeyChanged(bool value)
+    partial void OnWindowHotkeyChanged(bool value)
     {
-        if (_applying) return;
-        _hotkeyChanging = true;
-        try
-        {
-            await _host.SetWindowHotkeyAsync(value);
-        }
-        finally
-        {
-            _hotkeyChanging = false;
-        }
+        if (!_applying) _hotkeySwitch.Set(value);
     }
 
     partial void OnAutoBitrateChanged(bool value) => Changed();

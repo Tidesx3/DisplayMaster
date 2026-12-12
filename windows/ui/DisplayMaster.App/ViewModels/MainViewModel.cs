@@ -95,6 +95,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
     private readonly HostClient _host = new();
     private readonly DispatcherQueueTimer _timer;
+    private readonly EngineSwitch _wifiSwitch;
     private bool _polling;
 
     public ObservableCollection<DeviceViewModel> Devices { get; } = new();
@@ -149,6 +150,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             OnPropertyChanged(nameof(NoDevices));
             OnPropertyChanged(nameof(DeviceCountText));
         };
+        _wifiSwitch = new EngineSwitch(_host.SetWifiAsync);
         Pen = new PenViewModel(_host, dispatcher);
         Update = new UpdateViewModel(dispatcher);
         Settings = new SettingsViewModel(_host, dispatcher);
@@ -172,8 +174,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             {
                 HostName = h.Name;
                 Port = h.Port;
-                // Don't fight the user while a toggle is in flight.
-                if (!_wifiChanging) WifiEnabled = h.Wifi;
+                if (_wifiSwitch.OnStatus()) WifiEnabled = h.Wifi;
                 Elevated = h.Elevated;
                 VddInstalled = h.Vdd;
                 AdbAvailable = h.Adb;
@@ -311,18 +312,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         await PollAsync();
     }
 
-    private bool _wifiChanging;
     private bool _applyingHostState;  // true while copying host state into properties
 
     partial void OnWifiEnabledChanged(bool value)
     {
-        if (_applyingHostState) return;  // value came from the host, not the user
-        _wifiChanging = true;
-        _ = Task.Run(async () =>
-        {
-            await _host.SetWifiAsync(value);
-            _wifiChanging = false;
-        });
+        if (!_applyingHostState) _wifiSwitch.Set(value);  // else the value came from the host, not the user
     }
 
     [RelayCommand]

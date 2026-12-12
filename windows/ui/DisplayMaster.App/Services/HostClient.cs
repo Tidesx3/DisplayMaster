@@ -71,15 +71,15 @@ public sealed class HostClient : IDisposable
     public Task DisconnectAsync(int sessionId) => RequestAsync($"{{\"cmd\":\"disconnect\",\"id\":{sessionId}}}");
 
     /// <summary>Ctrl+Alt+Win+Right sends the active window to the devices in turn.</summary>
-    public Task SetWindowHotkeyAsync(bool enabled) =>
-        RequestAsync($"{{\"cmd\":\"set_window_hotkey\",\"enabled\":{(enabled ? "true" : "false")}}}");
+    public Task<bool> SetWindowHotkeyAsync(bool enabled) =>
+        SendAsync($"{{\"cmd\":\"set_window_hotkey\",\"enabled\":{(enabled ? "true" : "false")}}}");
 
     /// <summary>Whether a USB device gets the bundled DisplayMaster app installed on connect.</summary>
-    public Task SetAdbAutoInstallAsync(bool enabled) =>
-        RequestAsync($"{{\"cmd\":\"set_adb_auto_install\",\"enabled\":{(enabled ? "true" : "false")}}}");
+    public Task<bool> SetAdbAutoInstallAsync(bool enabled) =>
+        SendAsync($"{{\"cmd\":\"set_adb_auto_install\",\"enabled\":{(enabled ? "true" : "false")}}}");
 
-    public Task SetWifiAsync(bool enabled) =>
-        RequestAsync($"{{\"cmd\":\"set_wifi\",\"enabled\":{(enabled ? "true" : "false")}}}");
+    public Task<bool> SetWifiAsync(bool enabled) =>
+        SendAsync($"{{\"cmd\":\"set_wifi\",\"enabled\":{(enabled ? "true" : "false")}}}");
 
     public Task ShutdownHostAsync()
     {
@@ -108,6 +108,9 @@ public sealed class HostClient : IDisposable
     public Task SetPenAsync(double min, double max, double gamma) =>
         RequestAsync(string.Create(System.Globalization.CultureInfo.InvariantCulture,
             $"{{\"cmd\":\"set_pen\",\"min\":{min:0.###},\"max\":{max:0.###},\"gamma\":{gamma:0.###}}}"));
+
+    /// <summary>False if the engine didn't get the request (not running, still starting).</summary>
+    private async Task<bool> SendAsync(string request) => await RequestAsync(request) is not null;
 
     private async Task<string?> RequestAsync(string request, CancellationToken cancel = default)
     {
