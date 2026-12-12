@@ -7,195 +7,198 @@
     xmlns:vm="using:DisplayMaster.ViewModels">
 
     <ScrollViewer>
-        <StackPanel MaxWidth="1040" Padding="40,28,40,40" Spacing="16">
-            <!-- Header -->
-            <StackPanel Spacing="2">
-                <TextBlock x:Uid="DevicesPage_1" Style="{StaticResource TitleTextBlockStyle}" />
-                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.DeviceCountText, Mode=OneWay}" />
-            </StackPanel>
+        <!-- The Grid centers the page: directly in a ScrollViewer, MaxWidth pushes it off to the right. -->
+        <Grid>
+            <StackPanel MaxWidth="1040" Padding="40,28,40,40" Spacing="16">
+                <!-- Header -->
+                <StackPanel Spacing="2">
+                    <TextBlock x:Uid="DevicesPage_1" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.DeviceCountText, Mode=OneWay}" />
+                </StackPanel>
 
-            <!-- Setup hints: each explains the problem and offers the fix. -->
-            <InfoBar x:Uid="DevicesPage_2"
-                Visibility="{x:Bind local:Bind.CollapsedIf(ViewModel.HostReachable), Mode=OneWay}"
-                IsClosable="False"
-                IsOpen="{x:Bind local:Bind.Not(ViewModel.HostReachable), Mode=OneWay}"
-                Severity="Error" />
-            <!-- Video couldn't start: no usable encoder on this PC (text from the view model) -->
-            <InfoBar Title="{x:Bind ViewModel.VideoErrorTitle, Mode=OneWay}"
-                Message="{x:Bind ViewModel.VideoErrorText, Mode=OneWay}"
-                Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasVideoError), Mode=OneWay}"
-                IsClosable="True"
-                IsOpen="{x:Bind ViewModel.HasVideoError, Mode=TwoWay}"
-                Severity="Error" />
-            <InfoBar x:Uid="DevicesPage_3"
-                Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.UsbPromptPending), Mode=OneWay}"
-                IsClosable="False"
-                IsOpen="{x:Bind ViewModel.UsbPromptPending, Mode=OneWay}"
-                Severity="Informational" />
-            <InfoBar x:Uid="DevicesPage_4"
-                Visibility="{x:Bind local:Bind.CollapsedIf(ViewModel.VddInstalled), Mode=OneWay}"
-                IsClosable="True"
-                IsOpen="{x:Bind local:Bind.Not(ViewModel.VddInstalled), Mode=OneWay}"
-                Severity="Warning">
-                <InfoBar.ActionButton>
-                    <HyperlinkButton x:Uid="DevicesPage_5" NavigateUri="https://github.com/VirtualDrivers/Virtual-Display-Driver/releases" />
-                </InfoBar.ActionButton>
-            </InfoBar>
-            <InfoBar x:Uid="DevicesPage_6"
-                Visibility="{x:Bind local:Bind.CollapsedIf(ViewModel.Elevated), Mode=OneWay}"
-                IsClosable="True"
-                IsOpen="{x:Bind local:Bind.Not(ViewModel.Elevated), Mode=OneWay}"
-                Severity="Informational">
-                <InfoBar.ActionButton>
-                    <Button x:Uid="DevicesPage_7" Command="{x:Bind ViewModel.RestartAsAdminCommand}" />
-                </InfoBar.ActionButton>
-            </InfoBar>
+                <!-- Setup hints: each explains the problem and offers the fix. -->
+                <InfoBar x:Uid="DevicesPage_2"
+                    Visibility="{x:Bind local:Bind.CollapsedIf(ViewModel.HostReachable), Mode=OneWay}"
+                    IsClosable="False"
+                    IsOpen="{x:Bind local:Bind.Not(ViewModel.HostReachable), Mode=OneWay}"
+                    Severity="Error" />
+                <!-- Video couldn't start: no usable encoder on this PC (text from the view model) -->
+                <InfoBar Title="{x:Bind ViewModel.VideoErrorTitle, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.VideoErrorText, Mode=OneWay}"
+                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasVideoError), Mode=OneWay}"
+                    IsClosable="True"
+                    IsOpen="{x:Bind ViewModel.HasVideoError, Mode=TwoWay}"
+                    Severity="Error" />
+                <InfoBar x:Uid="DevicesPage_3"
+                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.UsbPromptPending), Mode=OneWay}"
+                    IsClosable="False"
+                    IsOpen="{x:Bind ViewModel.UsbPromptPending, Mode=OneWay}"
+                    Severity="Informational" />
+                <InfoBar x:Uid="DevicesPage_4"
+                    Visibility="{x:Bind local:Bind.CollapsedIf(ViewModel.VddInstalled), Mode=OneWay}"
+                    IsClosable="True"
+                    IsOpen="{x:Bind local:Bind.Not(ViewModel.VddInstalled), Mode=OneWay}"
+                    Severity="Warning">
+                    <InfoBar.ActionButton>
+                        <HyperlinkButton x:Uid="DevicesPage_5" NavigateUri="https://github.com/VirtualDrivers/Virtual-Display-Driver/releases" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+                <InfoBar x:Uid="DevicesPage_6"
+                    Visibility="{x:Bind local:Bind.CollapsedIf(ViewModel.Elevated), Mode=OneWay}"
+                    IsClosable="True"
+                    IsOpen="{x:Bind local:Bind.Not(ViewModel.Elevated), Mode=OneWay}"
+                    Severity="Informational">
+                    <InfoBar.ActionButton>
+                        <Button x:Uid="DevicesPage_7" Command="{x:Bind ViewModel.RestartAsAdminCommand}" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
 
-            <!-- Empty state -->
-            <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.NoDevices, Mode=OneWay}">
-                <Grid ColumnSpacing="40" RowSpacing="24">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
+                <!-- Empty state -->
+                <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.NoDevices, Mode=OneWay}">
+                    <Grid ColumnSpacing="40" RowSpacing="24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
 
-                    <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="20">
-                        <Image Width="64" Height="64" Source="ms-appx:///Assets/Logo.png" />
-                        <StackPanel VerticalAlignment="Center" Spacing="4">
-                            <TextBlock x:Uid="DevicesPage_8" Style="{StaticResource SubtitleTextBlockStyle}" />
-                            <TextBlock x:Uid="DevicesPage_9" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="20">
+                            <Image Width="64" Height="64" Source="ms-appx:///Assets/Logo.png" />
+                            <StackPanel VerticalAlignment="Center" Spacing="4">
+                                <TextBlock x:Uid="DevicesPage_8" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                <TextBlock x:Uid="DevicesPage_9" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
 
-                    <StackPanel Grid.Row="1" Spacing="8">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="18" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Glyph="&#xECF0;" />
-                            <TextBlock x:Uid="DevicesPage_10" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel Grid.Row="1" Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <FontIcon FontSize="18" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Glyph="&#xECF0;" />
+                                <TextBlock x:Uid="DevicesPage_10" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            </StackPanel>
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
+                                <Run x:Uid="DevicesPage_11" /><LineBreak />
+                                <Run x:Uid="DevicesPage_12" /><LineBreak />
+                                <Run x:Uid="DevicesPage_13" />
+                            </TextBlock>
                         </StackPanel>
-                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
-                            <Run x:Uid="DevicesPage_11" /><LineBreak />
-                            <Run x:Uid="DevicesPage_12" /><LineBreak />
-                            <Run x:Uid="DevicesPage_13" />
-                        </TextBlock>
-                    </StackPanel>
 
-                    <StackPanel Grid.Row="1" Grid.Column="1" Spacing="8">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon FontSize="18" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Glyph="&#xE701;" />
-                            <TextBlock x:Uid="DevicesPage_14" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <StackPanel Grid.Row="1" Grid.Column="1" Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <FontIcon FontSize="18" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Glyph="&#xE701;" />
+                                <TextBlock x:Uid="DevicesPage_14" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            </StackPanel>
+                            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
+                                <Run x:Uid="DevicesPage_15" /><LineBreak />
+                                <Run x:Uid="DevicesPage_16" />
+                            </TextBlock>
+                            <TextBlock
+                                FontFamily="Cascadia Mono, Consolas"
+                                IsTextSelectionEnabled="True"
+                                Text="{x:Bind ViewModel.AddressesText, Mode=OneWay}" />
                         </StackPanel>
-                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
-                            <Run x:Uid="DevicesPage_15" /><LineBreak />
-                            <Run x:Uid="DevicesPage_16" />
-                        </TextBlock>
-                        <TextBlock
-                            FontFamily="Cascadia Mono, Consolas"
-                            IsTextSelectionEnabled="True"
-                            Text="{x:Bind ViewModel.AddressesText, Mode=OneWay}" />
-                    </StackPanel>
-                </Grid>
-            </Border>
+                    </Grid>
+                </Border>
 
-            <!-- Connected devices -->
-            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Devices}">
-                <ItemsRepeater.Layout>
-                    <StackLayout Spacing="12" />
-                </ItemsRepeater.Layout>
-                <ItemsRepeater.ItemTemplate>
-                    <DataTemplate x:DataType="vm:DeviceViewModel">
-                        <Border Style="{StaticResource CardStyle}">
-                            <Grid ColumnSpacing="20" RowSpacing="18">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-
-                                <!-- Device glyph on the brand gradient -->
-                                <Border Width="56" Height="56" Background="{StaticResource BrandGradientBrush}" CornerRadius="16">
-                                    <FontIcon FontSize="26" Foreground="White" Glyph="{x:Bind DeviceGlyph, Mode=OneWay}" />
-                                </Border>
-
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
-                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <Border Style="{StaticResource PillStyle}">
-                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <Ellipse Width="8" Height="8" Fill="{StaticResource ConnectedBrush}" VerticalAlignment="Center" />
-                                                <FontIcon FontSize="12" Glyph="{x:Bind TransportGlyph, Mode=OneWay}" />
-                                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind TransportText, Mode=OneWay}" />
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Style="{StaticResource PillStyle}">
-                                            <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind ModeText, Mode=OneWay}" />
-                                        </Border>
-                                        <Border Style="{StaticResource PillStyle}" Visibility="{x:Bind HasPen, Mode=OneWay}">
-                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon FontSize="12" Foreground="{StaticResource PenBrush}" Glyph="&#xEDC6;" />
-                                                <TextBlock x:Uid="DevicesPage_17" Style="{StaticResource CaptionTextBlockStyle}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </StackPanel>
-                                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}">
-                                        <Run Text="{x:Bind Model, Mode=OneWay}" />
-                                        <Run Text="  ·  " />
-                                        <Run Text="{x:Bind VideoText, Mode=OneWay}" />
-                                    </TextBlock>
-                                </StackPanel>
-
-                                <StackPanel Grid.Column="2" VerticalAlignment="Top" Spacing="8">
-                                    <Button HorizontalAlignment="Stretch" Click="Disconnect_Click" Tag="{x:Bind}">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon FontSize="14" Glyph="&#xE8CD;" />
-                                            <TextBlock x:Uid="DevicesPage_18" />
-                                        </StackPanel>
-                                    </Button>
-                                    <!-- Extended screen position, remembered per device -->
-                                    <ComboBox x:Uid="DevicesPage_19"
-                                        MinWidth="190"
-                                        ItemsSource="{x:Bind vm:DeviceViewModel.Positions}"
-                                        SelectedItem="{x:Bind Position, Mode=TwoWay}"
-                                        Visibility="{x:Bind IsExtend, Mode=OneWay}" />
-                                </StackPanel>
-
-                                <!-- Live stats -->
-                                <Grid Grid.Row="1" Grid.ColumnSpan="3" ColumnSpacing="12">
+                <!-- Connected devices -->
+                <ItemsRepeater x:Name="DeviceList" ItemsSource="{x:Bind ViewModel.Devices}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="12" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DeviceViewModel">
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid ColumnSpacing="20" RowSpacing="18">
                                     <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <StackPanel>
-                                        <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind FpsText, Mode=OneWay}" />
-                                        <TextBlock x:Uid="DevicesPage_20" Style="{StaticResource StatLabelStyle}" />
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Device glyph on the brand gradient -->
+                                    <Border Width="56" Height="56" Background="{StaticResource BrandGradientBrush}" CornerRadius="16">
+                                        <FontIcon FontSize="26" Foreground="White" Glyph="{x:Bind DeviceGlyph, Mode=OneWay}" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Border Style="{StaticResource PillStyle}">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <Ellipse Width="8" Height="8" Fill="{StaticResource ConnectedBrush}" VerticalAlignment="Center" />
+                                                    <FontIcon FontSize="12" Glyph="{x:Bind TransportGlyph, Mode=OneWay}" />
+                                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind TransportText, Mode=OneWay}" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Style="{StaticResource PillStyle}">
+                                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind ModeText, Mode=OneWay}" />
+                                            </Border>
+                                            <Border Style="{StaticResource PillStyle}" Visibility="{x:Bind HasPen, Mode=OneWay}">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <FontIcon FontSize="12" Foreground="{StaticResource PenBrush}" Glyph="&#xEDC6;" />
+                                                    <TextBlock x:Uid="DevicesPage_17" Style="{StaticResource CaptionTextBlockStyle}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                            <Run Text="{x:Bind Model, Mode=OneWay}" />
+                                            <Run Text="  ·  " />
+                                            <Run Text="{x:Bind VideoText, Mode=OneWay}" />
+                                        </TextBlock>
                                     </StackPanel>
-                                    <StackPanel Grid.Column="1">
-                                        <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind BitrateText, Mode=OneWay}" />
-                                        <TextBlock x:Uid="DevicesPage_21" Style="{StaticResource StatLabelStyle}" />
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Top" Spacing="8">
+                                        <Button HorizontalAlignment="Stretch" Click="Disconnect_Click" Tag="{x:Bind}">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <FontIcon FontSize="14" Glyph="&#xE8CD;" />
+                                                <TextBlock x:Uid="DevicesPage_18" />
+                                            </StackPanel>
+                                        </Button>
+                                        <!-- Extended screen position, remembered per device -->
+                                        <ComboBox x:Uid="DevicesPage_19"
+                                            MinWidth="190"
+                                            ItemsSource="{x:Bind vm:DeviceViewModel.Positions}"
+                                            SelectedItem="{x:Bind Position, Mode=TwoWay}"
+                                            Visibility="{x:Bind IsExtend, Mode=OneWay}" />
                                     </StackPanel>
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind EncodeText, Mode=OneWay}" />
-                                        <TextBlock x:Uid="DevicesPage_22" Style="{StaticResource StatLabelStyle}" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="3">
-                                        <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind DecodeText, Mode=OneWay}" />
-                                        <TextBlock x:Uid="DevicesPage_23" Style="{StaticResource StatLabelStyle}" />
-                                    </StackPanel>
+
+                                    <!-- Live stats -->
+                                    <Grid Grid.Row="1" Grid.ColumnSpan="3" ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind FpsText, Mode=OneWay}" />
+                                            <TextBlock x:Uid="DevicesPage_20" Style="{StaticResource StatLabelStyle}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind BitrateText, Mode=OneWay}" />
+                                            <TextBlock x:Uid="DevicesPage_21" Style="{StaticResource StatLabelStyle}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind EncodeText, Mode=OneWay}" />
+                                            <TextBlock x:Uid="DevicesPage_22" Style="{StaticResource StatLabelStyle}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="3">
+                                            <TextBlock Style="{StaticResource StatValueStyle}" Text="{x:Bind DecodeText, Mode=OneWay}" />
+                                            <TextBlock x:Uid="DevicesPage_23" Style="{StaticResource StatLabelStyle}" />
+                                        </StackPanel>
+                                    </Grid>
                                 </Grid>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsRepeater.ItemTemplate>
-            </ItemsRepeater>
-        </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </StackPanel>
+        </Grid>
     </ScrollViewer>
 </Page>
