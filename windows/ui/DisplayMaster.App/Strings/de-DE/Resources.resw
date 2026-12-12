@@ -338,16 +338,16 @@
     <value>Verbundene Geräte funktionieren weiter. Öffne oder beende DisplayMaster über das Symbol im Infobereich.</value>
   </data>
   <data name="Position_Right" xml:space="preserve">
-    <value>Rechts neben meinen Bildschirmen</value>
+    <value>Rechts vom Bildschirm</value>
   </data>
   <data name="Position_Left" xml:space="preserve">
-    <value>Links neben meinen Bildschirmen</value>
+    <value>Links vom Bildschirm</value>
   </data>
   <data name="Position_Above" xml:space="preserve">
-    <value>Über meinen Bildschirmen</value>
+    <value>Über dem Bildschirm</value>
   </data>
   <data name="Position_Below" xml:space="preserve">
-    <value>Unter meinen Bildschirmen</value>
+    <value>Unter dem Bildschirm</value>
   </data>
   <data name="Transport_Wifi" xml:space="preserve">
     <value>WLAN</value>
