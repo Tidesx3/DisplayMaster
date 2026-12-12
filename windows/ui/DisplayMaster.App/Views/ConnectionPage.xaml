@@ -109,10 +109,10 @@
                             <TextBlock x:Uid="ConnectionPage_14" Style="{StaticResource SubtitleTextBlockStyle}" />
                             <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
                                 <Run x:Uid="ConnectionPage_15" />
-                                <Run Text="{x:Bind local:ConnectionPage.YesNo(ViewModel.VddInstalled, 'installed', 'not installed'), Mode=OneWay}" />
+                                <Run Text="{x:Bind local:ConnectionPage.Pick(ViewModel.VddInstalled, 'Driver_Installed', 'Driver_NotInstalled'), Mode=OneWay}" />
                                 <LineBreak />
                                 <Run x:Uid="ConnectionPage_16" />
-                                <Run Text="{x:Bind local:ConnectionPage.YesNo(ViewModel.Elevated, 'yes', 'no'), Mode=OneWay}" />
+                                <Run Text="{x:Bind local:ConnectionPage.Pick(ViewModel.Elevated, 'Answer_Yes', 'Answer_No'), Mode=OneWay}" />
                                 <LineBreak />
                                 <Run x:Uid="ConnectionPage_17" />
                                 <Run Text="{x:Bind ViewModel.Port, Mode=OneWay}" />

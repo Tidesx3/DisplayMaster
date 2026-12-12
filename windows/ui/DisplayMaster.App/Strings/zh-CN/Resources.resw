@@ -214,6 +214,21 @@
   <data name="ConnectionPage_18.Content" xml:space="preserve">
     <value>以管理员身份重启</value>
   </data>
+  <data name="Driver_Installed" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="Driver_NotInstalled" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="Answer_Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Answer_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Usb_None" xml:space="preserve">
+    <value>无</value>
+  </data>
   <data name="SettingsPage_1.Text" xml:space="preserve">
     <value>设置</value>
   </data>
@@ -370,6 +385,9 @@
   <data name="Video_Encoder" xml:space="preserve">
     <value>{0} 运行于 {1}</value>
   </data>
+  <data name="Video_EncoderCpu" xml:space="preserve">
+    <value>由处理器（CPU）编码：显卡没有 DisplayMaster 可用的视频编码器，因此画面限制为约 1920 × 1200、60 Hz</value>
+  </data>
   <data name="Devices_None" xml:space="preserve">
     <value>未连接任何设备</value>
   </data>
@@ -462,7 +480,7 @@
     <comment>{0}：设备名称</comment>
   </data>
   <data name="VideoError_NoEncoder" xml:space="preserve">
-    <value>DisplayMaster 使用显卡编码视频，但 {0} 没有可用的视频编码器。它需要 NVIDIA 或 AMD Radeon 显卡。详情：{1}</value>
+    <value>{0} 和 Windows 都无法编码视频。如果使用的是 Windows N 版本，请安装媒体功能包（设置 › 应用 › 可选功能）。详情：{1}</value>
     <comment>{0}：显卡名称；{1}：英文技术详情</comment>
   </data>
   <data name="VideoError_DriverTooOld" xml:space="preserve">

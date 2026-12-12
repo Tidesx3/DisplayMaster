@@ -6,7 +6,7 @@ its pairings and settings) and install it again.
 
 ## The keys
 
-0.1.0 – 0.6.2 were signed with a development ("debug") key. From 0.6.3 on, releases are signed
+0.1.0 – 0.6.2 were signed with a development ("debug") key. From 0.7.0 on, releases are signed
 with a dedicated release key, and existing installs move to it without noticing:
 
 | Android | Checks | Signed with |

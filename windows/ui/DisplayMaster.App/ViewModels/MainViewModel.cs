@@ -185,7 +185,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 ApkUrl = h.Wifi && h.Addresses.Count > 0 && !string.IsNullOrEmpty(h.ApkPath)
                     ? $"http://{h.Addresses[0]}:{h.Port}{h.ApkPath}"
                     : "";
-                UsbDevicesText = h.AdbReady.Count > 0 ? string.Join(", ", h.AdbReady) : "None";
+                UsbDevicesText = h.AdbReady.Count > 0 ? string.Join(", ", h.AdbReady) : Loc.S("Usb_None");
                 if (h.Pen is { } pen) Pen.Load(pen);
                 if (h.Stream is { } stream) Settings.Load(stream);
                 Settings.LoadWindowHotkey(h.WindowHotkey, h.WindowHotkeyActive);
