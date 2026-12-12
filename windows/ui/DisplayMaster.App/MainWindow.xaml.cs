@@ -31,6 +31,10 @@ public sealed partial class MainWindow : Window
             p.PreferredMinimumHeight = 520;
         }
 
+        Nav.Loaded += (_, _) =>
+        {
+            if (ContentFrame.Content is SettingsPage) Nav.SelectedItem = Nav.SettingsItem;
+        };
         // --page=connection opens a specific page (tray menu entries, UI screenshots).
         ShowPage(Environment.GetCommandLineArgs().FirstOrDefault(a => a.StartsWith("--page="))?["--page=".Length..]);
     }
@@ -38,7 +42,12 @@ public sealed partial class MainWindow : Window
     public void ShowPage(string? page)
     {
         if (page == "settings")
-            ContentFrame.Navigate(typeof(SettingsPage));  // SettingsItem exists only once the pane is laid out
+        {
+            // SettingsItem exists only once the pane is laid out: until then, open the page
+            // directly and select the item later (Nav.Loaded).
+            if (Nav.SettingsItem is { } item) Nav.SelectedItem = item;
+            else ContentFrame.Navigate(typeof(SettingsPage));
+        }
         else
             Nav.SelectedItem = Nav.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i => (string)i.Tag == page) ??
                                Nav.MenuItems[0];
@@ -60,6 +69,7 @@ public sealed partial class MainWindow : Window
                 "pen" => typeof(PenPage),
                 _ => typeof(DevicesPage),
             };
-        ContentFrame.Navigate(page, null, new EntranceNavigationTransitionInfo());
+        if (ContentFrame.CurrentSourcePageType != page)
+            ContentFrame.Navigate(page, null, new EntranceNavigationTransitionInfo());
     }
 }
