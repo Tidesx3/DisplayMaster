@@ -29,6 +29,7 @@ struct HostOptions {
     std::optional<bool> allow_wifi;     // unset: use the saved setting (default off)
     bool adb = true;
     bool adb_auto_launch = true;
+    std::optional<bool> adb_auto_install;  // unset: use the saved setting (default on)
     std::optional<proto::DisplayMode> force_mode;  // overrides the device preference
     std::optional<proto::Codec> codec;  // force a codec
     EncoderBackend backend = EncoderBackend::Auto;
