@@ -25,6 +25,9 @@
   <data name="MainWindow_7.Content" xml:space="preserve">
     <value>Later</value>
   </data>
+  <data name="MainWindow_8.Content" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
   <data name="DevicesPage_1.Text" xml:space="preserve">
     <value>Devices</value>
   </data>
@@ -495,5 +498,132 @@
   </data>
   <data name="VideoError_ThisGpu" xml:space="preserve">
     <value>this PC's graphics card</value>
+  </data>
+  <data name="GuideView_1.Text" xml:space="preserve">
+    <value>Welcome to DisplayMaster</value>
+  </data>
+  <data name="GuideView_2.Text" xml:space="preserve">
+    <value>Use your Android tablet or phone as a second screen for this PC. How do you want to connect it?</value>
+  </data>
+  <data name="GuideView_3.Text" xml:space="preserve">
+    <value>USB cable</value>
+  </data>
+  <data name="GuideView_4.Text" xml:space="preserve">
+    <value>Fastest and most reliable. The app is installed on the device for you.</value>
+  </data>
+  <data name="GuideView_5.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="GuideView_6.Text" xml:space="preserve">
+    <value>No cable needed. You get the app by scanning a QR code.</value>
+  </data>
+  <data name="GuideView_7.Text" xml:space="preserve">
+    <value>Connect with a USB cable</value>
+  </data>
+  <data name="GuideView_8.Text" xml:space="preserve">
+    <value>Turn on USB debugging on the device</value>
+  </data>
+  <data name="GuideView_9.Text" xml:space="preserve">
+    <value>Open Settings › About phone (or tablet) and tap Build number 7 times. On Samsung devices it's under Software information.</value>
+  </data>
+  <data name="GuideView_10.Text" xml:space="preserve">
+    <value>Then open Developer options in Settings (on some devices under System) and turn on USB debugging.</value>
+  </data>
+  <data name="GuideView_11.Text" xml:space="preserve">
+    <value>Grayed out on a Samsung device? Turn off Auto Blocker first, in Settings › Security and privacy.</value>
+  </data>
+  <data name="GuideView_12.Text" xml:space="preserve">
+    <value>Plug the device into this PC</value>
+  </data>
+  <data name="GuideView_13.Text" xml:space="preserve">
+    <value>If nothing happens, try another cable: some can only charge.</value>
+  </data>
+  <data name="GuideView_14.Text" xml:space="preserve">
+    <value>Tap Allow on the device</value>
+  </data>
+  <data name="GuideView_15.Text" xml:space="preserve">
+    <value>The device asks whether to allow USB debugging. After that, the app is installed and connects by itself.</value>
+  </data>
+  <data name="GuideView_16.Text" xml:space="preserve">
+    <value>Connect over Wi-Fi</value>
+  </data>
+  <data name="GuideView_17.Text" xml:space="preserve">
+    <value>Allow Wi-Fi connections on this PC</value>
+  </data>
+  <data name="GuideView_18.Text" xml:space="preserve">
+    <value>The PC and the device have to be on the same network. Only turn this on in networks you trust.</value>
+  </data>
+  <data name="GuideView_19.OnContent" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="GuideView_19.OffContent" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="GuideView_20.Text" xml:space="preserve">
+    <value>Get the app on the device</value>
+  </data>
+  <data name="GuideView_21.Text" xml:space="preserve">
+    <value>Scan the QR code with the device's camera, then open the downloaded file to install the app. Android may ask once whether to allow installs from the browser.</value>
+  </data>
+  <data name="GuideView_22.Text" xml:space="preserve">
+    <value>Pick this PC in the app</value>
+  </data>
+  <data name="GuideView_23.Text" xml:space="preserve">
+    <value>It appears under “On this network”. If it doesn't, enter this address:</value>
+  </data>
+  <data name="GuideView_24.Text" xml:space="preserve">
+    <value>Both screens then show a code. If the codes match, click Allow on the PC and tap “Codes match” on the device.</value>
+  </data>
+  <data name="GuideView_25.Text" xml:space="preserve">
+    <value>You're all set. Three things worth knowing:</value>
+  </data>
+  <data name="GuideView_26.Text" xml:space="preserve">
+    <value>Quick panel on the device</value>
+  </data>
+  <data name="GuideView_27.Text" xml:space="preserve">
+    <value>Swipe in from the right edge to switch between Extend and Mirror, choose how your finger works, or disconnect.</value>
+  </data>
+  <data name="GuideView_28.Text" xml:space="preserve">
+    <value>Moving windows</value>
+  </data>
+  <data name="GuideView_29.Text" xml:space="preserve">
+    <value>Drag a window over to the device like to any second monitor, or press Ctrl + Alt + Win + → to send the active one.</value>
+  </data>
+  <data name="GuideView_30.Text" xml:space="preserve">
+    <value>Keeps running in the background</value>
+  </data>
+  <data name="GuideView_31.Text" xml:space="preserve">
+    <value>Closing the window doesn't disconnect the device. To stop DisplayMaster, right-click its icon in the notification area and choose Quit.</value>
+  </data>
+  <data name="GuideView_32.Content" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="GuideView_33.Content" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="GuideView_34.Content" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="GuideView_35.Content" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Guide_Starting" xml:space="preserve">
+    <value>Starting DisplayMaster…</value>
+  </data>
+  <data name="Guide_Waiting" xml:space="preserve">
+    <value>Waiting for your device…</value>
+  </data>
+  <data name="Guide_WifiOff" xml:space="preserve">
+    <value>Turn on Wi-Fi connections to continue.</value>
+  </data>
+  <data name="Guide_UsbAllow" xml:space="preserve">
+    <value>Device found. Unlock it and tap Allow.</value>
+  </data>
+  <data name="Guide_UsbFound" xml:space="preserve">
+    <value>Device found. If the app doesn't open on it in a moment, open it yourself.</value>
+  </data>
+  <data name="Guide_Connected" xml:space="preserve">
+    <value>{0} is connected</value>
+    <comment>{0}: device name</comment>
   </data>
 </root>
