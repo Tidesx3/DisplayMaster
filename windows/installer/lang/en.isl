@@ -16,7 +16,7 @@ WizardSelectTasks=Options
 SelectTasksDesc=What should be set up?
 SelectTasksLabel2=Recommended: leave both turned on.
 FinishedHeadingLabel=DisplayMaster is installed
-FinishedLabel=To connect a device for the first time:%n%n•  USB: turn on USB debugging on the device and plug it in. The app is installed on it automatically.%n%n•  Wi-Fi: turn on Wi-Fi connections on the Connection page in DisplayMaster, then scan the QR code there with the device.
+FinishedLabel=DisplayMaster is ready. Start it to connect your tablet or phone.
 ClickFinish=
 
 [CustomMessages]

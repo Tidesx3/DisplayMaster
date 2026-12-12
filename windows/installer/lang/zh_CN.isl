@@ -7,7 +7,7 @@ WizardSelectTasks=选项
 SelectTasksDesc=需要设置哪些内容？
 SelectTasksLabel2=建议保持两项均为选中状态。
 FinishedHeadingLabel=DisplayMaster 已安装
-FinishedLabel=首次连接设备：%n%n•  USB：在设备上开启 USB 调试并将其连接到电脑，应用会自动安装到设备上。%n%n•  Wi-Fi：在 DisplayMaster 的“连接”页面开启 Wi-Fi 连接，然后用设备扫描该页面上的二维码。
+FinishedLabel=DisplayMaster 已准备就绪。启动它即可连接平板电脑或手机。
 ClickFinish=
 
 [CustomMessages]
