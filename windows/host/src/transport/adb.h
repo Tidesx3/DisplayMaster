@@ -16,7 +16,7 @@ namespace dm {
 class AdbManager {
 public:
     ~AdbManager() { stop(); }
-    bool start(uint16_t port, bool auto_launch_app);
+    bool start(uint16_t port, bool auto_launch_app, bool auto_install_app);
     void stop();
     const std::wstring& adb_path() const { return adb_; }
 
@@ -30,6 +30,9 @@ public:
     // Runs a command line, returns exit code; stdout+stderr in `output`.
     static int run(const std::wstring& cmdline, std::string& output, uint32_t timeout_ms = 10000);
 
+    // Live change of the auto-install behaviour (the loop reads it between polls).
+    void set_auto_install(bool on) { auto_install_ = on; }
+
 private:
     void loop();
     void ensure_app_installed(const std::wstring& adb, const std::wstring& serial);
@@ -37,6 +40,7 @@ private:
     std::wstring adb_;
     uint16_t port_ = 0;
     bool auto_launch_ = true;
+    bool auto_install_ = true;
     std::set<std::string> configured_;  // serials with adb reverse set up
     std::set<std::string> warned_;      // unauthorized serials already reported
     std::thread thread_;

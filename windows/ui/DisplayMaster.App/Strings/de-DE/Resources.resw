@@ -448,6 +448,12 @@
   <data name="SettingsPage_25.Message" xml:space="preserve">
     <value>Eine andere App nutzt Strg + Alt + Win + → bereits, deshalb ist das Tastenkürzel aus. Schließe diese App und schalte die Option aus und wieder ein.</value>
   </data>
+  <data name="SettingsPage_27.Text" xml:space="preserve">
+    <value>App auf USB-Geräten installieren</value>
+  </data>
+  <data name="SettingsPage_28.Text" xml:space="preserve">
+    <value>DisplayMaster hält die Android-App auf deinen Geräten aktuell, indem sie beim Anschließen installiert wird. Schalte das aus, wenn du die App lieber selbst installierst oder aktualisierst; USB- und WLAN-Verbindungen funktionieren so oder so.</value>
+  </data>
   <data name="SettingsPage_26.Content" xml:space="preserve">
     <value>Protokolle exportieren</value>
   </data>

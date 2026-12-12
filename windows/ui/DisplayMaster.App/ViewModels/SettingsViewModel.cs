@@ -54,6 +54,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>On, but another app registered the same keys first.</summary>
     [ObservableProperty] public partial bool WindowHotkeyTaken { get; set; }
 
+    /// <summary>USB devices get the bundled DisplayMaster app installed on connect (engine setting).</summary>
+    [ObservableProperty] public partial bool AdbAutoInstall { get; set; } = true;
+
     [ObservableProperty] public partial bool StartWithWindows { get; set; }
     /// <summary>Windows notification when a device connects or disconnects.</summary>
     [ObservableProperty] public partial bool NotifyDevices { get; set; } = true;
@@ -105,6 +108,30 @@ public sealed partial class SettingsViewModel : ObservableObject
         WindowHotkey = enabled;
         _applying = false;
         WindowHotkeyTaken = enabled && !active;
+    }
+
+    public void LoadAdbAutoInstall(bool enabled)
+    {
+        if (_installChanging) return;
+        _applying = true;
+        AdbAutoInstall = enabled;
+        _applying = false;
+    }
+
+    private bool _installChanging;
+
+    async partial void OnAdbAutoInstallChanged(bool value)
+    {
+        if (_applying) return;
+        _installChanging = true;
+        try
+        {
+            await _host.SetAdbAutoInstallAsync(value);
+        }
+        finally
+        {
+            _installChanging = false;
+        }
     }
 
     private bool _hotkeyChanging;

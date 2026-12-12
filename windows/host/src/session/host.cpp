@@ -125,6 +125,7 @@ void Host::load_stream_options() {
 
 Host::Host(const HostOptions& opts) : opts_(opts), vdm_(std::make_unique<MttVddProvider>()) {
     allow_wifi_ = opts_.allow_wifi.value_or(config_.get_bool("wifi", false));
+    opts_.adb_auto_install = opts_.adb_auto_install.value_or(config_.get_bool("adb_auto_install", true));
     opts_.pen_curve = {config_.get_float("pen_min", 0.0f), config_.get_float("pen_max", 1.0f),
                        config_.get_float("pen_gamma", 1.0f)};
     load_stream_options();
@@ -209,7 +210,7 @@ bool Host::start() {
     vdm_.prepare();
     if (!start_listening()) return false;
     update_advertising();
-    if (opts_.adb) adb_.start(opts_.port, opts_.adb_auto_launch);
+    if (opts_.adb) adb_.start(opts_.port, opts_.adb_auto_launch, opts_.adb_auto_install.value_or(true));
     // Test engines (--test-mode, --no-input) leave the shortcut to the installed one.
     if (!opts_.test_mode && opts_.inject_input && config_.get_bool("window_hotkey", true)) windows_.start_hotkey();
     const std::wstring pipe = opts_.test_mode ? std::wstring(ControlServer::kPipeName) + L".Test" : ControlServer::kPipeName;
@@ -355,6 +356,15 @@ std::string Host::handle_control(const std::string& request) {
             return error_json("shortcut in use by another app");
         return ok_json();
     }
+    if (cmd == "set_adb_auto_install") {
+        // Whether a USB device gets the bundled DisplayMaster app installed on connect.
+        const bool enabled = json::get_bool(request, "enabled").value_or(true);
+        config_.set_bool("adb_auto_install", enabled);
+        opts_.adb_auto_install = enabled;
+        adb_.set_auto_install(enabled);
+        DM_LOGI("App auto-install on USB connect %s", enabled ? "enabled" : "disabled");
+        return ok_json();
+    }
     if (cmd == "shutdown") {
         DM_LOGI("Shutdown requested by the DisplayMaster app");
         if (on_shutdown_requested) on_shutdown_requested();
@@ -373,6 +383,7 @@ std::string Host::status_json() {
     w.key("host").begin_object();
     w.field("name", to_utf8(name)).field("port", static_cast<int>(opts_.port)).field("wifi", allow_wifi_);
     w.field("window_hotkey", config_.get_bool("window_hotkey", true)).field("window_hotkey_active", windows_.hotkey_active());
+    w.field("adb_auto_install", opts_.adb_auto_install.value_or(true));
     PressureCurve pen;
     HostOptions stream;
     {

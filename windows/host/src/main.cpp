@@ -16,6 +16,8 @@
 //     --wifi                    accept Wi-Fi connections (default: USB only)
 //     --no-adb                  don't manage adb reverse
 //     --no-launch               don't auto-start the app on USB connect
+//     --no-install              don't install the bundled app on USB connect (saved setting wins
+//                               unless given)
 //     --no-input                log input from devices instead of injecting it
 //     --test-mode               automated tests: separate data folder and control pipe,
 //                               local connections count as Wi-Fi, pairings auto-approved
@@ -141,6 +143,8 @@ int wmain(int argc, wchar_t** argv) {
             opts.test_frames = true;
         } else if (a == "--no-launch") {
             opts.adb_auto_launch = false;
+        } else if (a == "--no-install") {
+            opts.adb_auto_install = false;
         } else if (a == "--log") {
             // "auto": %LOCALAPPDATA%\DisplayMaster\host.log of whoever runs the engine.
             const auto v = next();

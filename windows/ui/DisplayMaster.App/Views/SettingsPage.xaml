@@ -111,6 +111,23 @@
                 </Grid>
             </Border>
 
+            <!-- App auto-install over USB -->
+            <Border Style="{StaticResource CardStyle}">
+                <Grid ColumnSpacing="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon VerticalAlignment="Top" FontSize="22" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Glyph="&#xE896;" />
+                    <StackPanel Grid.Column="1" Spacing="2">
+                        <TextBlock x:Uid="SettingsPage_27" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Uid="SettingsPage_28" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.AdbAutoInstall, Mode=TwoWay}" />
+                </Grid>
+            </Border>
+
             <!-- Startup -->
             <Border Style="{StaticResource CardStyle}">
                 <Grid ColumnSpacing="20">

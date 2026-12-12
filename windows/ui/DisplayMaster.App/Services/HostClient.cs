@@ -27,7 +27,7 @@ public sealed record HostInfo(
     string Name, int Port, bool Wifi, bool Elevated, bool Vdd, bool Adb,
     List<string> Addresses, List<string> AdbReady, List<string> AdbUnauthorized, PenCurve? Pen,
     string? ApkPath = null, StreamSettings? Stream = null,
-    bool WindowHotkey = true, bool WindowHotkeyActive = false);
+    bool WindowHotkey = true, bool WindowHotkeyActive = false, bool AdbAutoInstall = true);
 
 /// <summary>Picture settings. BitrateKbps 0 = automatic; Locked = set by engine command-line flags.</summary>
 public sealed record StreamSettings(string Codec, int BitrateKbps, int MaxFps, double Scale, bool Locked);
@@ -73,6 +73,10 @@ public sealed class HostClient : IDisposable
     /// <summary>Ctrl+Alt+Win+Right sends the active window to the devices in turn.</summary>
     public Task SetWindowHotkeyAsync(bool enabled) =>
         RequestAsync($"{{\"cmd\":\"set_window_hotkey\",\"enabled\":{(enabled ? "true" : "false")}}}");
+
+    /// <summary>Whether a USB device gets the bundled DisplayMaster app installed on connect.</summary>
+    public Task SetAdbAutoInstallAsync(bool enabled) =>
+        RequestAsync($"{{\"cmd\":\"set_adb_auto_install\",\"enabled\":{(enabled ? "true" : "false")}}}");
 
     public Task SetWifiAsync(bool enabled) =>
         RequestAsync($"{{\"cmd\":\"set_wifi\",\"enabled\":{(enabled ? "true" : "false")}}}");

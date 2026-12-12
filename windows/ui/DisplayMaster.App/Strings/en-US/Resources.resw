@@ -448,6 +448,12 @@
   <data name="SettingsPage_25.Message" xml:space="preserve">
     <value>Another app already uses Ctrl + Alt + Win + →, so the shortcut is off. Close that app and switch this off and on again.</value>
   </data>
+  <data name="SettingsPage_27.Text" xml:space="preserve">
+    <value>Install the app on USB devices</value>
+  </data>
+  <data name="SettingsPage_28.Text" xml:space="preserve">
+    <value>DisplayMaster keeps the Android app on your devices up to date by installing it when you plug a device in. Turn this off if you prefer to install or update the app yourself; USB and Wi-Fi connections keep working either way.</value>
+  </data>
   <data name="SettingsPage_26.Content" xml:space="preserve">
     <value>Export logs</value>
   </data>
