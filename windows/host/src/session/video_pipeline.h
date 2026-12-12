@@ -1,5 +1,5 @@
-// capture (shared DDA hub) -> convert/scale (D3D11 VP) -> encode (NVENC/AMF), all on
-// the GPU that owns the captured monitor.
+// capture (shared DDA hub) -> convert/scale (D3D11 VP) -> encode (NVENC/AMF, else the GPU's
+// encoder through Windows, else the CPU), on the GPU that owns the captured monitor.
 #pragma once
 
 #include <memory>
@@ -59,6 +59,11 @@ public:
     static uint32_t auto_bitrate_kbps(uint32_t w, uint32_t h, uint32_t fps, proto::Codec c, bool usb);
 
 private:
+    // Converter and textures for video_w_ x video_h_.
+    bool setup_converter(const PipelineParams& p);
+    // The CPU encoder got the job: lowers size and frame rate to what a CPU manages, if needed.
+    bool fit_for_cpu(const PipelineParams& p, EncoderConfig& cfg);
+
     std::shared_ptr<SharedCapture> capture_;
     uint64_t seen_version_ = 0;
     VideoConverter converter_;

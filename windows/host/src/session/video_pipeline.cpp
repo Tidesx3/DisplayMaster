@@ -3,6 +3,7 @@
 #include <dxgi.h>
 
 #include <algorithm>
+#include <cmath>
 
 #include "core/log.h"
 
@@ -42,23 +43,10 @@ VideoPipeline::Init VideoPipeline::init(const PipelineParams& p) {
     ID3D11Device* device = capture_->device();
     adapter_luid_ = luid_of(device);
 
-    const uint32_t mon_w = capture_->width(), mon_h = capture_->height();
-    video_w_ = (p.video_w ? p.video_w : mon_w) & ~1u;
-    video_h_ = (p.video_h ? p.video_h : mon_h) & ~1u;
+    video_w_ = (p.video_w ? p.video_w : capture_->width()) & ~1u;
+    video_h_ = (p.video_h ? p.video_h : capture_->height()) & ~1u;
     fps_ = p.fps;
-
-    RectI dest{0, 0, static_cast<int32_t>(video_w_), static_cast<int32_t>(video_h_)};
-    content_ = {};
-    if (p.letterbox) {
-        content_ = letterbox(mon_w, mon_h, video_w_, video_h_);
-        dest = {static_cast<int32_t>(content_.x * video_w_), static_cast<int32_t>(content_.y * video_h_),
-                static_cast<int32_t>(content_.w * video_w_), static_cast<int32_t>(content_.h * video_h_)};
-    }
-    if (!converter_.init(device, mon_w, mon_h, video_w_, video_h_, dest)) return Init::Failed;
-    frame_ = converter_.create_input_texture();
-    nv12_ = converter_.create_output_texture();
-    if (!frame_ || !nv12_) return Init::Failed;
-    have_frame_ = p.blank_start;  // new textures are zero-filled: a valid, dark picture
+    if (!setup_converter(p)) return Init::Failed;
 
     std::vector<EncoderAttempt> attempts;
     for (auto c : p.codecs) {
@@ -71,6 +59,7 @@ VideoPipeline::Init VideoPipeline::init(const PipelineParams& p) {
         EncoderAttempt attempt;
         encoder_ = create_encoder(device, cfg, p.backend, &attempt);
         if (encoder_) {
+            if (encoder_->software() && !fit_for_cpu(p, cfg)) return Init::Failed;
             codec_ = c;
             bitrate_kbps_ = cfg.bitrate_kbps;
             return Init::Ok;
@@ -83,6 +72,52 @@ VideoPipeline::Init VideoPipeline::init(const PipelineParams& p) {
     if (!all.permanent || device->GetDeviceRemovedReason() != S_OK) return Init::Failed;
     problem_ = all.problem;
     return Init::NoEncoder;
+}
+
+bool VideoPipeline::setup_converter(const PipelineParams& p) {
+    ID3D11Device* device = capture_->device();
+    const uint32_t mon_w = capture_->width(), mon_h = capture_->height();
+    RectI dest{0, 0, static_cast<int32_t>(video_w_), static_cast<int32_t>(video_h_)};
+    content_ = {};
+    if (p.letterbox) {
+        content_ = letterbox(mon_w, mon_h, video_w_, video_h_);
+        dest = {static_cast<int32_t>(content_.x * video_w_), static_cast<int32_t>(content_.y * video_h_),
+                static_cast<int32_t>(content_.w * video_w_), static_cast<int32_t>(content_.h * video_h_)};
+    }
+    if (!converter_.init(device, mon_w, mon_h, video_w_, video_h_, dest)) return false;
+    frame_ = converter_.create_input_texture();
+    nv12_ = converter_.create_output_texture();
+    have_frame_ = p.blank_start;  // new textures are zero-filled: a valid, dark picture
+    return frame_ && nv12_;
+}
+
+bool VideoPipeline::fit_for_cpu(const PipelineParams& p, EncoderConfig& cfg) {
+    // Windows' CPU encoder, scrolling text (the hardest desktop content), Ryzen 7 7800X3D:
+    // 1920x1200 3.5 ms per frame, 2800x1752 7 ms (tests/encoder_test.cpp's benchmark). Within
+    // these limits a laptop CPU several times slower still keeps up; one that can't simply
+    // delivers fewer frames (the pipeline encodes one at a time, nothing queues up).
+    constexpr uint64_t kMaxPixels = 1920 * 1200;
+    constexpr uint32_t kMaxFps = 60;
+    uint32_t w = video_w_, h = video_h_;
+    if (static_cast<uint64_t>(w) * h > kMaxPixels) {
+        const double scale = std::sqrt(static_cast<double>(kMaxPixels) / (static_cast<double>(w) * h));
+        w = static_cast<uint32_t>(w * scale) & ~1u;
+        h = static_cast<uint32_t>(h * scale) & ~1u;
+    }
+    const uint32_t fps = std::min(fps_, kMaxFps);
+    if (w == video_w_ && h == video_h_ && fps == fps_) return true;
+    DM_LOGI("Encoding on the CPU: %ux%u@%u instead of %ux%u@%u", w, h, fps, video_w_, video_h_, fps_);
+    encoder_.reset();
+    video_w_ = w;
+    video_h_ = h;
+    fps_ = fps;
+    if (!setup_converter(p)) return false;
+    cfg.width = w;
+    cfg.height = h;
+    cfg.fps = fps;
+    cfg.bitrate_kbps = p.bitrate_kbps ? p.bitrate_kbps : auto_bitrate_kbps(w, h, fps, cfg.codec, p.usb);
+    encoder_ = create_encoder(capture_->device(), cfg, EncoderBackend::Software);
+    return encoder_ != nullptr;
 }
 
 VideoPipeline::Step VideoPipeline::step(uint32_t timeout_ms, bool force_keyframe, bool force_frame, uint64_t frame_id,
