@@ -1,299 +1,151 @@
 <p align="center">
-  <img src="windows/ui/DisplayMaster.App/Assets/Logo.png" alt="DisplayMaster logo" width="128">
+  <a href="https://github.com/Tidesx3/DisplayMaster/releases/latest"><img src="docs/images/hero.png" alt="DisplayMaster: your Android tablet or phone as a second screen for Windows"></a>
 </p>
-
-<h1 align="center">DisplayMaster</h1>
 
 <p align="center">
-  <a href="https://github.com/Tidesx3/DisplayMaster/releases"><b>⬇️ Download the latest version</b></a>
+  <a href="https://github.com/Tidesx3/DisplayMaster/releases/latest"><img src="https://img.shields.io/github/v/release/Tidesx3/DisplayMaster?style=for-the-badge&label=Download%20for%20Windows&color=3B6BFF" alt="Download for Windows"></a>
 </p>
 
-Turn your Android tablet or phone into a **second screen for your Windows PC**.
-Extend your desktop or mirror it, over **USB or Wi-Fi**, with full **pen support**
-(pressure, tilt, hover, side button) and **multi-touch**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/Android-7%2B-3DDC84?style=flat-square" alt="Android 7 or newer">
+  <a href="https://github.com/Tidesx3/DisplayMaster/releases"><img src="https://img.shields.io/github/downloads/Tidesx3/DisplayMaster/total?style=flat-square&color=00BFA5" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Tidesx3/DisplayMaster?style=flat-square&color=8FA8FF" alt="MIT license"></a>
+</p>
 
-Free, open source and built for low latency, an alternative to SuperDisplay.
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#get-started">Get started</a> •
+  <a href="docs/guide.md">User guide</a> •
+  <a href="#questions">Questions</a> •
+  <a href="#contributing">Contributing</a>
+</p>
 
----
+**DisplayMaster turns your Android tablet or phone into a second screen for your Windows PC.**
+Extend your desktop or mirror it, over USB or Wi-Fi, and draw on it with pen pressure and tilt.
+It's free and open source, with no account and no ads.
 
-## What you need
+## Features
 
-- A **Windows 10 (version 1809 or newer) or Windows 11** PC, 64-bit
-- Any graphics card. **NVIDIA, AMD and Intel** graphics encode the video themselves, which is fastest
-  (NVIDIA: driver 471.41 or newer, which covers GeForce GTX 600-series (Kepler) cards and later;
-  Intel support is new, please report how it works). Without such a graphics card, the processor
-  encodes instead, at up to about 1920 × 1200 and 60 Hz.
-- An **Android phone or tablet** with Android 7 or newer
-- A **USB cable**, or both devices on the **same Wi-Fi network**
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/pen-dark.png">
+        <img src="docs/images/pen-light.png" alt="Pen settings with an adjustable pressure curve">
+      </picture>
+      <h3>✍️ Draw with your pen</h3>
+      Pressure, tilt, hover, side button and eraser work in Photoshop, Krita, Clip Studio Paint, OneNote and other Windows Ink apps. Rest your palm on the screen, and set the pressure the way you like it.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/connection-dark.png">
+        <img src="docs/images/connection-light.png" alt="Connection page with USB, Wi-Fi and a QR code for the Android app">
+      </picture>
+      <h3>🔌 Plug in, or go wireless</h3>
+      Over USB, the PC installs the Android app and connects by itself. Over Wi-Fi, your device finds the PC, and a QR code gets you the app.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/quick-panel.png" alt="A tablet as second screen with the shortcut bar on the left and the quick panel on the right">
+      <h3>🎛️ Everything one swipe away</h3>
+      Swipe in from the right to switch between extend and mirror, pull over a window or open the keyboard. The shortcut bar on the left has undo, Ctrl, brush size and zoom.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/android-app.png" alt="The Android app's start page on a tablet">
+      <h3>📱 For tablets and phones</h3>
+      Use your finger as touch, mouse or trackpad. Rotating or unfolding the device resizes the screen automatically.
+    </td>
+  </tr>
+</table>
 
----
+**And more:**
 
-## Installation
+- 🚀 **Fast:** your graphics card (NVIDIA, AMD or Intel) encodes the video, at up to 120 Hz.
+- 🖥️ **A real second monitor:** put it left, right, above or below your main screen.
+- 🪟 **Move windows easily:** tap once on the device, or press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Win</kbd> + <kbd>→</kbd> on the PC.
+- 🔒 **Private:** Wi-Fi is encrypted, off by default, and every new device needs your OK.
+- 👥 **Several devices at once**, if one extra screen isn't enough.
+- 🌍 **English, German and Simplified Chinese.**
 
-1. Go to the **[Releases page](https://github.com/Tidesx3/DisplayMaster/releases)** and download
-   `DisplayMaster-Setup-<version>.exe`.
-2. Run the installer. It contains everything you need:
-   - the PC app
-   - the Android app (installed on your device automatically over USB)
-   - the virtual display driver (needed to **extend** your desktop)
-3. Windows may ask once whether to trust the driver publisher (**SignPath Foundation**). Click **Install**.
+## Get started
 
-During setup you can choose:
-- **Virtual display driver**: keep this on if you want to use the device as an extra monitor.
-- **Allow private Wi-Fi networks**: keep this on if you want to connect without a cable.
+**1. Install it on your PC.** [Download the latest version](https://github.com/Tidesx3/DisplayMaster/releases/latest) and run `DisplayMaster-Setup-<version>.exe`. It includes the Android app.
 
----
+**2. Connect your device.** Pick one:
 
-## Connecting your device
-
-### Option 1: USB (easiest)
-
-1. On your Android device, turn on **USB debugging**:
-   - Open *Settings → About phone* and tap **Build number** 7 times to unlock *Developer options*
-     (on Samsung: *Settings → About phone → Software information*).
-   - Go to *Settings → Developer options* and turn on **USB debugging**.
-2. Open **DisplayMaster** on your PC (Start menu or tray icon).
-3. Plug in your device. If it asks *"Allow USB debugging?"*, tap **Allow**.
-
-That's it. The PC installs and opens the app on your device, and it connects by itself.
-
-If you prefer to install or update the Android app yourself, turn off **Install the app on USB
-devices** in Settings. USB and Wi-Fi connections work the same either way.
-
-### Option 2: Wi-Fi
-
-1. On the PC, open DisplayMaster, go to the **Connection** page and turn on **Wi-Fi connections**.
-2. Don't have the app on your device yet? Scan the **QR code** on the Connection page with your
-   phone's camera. It downloads the Android app directly from your PC (no internet needed).
-3. Open the app on your device. Your PC appears under **On this network**.
-   If it doesn't, type in the address shown on the PC.
-4. **First connection only:** the PC and the device both show a **6-digit code**.
-   Check that they match, click **Allow** on the PC and tap **Codes match** on the device.
-
-From then on, the device connects without asking. You can un-pair a device anytime with
-**Forget** on the Connection page.
-
----
-
-## Using DisplayMaster
-
-### The quick panel (on your device)
-**Swipe in from the right edge** (or press **Back**) to open the quick panel. From there you can:
-
-- switch between **Extend** and **Mirror**
-- change how your finger works: **Touch**, **Mouse** or **Trackpad**
-- open the keyboard
-- show the performance overlay
-- disconnect
-
-### Touch gestures (Touch mode)
-| Gesture | Action |
+| 🔌 USB (easiest) | 📶 Wi-Fi |
 |---|---|
-| 2 fingers drag | Scroll |
-| 2 fingers pinch | Zoom |
-| 3 fingers swipe | Task View, show desktop, switch app |
+| Turn on **USB debugging** on your device ([how?](docs/guide.md#option-1-usb-easiest)) | In DisplayMaster on the PC, open **Connection** and turn on **Wi-Fi** |
+| Plug it into the PC | Scan the **QR code** there to get the Android app |
+| Tap **Allow** on the device | Open the app, tap your PC and compare the **6-digit code** |
 
-Palm rejection is built in, so you can rest your hand while drawing.
+**3. That's it.** Your device is now a second screen. The [user guide](docs/guide.md) shows what else it can do.
 
-### Drawing with a pen
-- Pressure, tilt, hover, side button and eraser work in Windows Ink apps.
-- Adjust the **pressure curve** (dead zone, full-pressure point, feel) in the settings, with a live preview.
-- The **shortcut bar** gives you quick buttons for drawing apps: undo/redo, hold or lock
-  Ctrl/Shift/Alt/Space, brush size, zoom and Esc.
+### What you need
 
-### Moving windows to your device
-- **One tap** on the device pulls over the window you last used on the PC.
-- A **window picker** lists all windows, and lets you send them back.
-- On the PC, press **Ctrl + Alt + Win + →** to send the active window to your device(s).
+- **PC:** Windows 11, or Windows 10 (version 1809 or newer), 64-bit
+- **Device:** a phone or tablet with Android 7 or newer
+- **Connection:** a USB cable that transfers data, or the same Wi-Fi network
+- **Graphics card:** any. NVIDIA (driver 471.41 or newer), AMD and Intel are fastest. Without one of these, the processor does the work, at up to about 1920 × 1200 and 60 Hz.
 
-### Where the screen sits
-In the device's settings on the PC you can choose whether the device is **left, right, above or
-below** your main monitor, just like with a normal second monitor.
+Intel graphics support is new. [Tell us how it works for you!](https://github.com/Tidesx3/DisplayMaster/issues/new/choose)
 
-### Settings on the PC
-Bitrate, frame-rate limit, resolution, video format, **Install the app on USB devices** (on by
-default — turn off to manage the Android app yourself), and **Start when I sign in** (off by default).
+## Questions
 
-### Tray icon
-Closing or minimizing the window keeps DisplayMaster running in the tray.
-To stop it completely, right-click the tray icon and choose **Quit**.
+<details>
+<summary><b>Windows warns me about the installer. Is it safe?</b></summary>
+<br>
 
----
+The installer isn't signed with a paid certificate, so Windows may say "Windows protected your PC". Click **More info**, then **Run anyway**. Only download it from the [Releases page](https://github.com/Tidesx3/DisplayMaster/releases).
 
-## Updates
+During setup, Windows may also ask whether you trust **SignPath Foundation**. That's the publisher of the virtual display driver, which is needed to extend your desktop.
+</details>
 
-DisplayMaster checks for new versions twice a day. When one is available, click **Update now**.
-It downloads, checks and installs the update for you (one admin prompt). Devices connected over
-USB get the matching Android app automatically.
+<details>
+<summary><b>Do I have to turn on USB debugging?</b></summary>
+<br>
 
----
+Only for USB. Over Wi-Fi it works without. USB without debugging is planned.
+</details>
 
-## Tips for specific devices
+<details>
+<summary><b>Can others on my network see my screen?</b></summary>
+<br>
 
-- **Galaxy Tab S7+:** full resolution (2800×1752) at 120 Hz with S Pen pressure, tilt, hover and button.
-- **Galaxy Z Fold 7:** has no pen support, so use **Trackpad** or **Mouse** mode. Folding,
-  unfolding and rotating resize the screen automatically.
-- **Laptops with two graphics chips (e.g. Zephyrus G14):** DisplayMaster uses the graphics chip
-  that's already driving your screen, so it won't wake the power-hungry dedicated GPU unnecessarily.
+No. Everything sent over Wi-Fi is encrypted, and a new device can only connect after you compare a 6-digit code and allow it on the PC. Wi-Fi is off until you turn it on.
+</details>
 
----
+<details>
+<summary><b>Does it work with an iPad or a Mac?</b></summary>
+<br>
 
-## Troubleshooting
+No, only with Android devices and Windows PCs.
+</details>
 
-**My device isn't detected over USB**
-- Make sure **USB debugging** is on and you tapped **Allow** on the device.
-- Try a different cable. Some cables only charge and can't transfer data.
+<details>
+<summary><b>My device doesn't show up, or something else is wrong</b></summary>
+<br>
 
-**My PC doesn't show up over Wi-Fi**
-- Both devices must be on the **same network**.
-- In Windows, the network must be set to **Private** (not Public). DisplayMaster only allows
-  Wi-Fi connections on private networks for your safety.
-- Try typing the address shown on the PC's Connection page.
-
-**Something else is wrong**
-Go to **Settings → Export logs**. This saves `DisplayMaster-logs-<date>.txt` to your desktop.
-Attach it when you [open an issue](https://github.com/Tidesx3/DisplayMaster/issues).
-The file contains device names and IP addresses, but **no keys and nothing from your screen**.
-If the app won't open at all, run `DisplayMaster.exe --export-logs` instead.
-
----
-
-## Privacy & security
-
-- **Wi-Fi is off by default.**
-- **Everything sent over Wi-Fi is encrypted.** Nobody else on your network can see your screen
-  or send input to your PC.
-- The **6-digit code** on first connection makes sure you're really talking to your own device.
-- **USB** connections are trusted, because they already require you to approve USB debugging on the device.
-
----
-
-## Uninstalling
-
-Go to **Windows Settings → Apps** and uninstall DisplayMaster. This removes everything it set up.
-The virtual display driver is only removed if DisplayMaster installed it (you'll be asked).
-
----
+The guide has a [troubleshooting section](docs/guide.md#troubleshooting). If that doesn't help, [open an issue](https://github.com/Tidesx3/DisplayMaster/issues/new/choose) and attach your logs (**Settings → Export logs**).
+</details>
 
 ## Coming soon
 
 - Connecting over USB **without** USB debugging
 - Wintab driver support and pen button remapping
 
----
+## Contributing
 
-<details>
-<summary><b>For developers</b> (building, testing, architecture)</summary>
+Everyone can help, not only programmers:
 
-### How it works
+- 🐛 **Found a bug or have an idea?** [Open an issue](https://github.com/Tidesx3/DisplayMaster/issues/new/choose).
+- 🌍 **Speak another language?** Translate the [PC app](windows/ui/DisplayMaster.App/Strings/en-US/Resources.resw), the [Android app](android/app/src/main/res/values/strings.xml) and the [installer](windows/installer/lang/en.isl).
+- 🛠️ **Want to build it yourself?** See [Developing DisplayMaster](docs/development.md).
 
-```
- Windows PC                                              Android device
- ┌───────────────────────────────────────────┐          ┌──────────────────────────────┐
- │ DisplayMaster (WinUI 3 tray + settings)    │          │ DisplayMaster app (Compose)  │
- │        │ named pipe (JSON)                 │          │   pen/touch/keys ─┐          │
- │ DisplayMasterHost.exe (C++20 engine)       │  USB     │                   ▼          │
- │  virtual monitor (VDD) → DXGI capture      │ (adb) or │  C++ client ─► MediaCodec    │
- │  → cursor + scale/convert (D3D11) → NVENC/ │◄──Wi-Fi─►│  (low-latency) ─► Surface    │
- │    AMF encode ─► framed protocol ─────────►│          │                              │
- │  ◄─ Synthetic Pointer / SendInput injection│          │                              │
- └───────────────────────────────────────────┘          └──────────────────────────────┘
-```
-
-The engine runs elevated and windowless through an on-demand scheduled task
-(`\DisplayMaster\Engine`), so pen/touch input reaches admin apps without UAC prompts.
-It starts with the app and stops on *Quit*.
-
-### Repository
-
-| Path | What |
-|---|---|
-| `protocol/` | Shared C++ wire protocol, input math (pen tilt, mapping, letterboxing), keymap. Built for MSVC *and* the Android NDK. |
-| `windows/host/` | C++ engine: virtual display control, capture, encoders, transports, input injection, control API. |
-| `windows/ui/DisplayMaster.App/` | WinUI 3 app: tray icon, device cards with live stats, connection settings, Wi-Fi device approval. |
-| `android/` | Android app: Kotlin/Compose UI + NDK core (decoder, network client). |
-| `tools/` | Icon generator, window screenshot helper, packaging. |
-| `third_party/` | Vendored MIT headers: NVIDIA `nvEncodeAPI.h` (13.1, and 11.1 in `nvenc/v11` from FFmpeg's nv-codec-headers), AMD AMF. |
-
-### Building
-
-**Windows engine (C++)** requires Visual Studio 2022 with the C++ workload.
-```
-cmake --preset windows-x64
-cmake --build --preset release
-```
-Output: `build/windows-x64/windows/host/Release/DisplayMasterHost.exe`
-
-**Windows app (C# / WinUI 3)** requires the .NET 10 SDK.
-```
-cd windows/ui/DisplayMaster.App
-dotnet build -c Release -p:Platform=x64
-```
-In a dev checkout the app finds and starts the engine from the CMake output folder.
-
-**Android app** requires JDK 17+ and the Android SDK (Gradle installs the NDK).
-```
-cd android
-gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-```
-minSdk 24 (Android 7). Native libraries are 16 KB page aligned.
-
-### Testing
-```
-ctest --preset debug
-build\windows-x64\protocol\tests\Debug\dm_protocol_tests.exe    # wire format, pen math, keymap
-build\windows-x64\windows\host\Debug\dm_host_tests.exe          # VDD config, cursor rendering (WARP), JSON, approvals
-powershell -File tools\integration_test.ps1                     # engine + simulated devices, incl. 3 at once
-```
-`dm_testclient` connects any number of simulated devices to a running engine and checks
-handshake, keyframes, bitstream format and keyframe-on-request.
-
-### Packaging
-```
-powershell -ExecutionPolicy Bypass -File tools\package.ps1 -Version 0.1.0
-# -> dist\DisplayMaster-Setup-0.1.0.exe   (needs Inno Setup 7: winget install JrSoftware.InnoSetup)
-powershell -ExecutionPolicy Bypass -File tools\package.ps1 -Version 0.2.0 -Publish
-# also creates GitHub release v0.2.0 -> installed apps offer the update
-```
-`-Version` sets the engine, PC app and Android app versions alike. The Android app is signed with
-the project's release keys, which only the maintainer has ([docs/android-signing.md](docs/android-signing.md));
-without them, add `-SkipAndroid`.
-
-Silent install: `DisplayMaster-Setup-<version>.exe /VERYSILENT /TASKS="vdd,firewall"`
-Silent uninstall: `unins000.exe /VERYSILENT`
-
-### Engine command line
-The engine has no console window; in PowerShell, pipe into `Out-Host`.
-```
-DisplayMasterHost.exe --list-monitors | Out-Host   # all monitors incl. virtual ones
-DisplayMasterHost.exe --probe-encoders             # which GPU encodes which codec, with timings
-DisplayMasterHost.exe --selftest 5 --out x.hevc    # capture+encode the main screen, no device needed
-DisplayMasterHost.exe -v --no-input                # verbose; log device input instead of injecting it
-```
-Other flags: `--mode extend|mirror`, `--codec h264|hevc|av1`, `--encoder nvenc|amf|mf|software` (tests: `nvenc-compat`, `none`),
-`--bitrate <kbps>`, `--fps <n>`, `--scale <f>`, `--port <n>`, `--wifi`, `--no-adb`, `--no-launch`, `--log <file>`.
-
-### Technical details
-- **Video:** NVENC / AMF hardware encoding (H.264, HEVC, AV1 on RTX 40 / RDNA3), cursor
-  composited on the GPU, 120 Hz with start-to-start frame pacing, one shared capture per monitor
-  for multiple devices. NVENC is built twice: against the current SDK (13.1) and against SDK 11.1
-  for drivers that don't support 13.1 yet; the engine picks by the driver's NVENC version.
-  Where neither NVENC nor AMF can ever run (Intel graphics, a driver too old for either), Windows
-  Media Foundation: the GPU's encoder through Windows, else Microsoft's H.264 encoder on the CPU,
-  limited to 1920 × 1200 at 60 Hz (`windows/host/src/encode/mf_encoder.cpp`).
-- **Wi-Fi transport:** UDP with adaptive Reed-Solomon loss repair and automatic TCP fallback.
-  Lost frames are repaired with recovery frames (NVENC reference invalidation, HEVC/AV1),
-  keyframe fallback on AMF / H.264.
-- **Encryption:** Noise XX handshake (X25519, ChaCha20-Poly1305, BLAKE2b via
-  [Monocypher](https://monocypher.org)), verified against the official test vectors.
-  The PC key is stored DPAPI-protected in `%LOCALAPPDATA%\DisplayMaster\identity.key`.
-  See `protocol/include/dm/noise.h`.
-- **Keyboard:** hardware keys are sent as scancodes, so AZERTY/QWERTZ layouts work correctly.
-
-</details>
-
----
+Thanks to [everyone who has contributed](https://github.com/Tidesx3/DisplayMaster/graphs/contributors)! If you like DisplayMaster, a ⭐ helps others find it.
 
 ## License
 
-MIT. Third-party headers keep their own licenses (see `third_party/`).
+[MIT](LICENSE). Third-party code keeps its own licenses (see [`third_party/`](third_party/)).
