@@ -101,7 +101,7 @@
             </Border>
 
             <!-- Connected devices -->
-            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Devices}">
+            <ItemsRepeater x:Name="DeviceList" ItemsSource="{x:Bind ViewModel.Devices}">
                 <ItemsRepeater.Layout>
                     <StackLayout Spacing="12" />
                 </ItemsRepeater.Layout>
