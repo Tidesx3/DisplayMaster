@@ -23,7 +23,8 @@ public sealed partial class ConnectionPage : Page
         TrustedList.ItemsSource = null;
     }
 
-    public static string YesNo(bool value, string yes, string no) => value ? yes : no;
+    /// <summary>One of two texts from the resources, by key.</summary>
+    public static string Pick(bool value, string yesKey, string noKey) => Services.Loc.S(value ? yesKey : noKey);
 
     private void Forget_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
     {

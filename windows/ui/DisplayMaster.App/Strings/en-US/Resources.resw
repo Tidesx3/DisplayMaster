@@ -214,6 +214,21 @@
   <data name="ConnectionPage_18.Content" xml:space="preserve">
     <value>Restart as administrator</value>
   </data>
+  <data name="Driver_Installed" xml:space="preserve">
+    <value>installed</value>
+  </data>
+  <data name="Driver_NotInstalled" xml:space="preserve">
+    <value>not installed</value>
+  </data>
+  <data name="Answer_Yes" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="Answer_No" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="Usb_None" xml:space="preserve">
+    <value>none</value>
+  </data>
   <data name="SettingsPage_1.Text" xml:space="preserve">
     <value>Settings</value>
   </data>
