@@ -360,7 +360,10 @@ std::string Host::handle_control(const std::string& request) {
         // Whether a USB device gets the bundled DisplayMaster app installed on connect.
         const bool enabled = json::get_bool(request, "enabled").value_or(true);
         config_.set_bool("adb_auto_install", enabled);
-        opts_.adb_auto_install = enabled;
+        {
+            std::lock_guard lock(mu_);
+            opts_.adb_auto_install = enabled;
+        }
         adb_.set_auto_install(enabled);
         DM_LOGI("App auto-install on USB connect %s", enabled ? "enabled" : "disabled");
         return ok_json();
@@ -383,14 +386,14 @@ std::string Host::status_json() {
     w.key("host").begin_object();
     w.field("name", to_utf8(name)).field("port", static_cast<int>(opts_.port)).field("wifi", allow_wifi_);
     w.field("window_hotkey", config_.get_bool("window_hotkey", true)).field("window_hotkey_active", windows_.hotkey_active());
-    w.field("adb_auto_install", opts_.adb_auto_install.value_or(true));
     PressureCurve pen;
     HostOptions stream;
     {
-        std::lock_guard lock(mu_);  // set_pen / set_stream write them under this lock
+        std::lock_guard lock(mu_);  // set_pen / set_stream / set_adb_auto_install write them under this lock
         pen = opts_.pen_curve;
         stream = opts_;
     }
+    w.field("adb_auto_install", stream.adb_auto_install.value_or(true));
     w.key("stream")
         .begin_object()
         .field("codec", codec_setting(stream.codec))

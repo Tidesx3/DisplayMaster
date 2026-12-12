@@ -40,7 +40,7 @@ private:
     std::wstring adb_;
     uint16_t port_ = 0;
     bool auto_launch_ = true;
-    bool auto_install_ = true;
+    std::atomic<bool> auto_install_{true};  // set from the control pipe while the loop runs
     std::set<std::string> configured_;  // serials with adb reverse set up
     std::set<std::string> warned_;      // unauthorized serials already reported
     std::thread thread_;
