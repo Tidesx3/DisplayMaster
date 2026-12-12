@@ -1,5 +1,15 @@
 ; DisplayMaster's own installer texts: German. See en.isl for how to add a language.
 
+[Messages]
+WelcomeLabel1=Das Tablet als zweiter Bildschirm
+WelcomeLabel2=DisplayMaster macht ein Android-Tablet oder -Smartphone zum zweiten Bildschirm für diesen PC.%n%n•  Desktop erweitern oder duplizieren%n•  Über USB oder WLAN verbinden%n•  Mit Stift und Touch bedienen%n%nInstalliert wird [name/ver].
+WizardSelectTasks=Optionen
+SelectTasksDesc=Was soll eingerichtet werden?
+SelectTasksLabel2=Empfohlen: beides eingeschaltet lassen.
+FinishedHeadingLabel=DisplayMaster ist installiert
+FinishedLabel=DisplayMaster ist bereit. Zum Verbinden von Tablet oder Smartphone einfach starten.
+ClickFinish=
+
 [CustomMessages]
 ComponentsGroup=Komponenten:
 TaskVdd=Virtuellen Bildschirmtreiber installieren (nötig, um den Desktop zu erweitern)
