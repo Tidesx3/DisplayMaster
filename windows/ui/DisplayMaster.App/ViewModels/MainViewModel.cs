@@ -187,6 +187,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 if (h.Pen is { } pen) Pen.Load(pen);
                 if (h.Stream is { } stream) Settings.Load(stream);
                 Settings.LoadWindowHotkey(h.WindowHotkey, h.WindowHotkeyActive);
+                Settings.LoadAdbAutoInstall(h.AdbAutoInstall);
             }
             _applyingHostState = false;
             SyncDevices(status?.Sessions ?? new List<SessionInfo>());

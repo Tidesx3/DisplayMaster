@@ -101,7 +101,7 @@ int AdbManager::run(const std::wstring& cmdline, std::string& output, uint32_t t
     return static_cast<int>(code);
 }
 
-bool AdbManager::start(uint16_t port, bool auto_launch_app) {
+bool AdbManager::start(uint16_t port, bool auto_launch_app, bool auto_install_app) {
     adb_ = find_adb();
     if (adb_.empty()) {
         DM_LOGW("adb.exe not found - USB (ADB) connections disabled");
@@ -110,6 +110,7 @@ bool AdbManager::start(uint16_t port, bool auto_launch_app) {
     DM_LOGI("ADB: %s", to_utf8(adb_).c_str());
     port_ = port;
     auto_launch_ = auto_launch_app;
+    auto_install_ = auto_install_app;
     running_ = true;
     thread_ = std::thread([this] { loop(); });
     return true;
@@ -190,7 +191,8 @@ void AdbManager::loop() {
                     continue;
                 }
                 DM_LOGI("ADB: %s ready (reverse tcp:%u)", serial.c_str(), port_);
-                ensure_app_installed(adb, s);
+                if (auto_install_) ensure_app_installed(adb, s);
+                else DM_LOGI("ADB: skipping the app check on %s (auto-install is off)", serial.c_str());
                 if (auto_launch_)
                     run(adb + L" -s " + s + L" shell am start -n " + to_wide(kAppComponent) +
                             L" --ez com.displaymaster.extra.USB_CONNECT true",
