@@ -225,6 +225,8 @@ private fun QuickPanel(
     Surface(
         shape = RoundedCornerShape(topStart = 28.dp, bottomStart = 28.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.96f),
+        // A see-through color has no text color of its own in the theme: it would fall back to black.
+        contentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 6.dp,
         shadowElevation = 12.dp,
         modifier = Modifier.width(320.dp).fillMaxHeight(0.92f),
