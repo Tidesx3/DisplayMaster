@@ -55,6 +55,9 @@ During setup you can choose:
 
 That's it. The PC installs and opens the app on your device, and it connects by itself.
 
+If you prefer to install or update the Android app yourself, turn off **Install the app on USB
+devices** in Settings. USB and Wi-Fi connections work the same either way.
+
 ### Option 2: Wi-Fi
 
 1. On the PC, open DisplayMaster, go to the **Connection** page and turn on **Wi-Fi connections**.
@@ -106,7 +109,8 @@ In the device's settings on the PC you can choose whether the device is **left, 
 below** your main monitor, just like with a normal second monitor.
 
 ### Settings on the PC
-Bitrate, frame-rate limit, resolution, video format and **Start when I sign in** (off by default).
+Bitrate, frame-rate limit, resolution, video format, **Install the app on USB devices** (on by
+default — turn off to manage the Android app yourself), and **Start when I sign in** (off by default).
 
 ### Tray icon
 Closing or minimizing the window keeps DisplayMaster running in the tray.
