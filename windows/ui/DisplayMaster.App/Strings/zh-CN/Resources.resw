@@ -25,6 +25,9 @@
   <data name="MainWindow_7.Content" xml:space="preserve">
     <value>稍后</value>
   </data>
+  <data name="MainWindow_8.Content" xml:space="preserve">
+    <value>新手指南</value>
+  </data>
   <data name="DevicesPage_1.Text" xml:space="preserve">
     <value>设备</value>
   </data>
@@ -477,5 +480,132 @@
   </data>
   <data name="SettingsPage_28.Text" xml:space="preserve">
     <value>DisplayMaster 会在插入设备时安装 Android 应用，让设备上的应用保持最新。如果你希望自己安装或更新应用，可以关闭此选项；无论是否关闭，USB 和 Wi-Fi 连接仍可正常使用。</value>
+  </data>
+  <data name="GuideView_1.Text" xml:space="preserve">
+    <value>欢迎使用 DisplayMaster</value>
+  </data>
+  <data name="GuideView_2.Text" xml:space="preserve">
+    <value>将你的 Android 平板电脑或手机用作这台电脑的第二屏幕。你想如何连接？</value>
+  </data>
+  <data name="GuideView_3.Text" xml:space="preserve">
+    <value>USB 数据线</value>
+  </data>
+  <data name="GuideView_4.Text" xml:space="preserve">
+    <value>速度最快，也最稳定。应用会自动安装到设备上。</value>
+  </data>
+  <data name="GuideView_5.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="GuideView_6.Text" xml:space="preserve">
+    <value>无需线缆。扫描二维码即可获取应用。</value>
+  </data>
+  <data name="GuideView_7.Text" xml:space="preserve">
+    <value>使用 USB 数据线连接</value>
+  </data>
+  <data name="GuideView_8.Text" xml:space="preserve">
+    <value>在设备上开启 USB 调试</value>
+  </data>
+  <data name="GuideView_9.Text" xml:space="preserve">
+    <value>打开“设置 › 关于手机”（或“关于平板电脑”），连续点按“版本号”7 次。三星设备请在“软件信息”中点按“编译编号”。</value>
+  </data>
+  <data name="GuideView_10.Text" xml:space="preserve">
+    <value>然后在“设置”中打开“开发者选项”（部分设备位于“系统”下），并开启“USB 调试”。</value>
+  </data>
+  <data name="GuideView_11.Text" xml:space="preserve">
+    <value>三星设备上该选项显示为灰色？请先在“设置 › 安全和隐私”中关闭 Auto Blocker。</value>
+  </data>
+  <data name="GuideView_12.Text" xml:space="preserve">
+    <value>将设备连接到这台电脑</value>
+  </data>
+  <data name="GuideView_13.Text" xml:space="preserve">
+    <value>如果没有反应，请换一根线：有些线只能充电。</value>
+  </data>
+  <data name="GuideView_14.Text" xml:space="preserve">
+    <value>在设备上点击“允许”</value>
+  </data>
+  <data name="GuideView_15.Text" xml:space="preserve">
+    <value>设备会询问是否允许 USB 调试。允许后，应用会自动安装并连接。</value>
+  </data>
+  <data name="GuideView_16.Text" xml:space="preserve">
+    <value>通过 Wi-Fi 连接</value>
+  </data>
+  <data name="GuideView_17.Text" xml:space="preserve">
+    <value>在这台电脑上允许 Wi-Fi 连接</value>
+  </data>
+  <data name="GuideView_18.Text" xml:space="preserve">
+    <value>电脑和设备必须在同一网络中。仅对你信任的网络开启此功能。</value>
+  </data>
+  <data name="GuideView_19.OnContent" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="GuideView_19.OffContent" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="GuideView_20.Text" xml:space="preserve">
+    <value>在设备上获取应用</value>
+  </data>
+  <data name="GuideView_21.Text" xml:space="preserve">
+    <value>用设备的摄像头扫描二维码，然后打开下载的文件安装应用。Android 可能会询问一次是否允许从浏览器安装。</value>
+  </data>
+  <data name="GuideView_22.Text" xml:space="preserve">
+    <value>在应用中选择这台电脑</value>
+  </data>
+  <data name="GuideView_23.Text" xml:space="preserve">
+    <value>它会显示在“此网络上的电脑”下。如果没有显示，请输入此地址：</value>
+  </data>
+  <data name="GuideView_24.Text" xml:space="preserve">
+    <value>随后两个屏幕都会显示验证码。如果一致，请在电脑上点击“允许”，并在设备上点击“代码一致”。</value>
+  </data>
+  <data name="GuideView_25.Text" xml:space="preserve">
+    <value>一切就绪。以下三点值得了解：</value>
+  </data>
+  <data name="GuideView_26.Text" xml:space="preserve">
+    <value>设备上的快捷面板</value>
+  </data>
+  <data name="GuideView_27.Text" xml:space="preserve">
+    <value>从屏幕右边缘向内滑动，即可切换“扩展”和“镜像”、选择手指输入方式或断开连接。</value>
+  </data>
+  <data name="GuideView_28.Text" xml:space="preserve">
+    <value>移动窗口</value>
+  </data>
+  <data name="GuideView_29.Text" xml:space="preserve">
+    <value>像使用普通的第二台显示器一样把窗口拖过去，或按 Ctrl + Alt + Win + → 发送活动窗口。</value>
+  </data>
+  <data name="GuideView_30.Text" xml:space="preserve">
+    <value>在后台继续运行</value>
+  </data>
+  <data name="GuideView_31.Text" xml:space="preserve">
+    <value>关闭窗口不会断开设备。要停止 DisplayMaster，请右键点击通知区域中的图标，然后选择“退出”。</value>
+  </data>
+  <data name="GuideView_32.Content" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="GuideView_33.Content" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="GuideView_34.Content" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="GuideView_35.Content" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Guide_Starting" xml:space="preserve">
+    <value>正在启动 DisplayMaster…</value>
+  </data>
+  <data name="Guide_Waiting" xml:space="preserve">
+    <value>正在等待你的设备…</value>
+  </data>
+  <data name="Guide_WifiOff" xml:space="preserve">
+    <value>请开启 Wi-Fi 连接以继续。</value>
+  </data>
+  <data name="Guide_UsbAllow" xml:space="preserve">
+    <value>已找到设备。请解锁设备并点击“允许”。</value>
+  </data>
+  <data name="Guide_UsbFound" xml:space="preserve">
+    <value>已找到设备。如果应用没有很快自动打开，请手动打开。</value>
+  </data>
+  <data name="Guide_Connected" xml:space="preserve">
+    <value>{0} 已连接</value>
+    <comment>{0}: device name</comment>
   </data>
 </root>

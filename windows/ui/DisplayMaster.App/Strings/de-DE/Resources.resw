@@ -25,6 +25,9 @@
   <data name="MainWindow_7.Content" xml:space="preserve">
     <value>Später</value>
   </data>
+  <data name="MainWindow_8.Content" xml:space="preserve">
+    <value>Erste Schritte</value>
+  </data>
   <data name="DevicesPage_1.Text" xml:space="preserve">
     <value>Geräte</value>
   </data>
@@ -480,5 +483,132 @@
   </data>
   <data name="VideoError_ThisGpu" xml:space="preserve">
     <value>die Grafikkarte dieses PCs</value>
+  </data>
+  <data name="GuideView_1.Text" xml:space="preserve">
+    <value>Willkommen bei DisplayMaster</value>
+  </data>
+  <data name="GuideView_2.Text" xml:space="preserve">
+    <value>Nutze dein Android-Tablet oder Handy als zweiten Bildschirm für diesen PC. Wie möchtest du es verbinden?</value>
+  </data>
+  <data name="GuideView_3.Text" xml:space="preserve">
+    <value>USB-Kabel</value>
+  </data>
+  <data name="GuideView_4.Text" xml:space="preserve">
+    <value>Am schnellsten und zuverlässigsten. Die App wird automatisch auf dem Gerät installiert.</value>
+  </data>
+  <data name="GuideView_5.Text" xml:space="preserve">
+    <value>WLAN</value>
+  </data>
+  <data name="GuideView_6.Text" xml:space="preserve">
+    <value>Ganz ohne Kabel. Die App bekommst du über einen QR-Code.</value>
+  </data>
+  <data name="GuideView_7.Text" xml:space="preserve">
+    <value>Mit USB-Kabel verbinden</value>
+  </data>
+  <data name="GuideView_8.Text" xml:space="preserve">
+    <value>USB-Debugging auf dem Gerät einschalten</value>
+  </data>
+  <data name="GuideView_9.Text" xml:space="preserve">
+    <value>Öffne Einstellungen › Über das Telefon (oder Tablet) und tippe 7-mal auf „Build-Nummer“. Bei Samsung steht sie unter Softwareinformationen.</value>
+  </data>
+  <data name="GuideView_10.Text" xml:space="preserve">
+    <value>Öffne dann in den Einstellungen die Entwickleroptionen (bei manchen Geräten unter „System“) und schalte USB-Debugging ein.</value>
+  </data>
+  <data name="GuideView_11.Text" xml:space="preserve">
+    <value>Auf einem Samsung-Gerät ausgegraut? Schalte zuerst unter Einstellungen › Sicherheit und Datenschutz den Auto Blocker aus.</value>
+  </data>
+  <data name="GuideView_12.Text" xml:space="preserve">
+    <value>Gerät an diesen PC anschließen</value>
+  </data>
+  <data name="GuideView_13.Text" xml:space="preserve">
+    <value>Wenn nichts passiert, probiere ein anderes Kabel: Manche können nur laden.</value>
+  </data>
+  <data name="GuideView_14.Text" xml:space="preserve">
+    <value>Auf dem Gerät „Zulassen“ antippen</value>
+  </data>
+  <data name="GuideView_15.Text" xml:space="preserve">
+    <value>Das Gerät fragt, ob USB-Debugging zugelassen werden soll. Danach wird die App installiert und verbindet sich von selbst.</value>
+  </data>
+  <data name="GuideView_16.Text" xml:space="preserve">
+    <value>Über WLAN verbinden</value>
+  </data>
+  <data name="GuideView_17.Text" xml:space="preserve">
+    <value>WLAN-Verbindungen auf diesem PC erlauben</value>
+  </data>
+  <data name="GuideView_18.Text" xml:space="preserve">
+    <value>PC und Gerät müssen im selben Netzwerk sein. Schalte das nur in Netzwerken ein, denen du vertraust.</value>
+  </data>
+  <data name="GuideView_19.OnContent" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="GuideView_19.OffContent" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="GuideView_20.Text" xml:space="preserve">
+    <value>App auf das Gerät holen</value>
+  </data>
+  <data name="GuideView_21.Text" xml:space="preserve">
+    <value>Scanne den QR-Code mit der Kamera des Geräts und öffne dann die heruntergeladene Datei, um die App zu installieren. Android fragt eventuell einmal, ob Installationen aus dem Browser erlaubt sind.</value>
+  </data>
+  <data name="GuideView_22.Text" xml:space="preserve">
+    <value>Diesen PC in der App auswählen</value>
+  </data>
+  <data name="GuideView_23.Text" xml:space="preserve">
+    <value>Er erscheint unter „In diesem Netzwerk“. Wenn nicht, gib diese Adresse ein:</value>
+  </data>
+  <data name="GuideView_24.Text" xml:space="preserve">
+    <value>Danach zeigen beide Bildschirme einen Code. Wenn er gleich ist, klicke am PC auf „Zulassen“ und tippe auf dem Gerät auf „Codes stimmen überein“.</value>
+  </data>
+  <data name="GuideView_25.Text" xml:space="preserve">
+    <value>Alles bereit. Drei Dinge, die du wissen solltest:</value>
+  </data>
+  <data name="GuideView_26.Text" xml:space="preserve">
+    <value>Schnellmenü auf dem Gerät</value>
+  </data>
+  <data name="GuideView_27.Text" xml:space="preserve">
+    <value>Wische vom rechten Rand nach innen, um zwischen „Erweitern“ und „Spiegeln“ zu wechseln, die Fingereingabe einzustellen oder die Verbindung zu trennen.</value>
+  </data>
+  <data name="GuideView_28.Text" xml:space="preserve">
+    <value>Fenster verschieben</value>
+  </data>
+  <data name="GuideView_29.Text" xml:space="preserve">
+    <value>Zieh ein Fenster wie auf jeden zweiten Monitor hinüber oder drücke Strg + Alt + Win + →, um das aktive Fenster zu schicken.</value>
+  </data>
+  <data name="GuideView_30.Text" xml:space="preserve">
+    <value>Läuft im Hintergrund weiter</value>
+  </data>
+  <data name="GuideView_31.Text" xml:space="preserve">
+    <value>Wenn du das Fenster schließt, bleibt das Gerät verbunden. Zum Beenden klicke im Infobereich mit der rechten Maustaste auf das Symbol und wähle „Beenden“.</value>
+  </data>
+  <data name="GuideView_32.Content" xml:space="preserve">
+    <value>Überspringen</value>
+  </data>
+  <data name="GuideView_33.Content" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="GuideView_34.Content" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="GuideView_35.Content" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Guide_Starting" xml:space="preserve">
+    <value>DisplayMaster wird gestartet…</value>
+  </data>
+  <data name="Guide_Waiting" xml:space="preserve">
+    <value>Warte auf dein Gerät…</value>
+  </data>
+  <data name="Guide_WifiOff" xml:space="preserve">
+    <value>Schalte WLAN-Verbindungen ein, um fortzufahren.</value>
+  </data>
+  <data name="Guide_UsbAllow" xml:space="preserve">
+    <value>Gerät gefunden. Entsperre es und tippe auf „Zulassen“.</value>
+  </data>
+  <data name="Guide_UsbFound" xml:space="preserve">
+    <value>Gerät gefunden. Falls sich die App dort nicht gleich öffnet, öffne sie selbst.</value>
+  </data>
+  <data name="Guide_Connected" xml:space="preserve">
+    <value>{0} ist verbunden</value>
+    <comment>{0}: device name</comment>
   </data>
 </root>

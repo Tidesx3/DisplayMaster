@@ -80,6 +80,7 @@ public partial class App : Application
             if (e.DidPresenterChange || sender.Presenter is not OverlappedPresenter p) return;
             if (p.State == OverlappedPresenterState.Minimized && sender.IsVisible) HideToTray();
         };
+        ViewModel.Guide.OpenForNewUsers();
         CreateTrayIcon();
         // The installer replaces this app and the engine, then starts the app again.
         ViewModel.Update.InstallerStarted += () => _ = QuitAsync();
@@ -130,6 +131,12 @@ public partial class App : Application
             {
                 _window.ShowPage(page);
                 await Task.Delay(300);
+            }
+            ViewModel.Guide.Open();
+            foreach (var step in Enum.GetValues<GuideStep>())
+            {
+                ViewModel.Guide.Step = step;
+                await Task.Delay(100);
             }
             Environment.Exit(0);
         });

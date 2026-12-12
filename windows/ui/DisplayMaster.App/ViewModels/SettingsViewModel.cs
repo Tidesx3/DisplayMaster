@@ -173,13 +173,13 @@ public sealed partial class SettingsViewModel : ObservableObject
     // App-only preferences (the engine keeps its own in host.ini).
     private const string AppKey = @"Software\DisplayMaster\App";
 
-    private static int ReadAppSetting(string name, int fallback)
+    internal static int ReadAppSetting(string name, int fallback)
     {
         using var key = Registry.CurrentUser.OpenSubKey(AppKey);
         return key?.GetValue(name) is int v ? v : fallback;
     }
 
-    private static void WriteAppSetting(string name, int value)
+    internal static void WriteAppSetting(string name, int value)
     {
         try
         {

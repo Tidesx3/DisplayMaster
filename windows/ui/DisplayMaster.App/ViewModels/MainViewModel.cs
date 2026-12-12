@@ -103,6 +103,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public PenViewModel Pen { get; }
     public UpdateViewModel Update { get; }
     public SettingsViewModel Settings { get; }
+    public GuideViewModel Guide { get; }
     public ObservableCollection<TrustedDevice> TrustedDevices { get; } = new();
     private readonly HashSet<int> _announcedApprovals = new();
 
@@ -118,6 +119,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty] public partial bool VddInstalled { get; set; } = true;
     [ObservableProperty] public partial bool AdbAvailable { get; set; } = true;
     [ObservableProperty] public partial bool UsbPromptPending { get; set; }
+    [ObservableProperty] public partial bool UsbDeviceReady { get; set; }
     [ObservableProperty] public partial string AddressesText { get; set; } = "";
     [ObservableProperty] public partial string UsbDevicesText { get; set; } = "";
     [ObservableProperty] public partial int Port { get; set; } = 47800;
@@ -155,6 +157,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Pen = new PenViewModel(_host, dispatcher);
         Update = new UpdateViewModel(dispatcher);
         Settings = new SettingsViewModel(_host, dispatcher);
+        Guide = new GuideViewModel(this);  // before the first poll: that starts the engine
         _timer = dispatcher.CreateTimer();
         _timer.Interval = TimeSpan.FromSeconds(1);
         _timer.Tick += async (_, _) => await PollAsync();
@@ -180,6 +183,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 VddInstalled = h.Vdd;
                 AdbAvailable = h.Adb;
                 UsbPromptPending = h.AdbUnauthorized.Count > 0;
+                UsbDeviceReady = h.AdbReady.Count > 0;
                 // The engine lists the best address first; one is all a device needs.
                 AddressesText = h.Addresses.Count > 0 ? h.Addresses[0] : Loc.S("Network_None");
                 ApkUrl = h.Wifi && h.Addresses.Count > 0 && !string.IsNullOrEmpty(h.ApkPath)
