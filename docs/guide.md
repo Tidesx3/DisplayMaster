@@ -23,12 +23,16 @@ During setup you can choose:
 
 ## Connecting your device
 
+The first time you open DisplayMaster, a short guide takes you through these steps. You can open it
+again at any time with **Getting started** in the menu on the left.
+
 ### Option 1: USB (easiest)
 
 1. On your Android device, turn on **USB debugging**:
    - Open *Settings → About phone* and tap **Build number** 7 times to unlock *Developer options*
      (on Samsung: *Settings → About phone → Software information*).
    - Go to *Settings → Developer options* and turn on **USB debugging**.
+   - Grayed out on a Samsung device? Turn off **Auto Blocker** first, in *Settings → Security and privacy*.
 2. Open **DisplayMaster** on your PC (Start menu or tray icon).
 3. Plug in your device. If it asks *"Allow USB debugging?"*, tap **Allow**.
 

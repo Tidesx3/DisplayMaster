@@ -73,7 +73,16 @@ It's free and open source, with no account and no ads.
 
 **1. Install it on your PC.** [Download the latest version](https://github.com/Tidesx3/DisplayMaster/releases/latest) and run `DisplayMaster-Setup-<version>.exe`. It includes the Android app.
 
-**2. Connect your device.** Pick one:
+**2. Connect your device.** The first time you open DisplayMaster, a short guide takes you through it:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/guide-dark.png">
+    <img src="docs/images/guide-light.png" width="720" alt="The guide in DisplayMaster: three steps to connect a device with a USB cable">
+  </picture>
+</p>
+
+In short:
 
 | 🔌 USB (easiest) | 📶 Wi-Fi |
 |---|---|
