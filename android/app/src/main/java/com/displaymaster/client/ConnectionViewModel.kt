@@ -84,7 +84,7 @@ class ConnectionViewModel(app: Application) : AndroidViewModel(app), NativeClien
 
     // Automatic reconnect after a dropped connection, and optional auto-connect.
     private var reconnectJob: Job? = null
-    @Volatile private var autoAttempt = false        // this connection was started by auto-connect
+    @Volatile private var autoAttempt = false        // silent auto-connect attempt, until the PC accepts
     private var autoConnectPaused = false            // after a manual disconnect or a failed auto attempt
 
     init {
@@ -98,6 +98,7 @@ class ConnectionViewModel(app: Application) : AndroidViewModel(app), NativeClien
         autoAttempt = auto
         lastTarget = Triple(address, port, hello.transport)
         _windowSheet.value = null
+        _moveNotice.value = null
         val usb = hello.transport == Proto.TRANSPORT_USB_ADB
         val hostName = if (retry > 0) _state.value.hostName else ""
         _state.value = UiState(phase = Phase.Connecting, target = if (usb) "USB" else address, usb = usb,
@@ -196,7 +197,9 @@ class ConnectionViewModel(app: Application) : AndroidViewModel(app), NativeClien
                     _state.update { it.copy(awaitingApproval = true, pairingCode = message.removePrefix("approval:")) }
                 }
             NativeClient.State.Connected -> {
-                _state.update { it.copy(hostName = message) }
+                // Past the welcome, show video errors and retry drops just like a manual connection.
+                autoAttempt = false
+                _state.update { it.copy(hostName = message, awaitingApproval = false, pairingCode = "", confirmOnDevice = false) }
                 if (!_state.value.usb) rememberHost(_state.value.target, message)
             }
             NativeClient.State.Streaming -> _state.update { it.copy(phase = Phase.Streaming, reconnecting = 0, message = "") }
