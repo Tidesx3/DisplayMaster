@@ -76,7 +76,7 @@ public:
     // One opened packet. `now_us`: a monotonic clock, for deciding when a frame is lost.
     void add(std::span<const uint8_t> packet, uint64_t now_us);
     // The next frame in order, once complete. Frames that can no longer be rebuilt are
-    // skipped and counted in lost().
+    // skipped and counted in take_lost().
     bool pop(proto::VideoFrame& out, uint64_t now_us);
 
     uint32_t take_lost();       // frames skipped since the last call
@@ -99,11 +99,13 @@ private:
         ShardHeader info;
         std::vector<Block> blocks;
         int blocks_done = 0;
-        uint64_t completed_us = 0;  // 0 while incomplete
+        std::optional<uint64_t> completed_us;
     };
     bool try_finish(Frame& f, Block& b, uint64_t now_us);
 
-    std::map<uint32_t, Frame> frames_;
+    using Frames = std::map<uint32_t, Frame>;
+    Frames::iterator oldest_frame();
+    Frames frames_;
     std::optional<uint32_t> next_;
     uint32_t lost_ = 0, recovered_ = 0;
     uint32_t lost_first_ = 0, lost_last_ = 0;
