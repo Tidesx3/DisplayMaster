@@ -225,14 +225,25 @@ bool before(uint32_t a, uint32_t b) {
 }
 }  // namespace
 
+FrameAssembler::Frames::iterator FrameAssembler::oldest_frame() {
+    // Numeric map order disagrees with transmission order around the 32-bit wrap.
+    return std::min_element(frames_.begin(), frames_.end(),
+                            [](const auto& a, const auto& b) { return before(a.first, b.first); });
+}
+
 void FrameAssembler::add(std::span<const uint8_t> packet, uint64_t now_us) {
     ByteReader r(packet);
     ShardHeader h;
     if (!h.read(r) || r.remaining() != kShardSize) return;
     if (next_ && before(h.frame_id, *next_)) return;  // already delivered or given up
-    // A stalled stream must not grow without bound: keep the newest frames.
-    while (frames_.size() >= 128) frames_.erase(frames_.begin());
     auto [it, fresh] = frames_.try_emplace(h.frame_id);
+    // Only a new id needs space. A late shard can still finish a buffered frame.
+    if (fresh && frames_.size() > 128) {
+        auto oldest = oldest_frame();
+        const bool discard_incoming = oldest == it;
+        frames_.erase(oldest);
+        if (discard_incoming) return;
+    }
     Frame& f = it->second;
     if (fresh) {
         f.info = h;
@@ -272,51 +283,46 @@ bool FrameAssembler::try_finish(Frame& f, Block& b, uint64_t now_us) {
     recovered_ += static_cast<uint32_t>(rebuilt);
     b.done = true;
     b.shards.resize(b.k);  // parity no longer needed
-    if (++f.blocks_done == static_cast<int>(f.blocks.size())) f.completed_us = now_us ? now_us : 1;
+    if (++f.blocks_done == static_cast<int>(f.blocks.size())) f.completed_us = now_us;
     return true;
 }
 
 bool FrameAssembler::pop(proto::VideoFrame& out, uint64_t now_us) {
     if (frames_.empty()) return false;
-    if (!next_) {
-        // Start with the first complete frame (the stream begins with a keyframe).
-        for (auto& [id, f] : frames_)
-            if (f.completed_us) {
-                next_ = id;
-                break;
-            }
-        if (!next_) return false;
-    }
-    while (true) {
-        auto it = frames_.find(*next_);
-        if (it != frames_.end() && it->second.completed_us) {
-            Frame& f = it->second;
-            out.frame_id = f.info.frame_id;
-            out.flags = f.info.frame_flags;
-            out.capture_time_us = f.info.capture_time_us;
-            out.data.clear();
-            out.data.reserve(f.info.frame_size);
-            for (auto& b : f.blocks)
-                for (auto& s : b.shards) out.data.insert(out.data.end(), s.begin(), s.end());
-            out.data.resize(f.info.frame_size);
-            frames_.erase(it);
-            ++*next_;
-            return true;
+    // A small delta can arrive before the last shard of the initial keyframe.
+    // Keep accepting earlier ids until we actually deliver the first frame.
+    const uint32_t expected = next_ ? *next_ : oldest_frame()->first;
+    auto it = frames_.find(expected);
+    if (it == frames_.end() || !it->second.completed_us) {
+        // Once any newer frame has waited long enough, advance to the first
+        // complete one. Work is bounded by buffered frames, even after a long gap.
+        auto ready = frames_.end();
+        bool expired = false;
+        for (auto pos = frames_.begin(); pos != frames_.end(); ++pos) {
+            const auto done = pos->second.completed_us;
+            if (!done) continue;
+            if (ready == frames_.end() || before(pos->first, ready->first)) ready = pos;
+            if (now_us >= *done && now_us - *done >= kReorderWaitUs) expired = true;
         }
-        // The next frame is incomplete: give up on it once a newer frame has been complete
-        // for a while (its missing packets aren't coming any more).
-        bool newer_done = false;
-        for (auto& [id, f] : frames_)
-            if (before(*next_, id) && f.completed_us && now_us - f.completed_us >= kReorderWaitUs) newer_done = true;
-        if (!newer_done) return false;
-        if (it != frames_.end()) frames_.erase(it);
-        if (!lost_) lost_first_ = *next_;
-        lost_last_ = *next_;
-        ++lost_;
-        ++*next_;
-        // Anything older than the new position is useless now.
-        while (!frames_.empty() && before(frames_.begin()->first, *next_)) frames_.erase(frames_.begin());
+        if (!expired) return false;
+        if (!lost_) lost_first_ = expected;
+        lost_last_ = ready->first - 1;
+        lost_ += ready->first - expected;
+        std::erase_if(frames_, [&](const auto& entry) { return before(entry.first, ready->first); });
+        it = ready;
     }
+    Frame& f = it->second;
+    out.frame_id = f.info.frame_id;
+    out.flags = f.info.frame_flags;
+    out.capture_time_us = f.info.capture_time_us;
+    out.data.clear();
+    out.data.reserve(f.info.frame_size);
+    for (auto& b : f.blocks)
+        for (auto& s : b.shards) out.data.insert(out.data.end(), s.begin(), s.end());
+    out.data.resize(f.info.frame_size);
+    next_ = it->first + 1;
+    frames_.erase(it);
+    return true;
 }
 
 uint32_t FrameAssembler::take_lost() {
