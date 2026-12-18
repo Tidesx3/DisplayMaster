@@ -51,7 +51,7 @@ public:
 class Client {
 public:
     explicit Client(ClientListener* listener) : listener_(listener) {}
-    ~Client() { disconnect(); }
+    ~Client();
 
     // Non-blocking: connects on a background thread, reporting via the listener.
     // `identity` (this device's long-term key) turns on encryption: required over Wi-Fi.
@@ -77,6 +77,7 @@ private:
     void handle(const proto::RawMessage& m);
     void on_frame(const proto::VideoFrame& f);
     void reconfigure_decoder_locked();
+    void decoder_failed_locked();
     void send_raw(const std::vector<uint8_t>& data);
     void tick_stats();
     void request_keyframe();  // rate-limited, any thread
@@ -100,7 +101,7 @@ private:
     std::unique_ptr<noise::SecureChannel> channel_;
     std::string pairing_code_;
 
-    std::mutex pair_mu_;
+    std::mutex state_mu_;  // pairing and socket publication/shutdown
     std::condition_variable pair_cv_;
     bool need_confirmation_ = false;
     int pair_decision_ = -1;  // -1 pending, 0 cancelled, 1 codes match
@@ -110,6 +111,7 @@ private:
     ANativeWindow* window_ = nullptr;
     proto::VideoConfig config_;
     bool have_config_ = false;
+    bool decoder_failed_ = false;  // reported once by run(), after cleanup
     uint16_t sdk_int_ = 0;
 
     // Stats (receive thread only).

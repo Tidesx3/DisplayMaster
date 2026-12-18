@@ -1,5 +1,6 @@
 #include "client.h"
 
+#include <algorithm>
 #include <android/log.h>
 #include <arpa/inet.h>
 #include <android/native_window.h>
@@ -61,12 +62,22 @@ int connect_tcp(const std::string& host, uint16_t port, std::string& error) {
 
 }  // namespace
 
+Client::~Client() {
+    disconnect();
+    set_surface(nullptr);
+}
+
 void Client::connect(const std::string& host, uint16_t port, const proto::Hello& hello,
                      std::optional<noise::Key> identity) {
     disconnect();
+    video_config_us_ = 0;
+    udp_lost_ = 0;
+    udp_recovered_ = 0;
+    rtt_ms_ = 0;
+    last_key_request_us_ = 0;
     running_ = true;
     {
-        std::lock_guard lock(pair_mu_);
+        std::lock_guard lock(state_mu_);
         need_confirmation_ = false;
         pair_decision_ = -1;
     }
@@ -74,29 +85,37 @@ void Client::connect(const std::string& host, uint16_t port, const proto::Hello&
 }
 
 void Client::disconnect() {
-    running_ = false;
-    pair_cv_.notify_all();  // a pending pairing confirmation gives up
-    if (sock_ >= 0) send(proto::Bye{"disconnected on the device"});  // polite goodbye (sealed on Wi-Fi)
-    const int fd = sock_.exchange(-1);
-    if (fd >= 0) {
-        // Unblocks the receive thread.
-        shutdown(fd, SHUT_RDWR);
-        close(fd);
+    {
+        std::lock_guard lock(state_mu_);
+        running_ = false;
+        const int fd = sock_.exchange(-1);  // mark user cancellation before waking run()
+        if (fd >= 0) {
+            // Goodbye is best-effort. Never wait behind an input send to a stalled PC.
+            std::unique_lock writer(send_mu_, std::try_to_lock);
+            if (writer) {
+                auto bye = proto::encode(proto::Bye{"disconnected on the device"});
+                if (channel_) bye = channel_->seal(bye);
+                ::send(fd, bye.data(), bye.size(), MSG_NOSIGNAL | MSG_DONTWAIT);
+            }
+            shutdown(fd, SHUT_RDWR);
+        }
     }
+    pair_cv_.notify_all();
     if (thread_.joinable() && thread_.get_id() != std::this_thread::get_id()) thread_.join();
     std::lock_guard lock(dec_mu_);
     decoder_.release();
     have_config_ = false;
+    decoder_failed_ = false;
 }
 
 void Client::confirm_pairing(bool codes_match) {
-    std::lock_guard lock(pair_mu_);
+    std::lock_guard lock(state_mu_);
     pair_decision_ = codes_match ? 1 : 0;
     pair_cv_.notify_all();
 }
 
 bool Client::wait_for_pairing_confirmation() {
-    std::unique_lock lock(pair_mu_);
+    std::unique_lock lock(state_mu_);
     if (!need_confirmation_) return true;
     pair_cv_.wait(lock, [this] { return pair_decision_ >= 0 || !running_; });
     return pair_decision_ == 1 && running_;
@@ -113,19 +132,29 @@ void Client::set_surface(ANativeWindow* window) {
     reconfigure_decoder_locked();
 }
 
+void Client::decoder_failed_locked() {
+    // Called on the UI, TCP or UDP thread. Never join a worker or notify the UI
+    // under dec_mu_. The receive loop owns teardown and the final state change.
+    decoder_failed_ = true;
+    running_ = false;
+    std::lock_guard lock(state_mu_);
+    const int fd = sock_;
+    if (fd >= 0) shutdown(fd, SHUT_RDWR);
+}
+
 void Client::reconfigure_decoder_locked() {
-    if (!window_ || !have_config_) return;
+    if (!running_ || !window_ || !have_config_) return;
     if (!decoder_.configure(window_, config_, sdk_int_)) {
-        listener_->on_state(ClientListener::kError, "This device can't decode the video format");
+        decoder_failed_locked();
         return;
     }
     send(proto::RequestKeyframe{});
 }
 
 void Client::send_raw(const std::vector<uint8_t>& data) {
+    std::lock_guard lock(send_mu_);
     const int fd = sock_;
     if (fd < 0) return;
-    std::lock_guard lock(send_mu_);
     const std::vector<uint8_t> sealed = channel_ ? channel_->seal(data) : std::vector<uint8_t>();
     const std::vector<uint8_t>& out = channel_ ? sealed : data;
     size_t off = 0;
@@ -179,7 +208,7 @@ bool Client::handshake(int fd, const noise::Key& identity, proto::FrameParser& p
     if (!listener_->is_known_pc(pc_key)) {
         // First time with this PC: both screens show the code, the user confirms it here too.
         {
-            std::lock_guard lock(pair_mu_);
+            std::lock_guard lock(state_mu_);
             need_confirmation_ = true;
         }
         listener_->on_pairing(pairing_code_, pc_key);
@@ -195,11 +224,14 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
     std::string error;
     const int fd = connect_tcp(host, port, error);
     if (fd < 0) {
-        running_ = false;
-        listener_->on_state(ClientListener::kError, error);
+        if (running_.exchange(false)) listener_->on_state(ClientListener::kError, error);
+        else listener_->on_state(ClientListener::kDisconnected, "");
         return;
     }
-    sock_ = fd;
+    {
+        std::lock_guard lock(state_mu_);
+        if (running_) sock_ = fd;  // disconnect may have won while connect_tcp was in progress
+    }
 
     proto::FrameParser parser;
     proto::RawMessage outer, msg;
@@ -207,9 +239,9 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
     bool welcomed = false;
     std::string end_reason = "The PC closed the connection";
 
-    if (identity && !handshake(fd, *identity, parser, end_reason)) running_ = false;
+    if (running_ && identity && !handshake(fd, *identity, parser, end_reason)) running_ = false;
     {
-        std::lock_guard lock(pair_mu_);
+        std::lock_guard lock(state_mu_);
         if (need_confirmation_) hello.flags |= proto::kHelloConfirmPairing;  // the PC shows its code too
         hello.flags |= proto::kHelloRecoveryFrames;  // UDP losses are repaired without keyframes
         // Declined before Hello (auto-connect to an unknown PC): leave without the PC asking anyone.
@@ -228,7 +260,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
     while (running_) {
         const ssize_t n = recv(fd, buf.data(), buf.size(), 0);
         if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR)) {
-            tick_stats();
+            if (running_) tick_stats();
             continue;
         }
         if (n <= 0) break;
@@ -279,14 +311,15 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
             end_reason = "Corrupt data from the PC";
             break;
         }
-        tick_stats();
+        if (running_) tick_stats();
     }
 
-    // sock_ already -1 means disconnect() closed it (user action).
-    const bool user_initiated = sock_.exchange(-1) < 0;
-    if (!user_initiated) {
-        shutdown(fd, SHUT_RDWR);
-        close(fd);
+    bool user_initiated;
+    {
+        std::lock_guard lock(state_mu_);
+        running_ = false;
+        user_initiated = sock_.exchange(-1) < 0;
+        if (!user_initiated) shutdown(fd, SHUT_RDWR);
     }
     stop_udp();
     if (udp_fd_ >= 0) {
@@ -295,12 +328,15 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
     }
     {
         std::lock_guard lock(send_mu_);
+        // run() is the only closer. No send can still be using this descriptor.
+        close(fd);
         channel_.reset();
     }
     {
         std::lock_guard lock(dec_mu_);
         decoder_.release();
         have_config_ = false;
+        if (decoder_failed_) end_reason = "This device can't decode the video format";
     }
     listener_->on_state(user_initiated ? ClientListener::kDisconnected : ClientListener::kError,
                         user_initiated ? std::string() : end_reason);
@@ -320,6 +356,8 @@ void Client::handle(const proto::RawMessage& m) {
                     have_config_ = true;
                     reconfigure_decoder_locked();
                 }
+                // The first config must still trigger creation of the Android Surface.
+                if (!running_) break;
                 listener_->on_video_config(*c);
                 listener_->on_state(ClientListener::kStreaming, "");
             }
@@ -351,8 +389,9 @@ void Client::on_frame(const proto::VideoFrame& f) {
     Decoder::Feed r;
     {
         std::lock_guard lock(dec_mu_);
-        if (!decoder_.ready()) return;  // no surface yet; a keyframe is requested once it exists
+        if (!running_ || !decoder_.ready()) return;  // no surface yet; a keyframe is requested once it exists
         r = decoder_.feed(f);
+        if (r == Decoder::Feed::Error) decoder_failed_locked();
     }
     if (r == Decoder::Feed::NeedKeyframe) request_keyframe();
 }
@@ -402,34 +441,40 @@ void Client::udp_loop(udp::Key key) {
     udp::FrameAssembler assembler;
     std::vector<uint8_t> datagram(2048), plain;
     const uint64_t started_us = mono_us();
-    bool got_packet = false;
+    bool got_frame = false;
     while (running_ && udp_on_) {
         const ssize_t n = recv(udp_fd_, datagram.data(), datagram.size(), 0);
         const uint64_t now = mono_us();
         uint64_t seq = 0;
         if (n > 0 && cipher.open(std::span<const uint8_t>(datagram.data(), static_cast<size_t>(n)), plain, seq)) {
-            got_packet = true;
             bytes_ += static_cast<uint64_t>(n);
             assembler.add(plain, now);
         }
         proto::VideoFrame f;
-        while (assembler.pop(f, now)) on_frame(f);
-        uint32_t lost_first = 0, lost_last = 0;
-        if (const uint32_t lost = assembler.take_lost(lost_first, lost_last)) {
-            udp_lost_ += lost;
-            {
-                std::lock_guard lock(dec_mu_);
-                decoder_.resync_after(lost_last);
+        while (running_ && udp_on_ && assembler.pop(f, now)) {
+            got_frame = true;
+            // pop() may skip a gap and return the very first frame after it.
+            // Do not feed dependent frames first, or invalidate a fresh keyframe.
+            uint32_t first, last;
+            if (const uint32_t lost = assembler.take_lost(first, last)) {
+                udp_lost_ += lost;
+                if (!(f.flags & proto::kFrameKey)) {
+                    {
+                        std::lock_guard lock(dec_mu_);
+                        decoder_.resync_after(last);
+                    }
+                    send(proto::InvalidateFrames{first, last});
+                }
             }
-            // The PC re-encodes from a frame before the loss (or sends a keyframe if it can't).
-            send(proto::InvalidateFrames{lost_first, lost_last});
+            on_frame(f);
         }
         udp_recovered_ += assembler.take_recovered();
-        // A still desktop sends no frames, so only silence from the start counts: the PC
-        // announced video (it may take seconds to set up the monitor first) and none arrived.
+        // Even a still desktop needs one complete frame. A single
+        // shard must not disable startup fallback for the whole session.
         const uint64_t video_us = video_config_us_;
-        if (!got_packet && video_us && now - std::max(started_us, video_us) > 3000000) {
-            // Nothing gets through (router, firewall): ask for video on the control connection.
+        const uint64_t since = std::max(started_us, video_us);
+        if (!got_frame && video_us && now >= since && now - since > 3000000) {
+            // Ask for video on the control connection.
             LOGI("no UDP video arriving - falling back to TCP");
             send(proto::UdpFallback{});
             udp_on_ = false;
