@@ -163,7 +163,7 @@
     </string-array>
     <string-array name="tips_update_blocked">
         <item>Fragt Google Play Protect nach der App, lass sie scannen. Geht das Update danach nicht weiter, tippe auf „Erneut versuchen“.</item>
-        <item>Auf Samsung-Geräten verhindert der „Auto Blocker“ (auch „Automatische Sperre“) solche Installationen. Du findest ihn in den Einstellungen des Geräts unter „Sicherheit und Datenschutz“.</item>
+        <item>Auf Samsung-Geräten verhindert die „Automatische Sperre“ (Auto Blocker) solche Installationen. Du findest sie in den Einstellungen des Geräts unter „Sicherheit und Datenschutz“.</item>
         <item>Prüfe, ob DisplayMaster Apps installieren darf: Tippe auf „Erneut versuchen“. Wenn Android fragt, erlaube es.</item>
         <item>Ist das ein Arbeits- oder Schulgerät? Dann lässt die Verwaltung vielleicht keine neuen Apps zu.</item>
     </string-array>
