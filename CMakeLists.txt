@@ -24,4 +24,7 @@ if(WIN32)
   # Headless protocol client for integration / multi-device tests.
   add_executable(dm_testclient tools/testclient/main.cpp)
   target_link_libraries(dm_testclient PRIVATE dm_protocol ws2_32)
+  # Stands in for adb.exe in the integration test.
+  add_executable(dm_fakeadb tools/fakeadb/main.cpp)
+  target_compile_definitions(dm_fakeadb PRIVATE _CRT_SECURE_NO_WARNINGS)  # getenv
 endif()

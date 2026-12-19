@@ -500,6 +500,15 @@ std::string Host::status_json() {
                 .field("detail", video_error_->problem.detail)
                 .end_object();
     }
+    // The app couldn't be installed on a USB device. Gone once it worked there.
+    if (adb.install_error)
+        w.key("app_install_error")
+            .begin_object()
+            .field("id", adb.install_error->id)
+            .field("device", adb.install_error->device)
+            .field("code", adb.install_error->code)
+            .field("detail", adb.install_error->detail)
+            .end_object();
     return w.end_object().str();
 }
 

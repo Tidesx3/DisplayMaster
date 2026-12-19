@@ -8,7 +8,8 @@ $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 $hostExe = "$root\build\windows-x64\windows\host\$Config\DisplayMasterHost.exe"
 $client = "$root\build\windows-x64\$Config\dm_testclient.exe"
-foreach ($f in $hostExe, $client) { if (-not (Test-Path $f)) { throw "Build first: $f missing" } }
+$fakeAdb = "$root\build\windows-x64\$Config\dm_fakeadb.exe"
+foreach ($f in $hostExe, $client, $fakeAdb) { if (-not (Test-Path $f)) { throw "Build first: $f missing" } }
 
 $failed = 0
 function Check($name, [scriptblock] $test) {
@@ -169,6 +170,79 @@ try {
     }
 } finally {
     Stop-Engine $engine
+}
+
+# ---------------------------------------------------------------- the app over USB (a stand-in for adb)
+$fake = Join-Path $env:TEMP 'dm-integration-adb'
+Remove-Item $fake -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory $fake | Out-Null
+$tools = Join-Path (Split-Path $hostExe) 'platform-tools'
+if (Test-Path $tools) { throw "$tools exists - remove it, the test needs its own adb there" }
+New-Item -ItemType Directory $tools | Out-Null
+Copy-Item $fakeAdb (Join-Path $tools 'adb.exe')
+$version = (Select-String -Path "$root\build\windows-x64\CMakeCache.txt" -Pattern '^DM_VERSION:\w+=(.+)$').Matches[0].Groups[1].Value
+function Set-Phone($name, [string[]] $text) { [IO.File]::WriteAllLines("$fake\$name", [string[]] $text) }
+function Get-Calls($what) { @(Get-Content "$fake\calls.log" -ErrorAction SilentlyContinue | Where-Object { $_ -match $what }).Count }
+function Wait-For($what, [int] $seconds, [scriptblock] $done) {
+    $until = (Get-Date).AddSeconds($seconds)
+    while (-not (& $done)) { if ((Get-Date) -gt $until) { throw "waited $seconds s for: $what" }; Start-Sleep -Milliseconds 200 }
+}
+function Send-Engine([string] $request) {
+    $pipe = [IO.Pipes.NamedPipeClientStream]::new('.', 'DisplayMaster.Control.Test', [IO.Pipes.PipeDirection]::InOut)
+    try {
+        $pipe.Connect(3000)
+        $pipe.ReadMode = [IO.Pipes.PipeTransmissionMode]::Message
+        $bytes = [Text.Encoding]::UTF8.GetBytes($request)
+        $pipe.Write($bytes, 0, $bytes.Length)
+        $buffer = [byte[]]::new(65536)
+        return [Text.Encoding]::UTF8.GetString($buffer, 0, $pipe.Read($buffer, 0, $buffer.Length)) | ConvertFrom-Json
+    } finally { $pipe.Dispose() }
+}
+$ulog = Join-Path $env:TEMP 'dm-integration-usb.log'
+Remove-Item $ulog -ErrorAction SilentlyContinue
+$env:DM_FAKEADB = $fake
+Set-Phone 'boot.txt' ''  # still starting
+Set-Phone 'version.txt' '0.0.1'
+Set-Phone 'becomes.txt' $version
+Set-Phone 'install.txt' "cmd: Can't find service: package"
+$engine = Start-Process $hostExe -ArgumentList "--port $SecurePort --no-input --test-mode --log `"$ulog`"" -PassThru -WindowStyle Hidden
+try {
+    Check 'USB: waits until the device has started, then updates the app, also at the second try' {
+        Wait-For 'the engine to look at the device' 10 { (Get-Calls 'boot_completed') -ge 2 }
+        if (Get-Calls ' install ') { throw 'installed while the device was starting' }
+        Set-Phone 'boot.txt' '1'
+        Wait-For 'the app to be updated and started' 20 { (Get-Calls ' install ') -eq 2 -and (Get-Calls 'am start') -eq 1 }
+        Wait-For 'the device to be ready' 5 { (Send-Engine '{"cmd":"status"}').host.adb_ready -contains 'FAKE0001' }
+        if ((Send-Engine '{"cmd":"status"}').app_install_error) { throw 'an error although it worked' }
+    }
+    Check 'USB: an install the device blocks is reported, and not tried over and over' {
+        Send-Engine '{"cmd":"set_adb_auto_install","enabled":false}' | Out-Null
+        Set-Phone 'version.txt' '0.0.1'
+        Set-Phone 'install.txt' 'Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]'
+        $before = Get-Calls ' install '
+        Start-Sleep -Seconds 3
+        if ((Get-Calls ' install ') -ne $before) { throw 'installed although switched off' }
+        Send-Engine '{"cmd":"set_adb_auto_install","enabled":true}' | Out-Null  # also for a device that's already plugged in
+        Wait-For 'the error' 10 { (Send-Engine '{"cmd":"status"}').app_install_error }
+        $e = (Send-Engine '{"cmd":"status"}').app_install_error
+        Write-Host "$($e.device): $($e.code), $($e.detail)"
+        if ($e.code -ne 'blocked' -or $e.device -ne 'Test phone') { throw 'wrong code or device' }
+        if ($e.detail -match 'FAKE0001|[A-Z]:\\') { throw 'the detail names the device or a folder' }
+        Start-Sleep -Seconds 7
+        if ((Get-Calls ' install ') -ne $before + 1) { throw 'tried again' }
+    }
+    Check 'USB: the error goes away once the app is installed' {
+        Send-Engine '{"cmd":"set_adb_auto_install","enabled":false}' | Out-Null
+        Start-Sleep -Seconds 3
+        $starts = Get-Calls 'am start'
+        Send-Engine '{"cmd":"set_adb_auto_install","enabled":true}' | Out-Null
+        Wait-For 'the app to be updated and started' 10 { (Get-Calls 'am start') -gt $starts }
+        if ((Send-Engine '{"cmd":"status"}').app_install_error) { throw 'the error is still there' }
+    }
+} finally {
+    Stop-Engine $engine
+    Remove-Item Env:DM_FAKEADB
+    Remove-Item $tools, $fake -Recurse -Force
 }
 
 # ---------------------------------------------------------------- encrypted Wi-Fi (test mode)

@@ -65,3 +65,15 @@ When a device couldn't get video because no encoder works on this PC's GPU, the 
 `code` is `driver_too_old` (NVIDIA driver older than NVENC API 11.1) or `no_encoder`; `detail` is
 English and technical. Since the CPU encoder can take over, this only happens when Windows can't
 encode either (Windows N without the Media Feature Pack).
+
+When the app couldn't be installed or updated on a USB device (until it worked on that device; a new
+error gets a new `id`):
+
+```json
+"app_install_error": {"id": 1, "device": "Galaxy Tab S7+", "code": "blocked",
+                      "detail": "Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]"}
+```
+
+`code` is `blocked`, `no_answer` (nobody answered the question on the device), `other_key` (a copy of
+the app that was signed with another key), `storage`, `old_android` or `failed`; `detail` is English
+and technical, without serial numbers or paths.

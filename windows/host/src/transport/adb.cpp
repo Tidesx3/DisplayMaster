@@ -117,45 +117,111 @@ bool AdbManager::start(uint16_t port, bool auto_launch_app, bool auto_install_ap
     return true;
 }
 
+namespace {
+
+std::string trimmed(const std::string& s) {
+    const auto a = s.find_first_not_of(" \t\r\n");
+    return a == std::string::npos ? "" : s.substr(a, s.find_last_not_of(" \t\r\n") - a + 1);
+}
+
+}  // namespace
+
+InstallProblem classify_install_failure(int exit_code, const std::string& output) {
+    const auto has = [&](const char* text) { return output.find(text) != std::string::npos; };
+    if (has("INSTALL_FAILED_UPDATE_INCOMPATIBLE")) return {"other_key", false};
+    // "Install via USB" is off (Xiaomi), the device's owner forbids it, Play Protect or the user said no.
+    if (has("INSTALL_FAILED_USER_RESTRICTED") || has("INSTALL_FAILED_VERIFICATION_FAILURE") || has("INSTALL_FAILED_ABORTED"))
+        return {"blocked", false};
+    if (has("INSTALL_FAILED_INSUFFICIENT_STORAGE") || has("not enough space")) return {"storage", false};
+    if (has("INSTALL_FAILED_OLDER_SDK")) return {"old_android", false};
+    // Stopped after the time limit: the device shows a question that nobody answered.
+    if (exit_code < 0 && !has("Failure [")) return {"no_answer", false};
+    return {"failed", true};
+}
+
+std::string install_failure_detail(const std::string& output, const std::string& serial) {
+    std::string line;
+    if (const auto at = output.rfind("Failure ["); at != std::string::npos) {
+        line = output.substr(at, output.find_first_of("\r\n", at) - at);
+    } else {
+        std::istringstream lines(output);
+        for (std::string l; std::getline(lines, l);)
+            if (l = trimmed(l); !l.empty() && l.find("Performing") == std::string::npos) line = l;
+    }
+    const auto replace = [&line](const std::string& what, const std::string& with) {
+        for (size_t at = 0; !what.empty() && (at = line.find(what, at)) != std::string::npos; at += with.size())
+            line.replace(at, what.size(), with);
+    };
+    replace(to_utf8(bundled_apk_path().wstring()), "DisplayMaster.apk");
+    replace(serial, "(device)");
+    return line.empty() ? "no output from adb" : line.substr(0, 300);
+}
+
+std::string AdbManager::device_name(const std::wstring& adb, const std::wstring& serial) {
+    std::string out;
+    if (run(adb + L" -s " + serial + L" shell settings get global device_name", out) == 0)
+        if (const auto name = trimmed(out); !name.empty() && name != "null" && name.find('\n') == std::string::npos) return name;
+    if (run(adb + L" -s " + serial + L" shell getprop ro.product.model", out) == 0)
+        if (const auto model = trimmed(out); !model.empty()) return model;
+    return to_utf8(serial);
+}
+
 // Device without the app, or with another version than this engine's: install the APK
 // bundled next to the engine (android\DisplayMaster.apk), so the cable is all that's needed
 // and PC updates reach the device too.
-void AdbManager::ensure_app_installed(const std::wstring& adb, const std::wstring& serial) {
+AdbManager::Install AdbManager::ensure_app_installed(const std::wstring& adb, const std::string& serial, bool last_try) {
+    const std::wstring s = to_wide(serial);
+    const auto forget_error = [&] {
+        std::lock_guard lock(state_mu_);
+        if (state_.install_error && state_.install_error->serial == serial) state_.install_error.reset();
+    };
     std::string out;
-    run(adb + L" -s " + serial + L" shell dumpsys package " + to_wide(kAppPackage), out);
+    run(adb + L" -s " + s + L" shell dumpsys package " + to_wide(kAppPackage), out);
     constexpr std::string_view kKey = "versionName=";
     const auto at = out.find(kKey);
     const auto begin = at + kKey.size();
     const std::string installed =
         at == std::string::npos ? "" : out.substr(begin, out.find_first_of("\r\n ", begin) - begin);
-    if (installed == DM_VERSION) return;
+    if (installed == DM_VERSION) {
+        forget_error();
+        return Install::NotNeeded;
+    }
     if (compare_versions(installed, DM_VERSION) > 0) {
-        // Updated by a newer PC, or by itself over Wi-Fi. Android refuses to go back anyway.
-        DM_LOGI("ADB: the DisplayMaster app on %s is newer (%s) than this PC's (%s) - keeping it",
-                to_utf8(serial).c_str(), installed.c_str(), DM_VERSION);
-        return;
+        // Updated by a newer PC, or over Wi-Fi. Android refuses to go back anyway.
+        DM_LOGI("ADB: the DisplayMaster app on %s is newer (%s) than this PC's (%s) - keeping it", serial.c_str(),
+                installed.c_str(), DM_VERSION);
+        forget_error();
+        return Install::NotNeeded;
     }
 
     const fs::path apk = bundled_apk_path();
     std::error_code ec;
     if (!fs::exists(apk, ec)) {
-        DM_LOGW("ADB: %s doesn't have the DisplayMaster app and no APK is bundled", to_utf8(serial).c_str());
-        return;
+        DM_LOGW("ADB: %s doesn't have the DisplayMaster app and no APK is bundled", serial.c_str());
+        return Install::NotNeeded;
     }
     if (installed.empty())
-        DM_LOGI("ADB: installing the DisplayMaster app on %s", to_utf8(serial).c_str());
+        DM_LOGI("ADB: installing the DisplayMaster app on %s", serial.c_str());
     else
-        DM_LOGI("ADB: updating the DisplayMaster app on %s (%s -> %s)", to_utf8(serial).c_str(), installed.c_str(),
-                DM_VERSION);
-    if (run(adb + L" -s " + serial + L" install -r \"" + apk.wstring() + L"\"", out, 120000) == 0) return;
-    if (out.find("INSTALL_FAILED_UPDATE_INCOMPATIBLE") != std::string::npos)
-        // Releases are signed so installed apps always update (docs/android-signing.md); this
-        // means a copy signed by someone else, e.g. built from source.
-        DM_LOGW("ADB: can't update the DisplayMaster app on %s: it was signed with another key (a self-built "
-                "copy?). Uninstall it on the device once, then reconnect.",
-                to_utf8(serial).c_str());
-    else
-        DM_LOGW("ADB: install failed: %s", out.c_str());
+        DM_LOGI("ADB: updating the DisplayMaster app on %s (%s -> %s)", serial.c_str(), installed.c_str(), DM_VERSION);
+    const int code = run(adb + L" -s " + s + L" install -r \"" + apk.wstring() + L"\"", out, 120000);
+    if (code == 0 && out.find("Failure [") == std::string::npos) {
+        DM_LOGI("ADB: the DisplayMaster app on %s is now %s", serial.c_str(), DM_VERSION);
+        forget_error();
+        return Install::Done;
+    }
+    const InstallProblem problem = classify_install_failure(code, out);
+    const std::string detail = install_failure_detail(out, serial);
+    if (problem.retry && !last_try) {
+        DM_LOGI("ADB: install on %s failed (%s) - trying again shortly", serial.c_str(), detail.c_str());
+        return Install::Retry;
+    }
+    DM_LOGW("ADB: couldn't %s the DisplayMaster app on %s (%s): %s", installed.empty() ? "install" : "update",
+            serial.c_str(), problem.code, detail.c_str());
+    const std::string name = device_name(adb, s);
+    std::lock_guard lock(state_mu_);
+    state_.install_error = InstallError{++install_error_seq_, serial, name, problem.code, detail};
+    return Install::Failed;
 }
 
 AdbManager::DeviceState AdbManager::devices() const {
@@ -166,6 +232,48 @@ AdbManager::DeviceState AdbManager::devices() const {
 void AdbManager::stop() {
     if (!running_.exchange(false)) return;
     if (thread_.joinable()) thread_.join();
+}
+
+// One step per poll: waits for Android to start, then adb reverse, the app, and its start.
+void AdbManager::set_up(const std::wstring& adb, const std::string& serial, Setup& d) {
+    constexpr int kMaxBootPolls = 60;  // ~2 min, then try anyway
+    constexpr int kMaxTries = 3;
+    constexpr auto kRetryAfter = std::chrono::seconds(5);
+    const std::wstring device = adb + L" -s " + to_wide(serial);
+    std::string out;
+    if (!d.reversed) {
+        // adb sees a device before its Android is up; installing and starting apps fails until then.
+        if (d.boot_polls < kMaxBootPolls &&
+            (run(device + L" shell getprop sys.boot_completed", out) != 0 || trimmed(out) != "1")) {
+            if (!d.boot_polls++) DM_LOGI("ADB: %s is still starting up - waiting for it", serial.c_str());
+            return;
+        }
+        const std::wstring port = std::to_wstring(port_);
+        if (run(device + L" reverse tcp:" + port + L" tcp:" + port, out) != 0) {
+            DM_LOGW("ADB: reverse failed for %s: %s", serial.c_str(), out.c_str());
+            return;
+        }
+        DM_LOGI("ADB: %s ready (reverse tcp:%u)", serial.c_str(), port_);
+        d.reversed = true;
+        d.check_app = auto_install_;
+        d.launch = auto_launch_;
+        if (!d.check_app) DM_LOGI("ADB: skipping the app check on %s (auto-install is off)", serial.c_str());
+    }
+    if (d.check_app && !auto_install_) d.check_app = false;  // switched off meanwhile
+    if (d.check_app) {
+        if (std::chrono::steady_clock::now() < d.next_try) return;
+        const Install result = ensure_app_installed(adb, serial, ++d.tries >= kMaxTries);
+        if (result == Install::Retry) {
+            d.next_try = std::chrono::steady_clock::now() + kRetryAfter;
+            return;
+        }
+        d.check_app = false;
+        if (result == Install::Done) d.launch = auto_launch_;  // an update closes the running app
+    }
+    if (d.launch) {
+        d.launch = false;
+        run(device + L" shell am start -n " + to_wide(kAppComponent) + L" --ez com.displaymaster.extra.USB_CONNECT true", out);
+    }
 }
 
 void AdbManager::loop() {
@@ -188,29 +296,18 @@ void AdbManager::loop() {
             for (const auto& serial : unauthorized)
                 if (warned_.insert(serial).second)
                     DM_LOGW("ADB: %s is unauthorized - accept the USB debugging prompt on the device", serial.c_str());
-            for (const auto& serial : online) {
-                if (configured_.count(serial)) continue;
-                const std::wstring s = to_wide(serial);
-                const std::wstring p = std::to_wstring(port_);
-                std::string o;
-                if (run(adb + L" -s " + s + L" reverse tcp:" + p + L" tcp:" + p, o) != 0) {
-                    DM_LOGW("ADB: reverse failed for %s: %s", serial.c_str(), o.c_str());
-                    continue;
-                }
-                DM_LOGI("ADB: %s ready (reverse tcp:%u)", serial.c_str(), port_);
-                if (auto_install_) ensure_app_installed(adb, s);
-                else DM_LOGI("ADB: skipping the app check on %s (auto-install is off)", serial.c_str());
-                if (auto_launch_)
-                    run(adb + L" -s " + s + L" shell am start -n " + to_wide(kAppComponent) +
-                            L" --ez com.displaymaster.extra.USB_CONNECT true",
-                        o);
-                configured_.insert(serial);
-            }
+            const bool install = auto_install_;
+            if (check_again_.exchange(false))
+                for (auto& [serial, d] : setup_) d.check_app = install, d.tries = 0, d.next_try = {};
+            for (const auto& serial : online) set_up(adb, serial, setup_[serial]);
             // Forget unplugged devices so re-plugging sets them up again.
-            std::erase_if(configured_, [&](const std::string& s) { return !online.count(s); });
+            std::erase_if(setup_, [&](const auto& d) { return !online.count(d.first); });
             std::erase_if(warned_, [&](const std::string& s) { return !unauthorized.count(s); });
             std::lock_guard lock(state_mu_);
-            state_.ready.assign(configured_.begin(), configured_.end());
+            state_.ready.clear();
+            for (const auto& [serial, d] : setup_)
+                if (d.ready()) state_.ready.push_back(serial);
+            if (!auto_install_) state_.install_error.reset();
             state_.unauthorized.assign(unauthorized.begin(), unauthorized.end());
         }
         for (int i = 0; i < 20 && running_; ++i) Sleep(100);
