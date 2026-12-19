@@ -25,6 +25,9 @@
 Extend your desktop or mirror it, over USB or Wi-Fi, and draw on it with pen pressure and tilt.
 It's free and open source, with no account and no ads.
 
+> [!NOTE]
+> **Disclaimer:** This project is primarily built with the help of AI.
+
 ## Features
 
 <table>
