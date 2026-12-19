@@ -39,6 +39,17 @@
                             Tips="{x:Bind ViewModel.VideoErrorTips, Mode=OneWay}" />
                     </InfoBar.Content>
                 </InfoBar>
+                <!-- A Wi-Fi device with an app that can't update itself yet (title from the view model) -->
+                <InfoBar x:Uid="DevicesPage_Outdated"
+                    Title="{x:Bind ViewModel.OutdatedAppTitle, Mode=OneWay}"
+                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasOutdatedApp), Mode=OneWay}"
+                    IsClosable="True"
+                    IsOpen="{x:Bind ViewModel.HasOutdatedApp, Mode=TwoWay}"
+                    Severity="Informational">
+                    <InfoBar.ActionButton>
+                        <Button x:Uid="DevicesPage_OutdatedQr" Click="ShowQrCode_Click" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
                 <InfoBar x:Uid="DevicesPage_3"
                     Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.UsbPromptPending), Mode=OneWay}"
                     IsClosable="False"

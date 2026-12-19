@@ -261,6 +261,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
         std::lock_guard lock(state_mu_);
         if (need_confirmation_) hello.flags |= proto::kHelloConfirmPairing;  // the PC shows its code too
         hello.flags |= proto::kHelloRecoveryFrames;  // UDP losses are repaired without keyframes
+        hello.flags |= proto::kHelloUpdatesItself;   // AppUpdater.kt
         // Declined before Hello (auto-connect to an unknown PC): leave without the PC asking anyone.
         if (need_confirmation_ && pair_decision_ == 0) {
             end_reason = "Pairing cancelled";
@@ -302,6 +303,9 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
                 auto w = msg.header.type == proto::MsgType::Welcome ? proto::decode<proto::Welcome>(msg.payload)
                                                                     : std::nullopt;
                 if (!w || !w->accepted) {
+                    // Too old (or new) to talk to this PC: its version of the app still helps.
+                    if (w && w->version != proto::kVersion && !w->app_version.empty())
+                        listener_->on_app_offer(w->app_version);
                     end_reason = w ? w->reason : "Unexpected reply from the PC";
                     running_ = false;
                     break;
@@ -316,6 +320,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
                 welcomed = true;
                 LOGI("connected, waiting for video");
                 listener_->on_host_features(w->features);
+                if (!w->app_version.empty()) listener_->on_app_offer(w->app_version);
                 listener_->on_state(ClientListener::kConnected, w->host_name);
                 continue;
             }

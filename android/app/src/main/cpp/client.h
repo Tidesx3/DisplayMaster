@@ -43,6 +43,8 @@ public:
     virtual void on_pairing(const std::string& code, const std::string& pc_key) = 0;
     // From the Welcome, before kConnected: what the PC offers (proto::HostFeatures).
     virtual void on_host_features(uint32_t features) = 0;
+    // Also from the Welcome: the version of this app that the PC hands out (proto::Welcome).
+    virtual void on_app_offer(const std::string& version) = 0;
     // Replies to WindowListRequest / MoveWindow.
     virtual void on_window_list(const proto::WindowList& list) = 0;
     virtual void on_move_result(const proto::MoveWindowResult& result) = 0;

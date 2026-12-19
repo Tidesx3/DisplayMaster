@@ -26,6 +26,9 @@ public partial class App : Application
 
     public static MainViewModel ViewModel { get; private set; } = null!;
 
+    /// <summary>Opens a page of the main window, for links between pages.</summary>
+    public static void ShowPage(string page) => ((App)Current)._window?.ShowPage(page);
+
     public App()
     {
         InitializeComponent();
@@ -93,6 +96,7 @@ public partial class App : Application
         ViewModel.DeviceDisconnected += name => Notify(Loc.F("Notify_Disconnected", name), Loc.S("Notify_DisconnectedText"));
         // Not a connect/disconnect message: shown even with those switched off.
         ViewModel.VideoErrorRaised += (title, text) => Notify(title, text, always: true);
+        ViewModel.OutdatedAppFound += (title, text) => Notify(title, text);
         ViewModel.DevicesChanged += count =>
         {
             RebuildTrayMenu();

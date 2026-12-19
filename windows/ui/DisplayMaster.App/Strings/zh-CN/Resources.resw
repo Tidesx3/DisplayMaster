@@ -669,4 +669,17 @@
   <data name="VideoError_Details" xml:space="preserve">
     <value>技术详情：{0}</value>
   </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>{0} 上的应用需要更新</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>用该设备扫描“连接”页面上的二维码，从那里安装应用。你的设置会保留。之后有更新时，应用会自己提示你。</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>用该设备扫描“连接”页面上的二维码，从那里安装应用。你的设置会保留。之后有更新时，应用会自己提示你。</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>显示二维码</value>
+  </data>
 </root>

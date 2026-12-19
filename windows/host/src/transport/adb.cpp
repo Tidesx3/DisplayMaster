@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "core/log.h"
+#include "core/version.h"
 #include "core/win.h"
 
 namespace dm {
@@ -128,6 +129,12 @@ void AdbManager::ensure_app_installed(const std::wstring& adb, const std::wstrin
     const std::string installed =
         at == std::string::npos ? "" : out.substr(begin, out.find_first_of("\r\n ", begin) - begin);
     if (installed == DM_VERSION) return;
+    if (compare_versions(installed, DM_VERSION) > 0) {
+        // Updated by a newer PC, or by itself over Wi-Fi. Android refuses to go back anyway.
+        DM_LOGI("ADB: the DisplayMaster app on %s is newer (%s) than this PC's (%s) - keeping it",
+                to_utf8(serial).c_str(), installed.c_str(), DM_VERSION);
+        return;
+    }
 
     const fs::path apk = bundled_apk_path();
     std::error_code ec;

@@ -102,8 +102,18 @@ To stop it completely, right-click the tray icon and choose **Quit**.
 ## Updates
 
 DisplayMaster checks for new versions twice a day. When one is available, click **Update now**.
-It downloads, checks and installs the update for you (one admin prompt). Devices connected over
-USB get the matching Android app automatically.
+It downloads, checks and installs the update for you (one admin prompt).
+
+The Android app comes from your PC, always in the matching version:
+
+- **Over USB**, the PC updates it when you plug the device in.
+- **Over Wi-Fi**, the app fetches the new version from your PC while you're connected. When you
+  disconnect, its home screen shows **Update**. The first time, Android asks if DisplayMaster may
+  install apps. The app closes for the update, so open it again afterwards. If *Google Play Protect*
+  asks about the app, let it scan it.
+
+Apps older than 0.7.3 can't do this yet. Scan the **QR code** on the Connection page once, or plug
+the device in.
 
 ## Tips for specific devices
 
@@ -114,6 +124,11 @@ USB get the matching Android app automatically.
   that's already driving your screen, so it won't wake the power-hungry dedicated GPU unnecessarily.
 
 ## Troubleshooting
+
+**The Android app doesn't update over Wi-Fi**
+- On Samsung devices, **Auto Blocker** stops installs like this. You find it in *Settings → Security
+  and privacy*. It's on by default on newer ones.
+- Work and school devices may not allow it at all. Plug the device in instead, or ask its administrator.
 
 **My device isn't detected over USB**
 - Make sure **USB debugging** is on and you tapped **Allow** on the device.

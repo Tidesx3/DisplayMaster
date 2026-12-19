@@ -130,7 +130,7 @@
     </string-array>
     <string-array name="tips_version">
         <item>On the PC, open DisplayMaster › Settings › Check for updates.</item>
-        <item>Then connect this device with a USB cable, so this app gets the same version.</item>
+        <item>Then connect again. If this app is the older one, it offers the update here.</item>
     </string-array>
     <string-array name="tips_no_encoder">
         <item>Look at DisplayMaster on the PC. It says what\'s missing.</item>
@@ -141,6 +141,42 @@
         <item>Unlock the PC and check that its screen is on, then tap Retry.</item>
         <item>Restart DisplayMaster on the PC: right-click its icon next to the clock, choose Quit, then open it again.</item>
         <item>Update the graphics driver on the PC, then restart the PC.</item>
+    </string-array>
+
+    <!-- New version of this app from the PC -->
+    <string name="update_available">Version %1$s of this app is available</string>
+    <string name="update_downloading">Downloading version %1$s…</string>
+    <string name="update_installing">Installing version %1$s…</string>
+    <string name="update_closes">The app closes for the update. Open it again afterwards.</string>
+    <string name="update_allow">Android first asks if DisplayMaster may install apps. Allow it, then come back here.</string>
+    <string name="update_button">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_err_download">The update couldn\'t be downloaded from the PC.</string>
+    <string name="update_err_storage">There isn\'t enough free space for the update.</string>
+    <string name="update_err_blocked">This device blocked the update.</string>
+    <string name="update_err_key">This copy of the app can\'t be updated, because it doesn\'t come from an official release.</string>
+    <string name="update_err_other">The update couldn\'t be installed.</string>
+    <string-array name="tips_update_download">
+        <item>Check that the PC is on, that DisplayMaster is open on it, and that both are on the same Wi-Fi. Then tap Retry.</item>
+        <item>Or connect this device to the PC with a USB cable. The PC then updates the app.</item>
+    </string-array>
+    <string-array name="tips_update_storage">
+        <item>Delete files or apps you don\'t need, then tap Retry.</item>
+    </string-array>
+    <string-array name="tips_update_blocked">
+        <item>If Google Play Protect asks about the app, let it scan the app. Then tap Retry if the update doesn\'t go on.</item>
+        <item>On Samsung devices, Auto Blocker stops installs like this one. You find it in the device\'s settings under Security and privacy.</item>
+        <item>Check that DisplayMaster may install apps: tap Retry. If Android asks, allow it.</item>
+        <item>Is this a work or school device? Its administrator may not allow new apps.</item>
+    </string-array>
+    <string-array name="tips_update_key">
+        <item>Uninstall this app. You\'ll have to pair it with the PC again afterwards.</item>
+        <item>Then scan the QR code on the PC\'s Connection page and install the app from there.</item>
+    </string-array>
+    <string-array name="tips_update_other">
+        <item>Tap Retry.</item>
+        <item>Connect this device to the PC with a USB cable. The PC then updates the app.</item>
+        <item>Or scan the QR code on the PC\'s Connection page and install the app from there.</item>
     </string-array>
 
     <!-- Stream quick panel -->

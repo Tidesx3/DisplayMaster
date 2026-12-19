@@ -5,6 +5,7 @@
 #include <utility>
 
 #include "core/log.h"
+#include "core/version.h"
 #include "core/win.h"
 #include "session/video_pipeline.h"
 #include "transport/apk_server.h"
@@ -234,6 +235,8 @@ bool Session::handle_hello(const proto::Hello& h) {
     w.host_name = to_utf8(host);
     w.session_id = id_;
     if (opts_.windows) w.features |= proto::kFeatureWindows;
+    // Over Wi-Fi the app updates itself from this PC; over USB, adb does it (ensure_app_installed).
+    if (!usb_) w.app_version = bundled_app_version();
 
     if (h.version != proto::kVersion) {
         w.reason = "Protocol version mismatch - update the app on both devices";
@@ -279,9 +282,17 @@ bool Session::handle_hello(const proto::Hello& h) {
             h.model.c_str(), h.sdk_int, app.c_str(), h.geometry.width_px, h.geometry.height_px,
             h.geometry.refresh_mhz / 1000.0,
             usb_ ? "USB" : channel_ ? "Wi-Fi (encrypted)" : "Wi-Fi");
+    const bool older = !w.app_version.empty() && compare_versions(h.app_version, w.app_version) < 0;
+    const bool updates_itself = h.flags & proto::kHelloUpdatesItself;
+    if (older)
+        DM_LOGI("Session %u: the app on the device is older than this PC's (%s) - %s", id_, w.app_version.c_str(),
+                updates_itself ? "it can update itself from this PC"
+                               : "update it with the QR code on the Connection page, or over USB");
     {
         std::lock_guard lock(status_mu_);
         status_.id = id_;
+        status_.app_version = printable(h.app_version);
+        status_.app_outdated = older && !updates_itself;
         status_.device_name = h.device_name;
         status_.model = h.model;
         status_.peer = conn_->peer();

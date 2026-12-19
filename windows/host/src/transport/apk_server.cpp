@@ -33,6 +33,11 @@ fs::path bundled_apk_path() {
     return fs::path(exe).parent_path() / L"android" / L"DisplayMaster.apk";
 }
 
+std::string bundled_app_version() {
+    std::error_code ec;
+    return fs::exists(bundled_apk_path(), ec) ? DM_VERSION : "";
+}
+
 bool looks_like_http(const uint8_t* data, size_t n) {
     return (n >= 4 && std::memcmp(data, "GET ", 4) == 0) || (n >= 5 && std::memcmp(data, "HEAD ", 5) == 0);
 }
@@ -59,11 +64,12 @@ void serve_http(Connection& conn, const uint8_t* data, size_t n) {
         conn.close_gracefully();
         return;
     }
-    DM_LOGI("Sending the Android app to %s", conn.peer().c_str());
+    DM_LOGI("Sending the Android app %s to %s", DM_VERSION, conn.peer().c_str());
     send_text(conn, "HTTP/1.1 200 OK\r\nContent-Type: application/vnd.android.package-archive\r\n"
                     "Content-Disposition: attachment; filename=\"DisplayMaster.apk\"\r\n"
                     "Content-Length: " + std::to_string(size) + "\r\nConnection: close\r\n\r\n");
     if (!is_head) {
+        uint64_t sent = 0;
         std::vector<uint8_t> buf(256 * 1024);
         while (f) {
             f.read(reinterpret_cast<char*>(buf.data()), static_cast<std::streamsize>(buf.size()));
@@ -71,8 +77,14 @@ void serve_http(Connection& conn, const uint8_t* data, size_t n) {
             if (!got) break;
             buf.resize(got);
             if (!conn.send(buf)) break;
+            sent += got;
             buf.resize(256 * 1024);
         }
+        if (sent == size)
+            DM_LOGI("The Android app was sent to %s completely", conn.peer().c_str());
+        else
+            DM_LOGW("Sending the Android app to %s stopped after %llu of %llu bytes", conn.peer().c_str(),
+                    static_cast<unsigned long long>(sent), static_cast<unsigned long long>(size));
     }
     conn.close_gracefully();
 }

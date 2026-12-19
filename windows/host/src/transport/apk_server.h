@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
+#include <string>
 
 namespace dm {
 
@@ -15,6 +16,9 @@ class Connection;
 std::filesystem::path bundled_apk_path();
 
 constexpr const char* kApkUrlPath = "/DisplayMaster.apk";
+
+// The bundled app's version: packages hold engine and app of the same version. Empty: none bundled.
+std::string bundled_app_version();
 
 // The protocol starts with a binary header; a browser starts with "GET ".
 bool looks_like_http(const uint8_t* data, size_t n);

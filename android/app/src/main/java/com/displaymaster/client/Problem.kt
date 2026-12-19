@@ -83,7 +83,7 @@ object IssueReport {
     }
 
     private const val MAX_LOG = 2500
-    private fun withoutAddresses(s: String) = s.replace(Regex("""\d{1,3}(\.\d{1,3}){3}(:\d+)?"""), "(address)")
+    internal fun withoutAddresses(s: String) = s.replace(Regex("""\d{1,3}(\.\d{1,3}){3}(:\d+)?"""), "(address)")
 
     /** The English message without the PC's address or name. */
     internal fun publicText(message: String, usb: Boolean): String = when (problemOf(message, usb)) {

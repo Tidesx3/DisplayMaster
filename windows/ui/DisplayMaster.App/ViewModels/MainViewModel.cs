@@ -199,6 +199,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             SyncDevices(status?.Sessions ?? new List<SessionInfo>());
             SyncTrusted(status?.Trusted ?? new List<TrustedDevice>());
             SyncVideoError(status?.VideoError);
+            SyncOutdatedApp(status?.Sessions ?? new List<SessionInfo>());
             var pending = status?.Pending ?? new List<PendingDevice>();
             foreach (var p in pending)
                 if (_announcedApprovals.Add(p.Id)) ApprovalRequested?.Invoke(p);
@@ -294,6 +295,29 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     partial void OnHasVideoErrorChanged(bool value)
     {
         if (!value && !_syncingVideoError) _dismissedVideoErrorId = _videoErrorId;  // the user closed it
+    }
+
+    // ---- A Wi-Fi device whose app is older than this PC's and can't update itself (before 0.7.3)
+
+    /// <summary>Stays after the device disconnects, so the user can follow it while installing.</summary>
+    [ObservableProperty] public partial bool HasOutdatedApp { get; set; }
+    [ObservableProperty] public partial string OutdatedAppTitle { get; set; } = "";
+    /// <summary>A device with an outdated app (title, text), once per device, for a notification.</summary>
+    public event Action<string, string>? OutdatedAppFound;
+    private readonly HashSet<string> _announcedOutdated = new();
+    private string _outdatedDevice = "";
+
+    private void SyncOutdatedApp(List<SessionInfo> sessions)
+    {
+        if (HasOutdatedApp && sessions.Any(s => s.Name == _outdatedDevice && !s.AppOutdated)) HasOutdatedApp = false;  // done
+        foreach (var s in sessions.Where(s => s.AppOutdated))
+        {
+            if (!_announcedOutdated.Add(s.Name)) continue;
+            _outdatedDevice = s.Name;
+            OutdatedAppTitle = Loc.F("OutdatedApp_Title", s.Name);
+            HasOutdatedApp = true;
+            OutdatedAppFound?.Invoke(OutdatedAppTitle, Loc.S("OutdatedApp_Text"));
+        }
     }
 
     private void SyncTrusted(List<TrustedDevice> trusted)

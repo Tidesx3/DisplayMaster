@@ -57,6 +57,7 @@ public:
         is_known_pc_ = env->GetMethodID(cls, "isNativeKnownPc", "(Ljava/lang/String;)Z");
         on_pairing_ = env->GetMethodID(cls, "onNativePairing", "(Ljava/lang/String;Ljava/lang/String;)V");
         on_features_ = env->GetMethodID(cls, "onNativeHostFeatures", "(I)V");
+        on_app_offer_ = env->GetMethodID(cls, "onNativeAppOffer", "(Ljava/lang/String;)V");
         on_windows_ = env->GetMethodID(cls, "onNativeWindowList", "([J[Ljava/lang/String;[Ljava/lang/String;[I[I[[B)V");
         on_move_ = env->GetMethodID(cls, "onNativeMoveResult", "(IILjava/lang/String;)V");
         string_class_ = static_cast<jclass>(env->NewGlobalRef(env->FindClass("java/lang/String")));
@@ -106,6 +107,13 @@ public:
     void on_host_features(uint32_t features) override {
         JniEnv env;
         env->CallVoidMethod(obj_, on_features_, static_cast<jint>(features));
+    }
+
+    void on_app_offer(const std::string& version) override {
+        JniEnv env;
+        jstring v = env->NewStringUTF(version.c_str());
+        env->CallVoidMethod(obj_, on_app_offer_, v);
+        env->DeleteLocalRef(v);
     }
 
     void on_window_list(const proto::WindowList& list) override {
@@ -184,7 +192,7 @@ private:
     }
 
     jobject obj_;
-    jmethodID on_state_, on_config_, on_stats_, is_known_pc_, on_pairing_, on_features_, on_windows_, on_move_;
+    jmethodID on_state_, on_config_, on_stats_, is_known_pc_, on_pairing_, on_features_, on_app_offer_, on_windows_, on_move_;
     jclass string_class_, bytes_class_;
 };
 

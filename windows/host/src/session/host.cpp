@@ -468,6 +468,8 @@ std::string Host::status_json() {
             .field("gpu", st.adapter)
             .field("monitor", st.monitor)
             .field("pen", st.has_pen)
+            .field("app_version", st.app_version)
+            .field("app_outdated", st.app_outdated)
             .field("sent_fps", st.sent_fps)
             .field("mbps", st.mbps)
             .field("encode_ms", st.work_ms)

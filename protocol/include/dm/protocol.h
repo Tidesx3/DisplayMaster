@@ -121,6 +121,8 @@ enum HelloFlags : uint8_t {
     kHelloConfirmPairing = 1u << 0,
     // The device handles recovery frames (kFrameRecovery) and sends InvalidateFrames on loss.
     kHelloRecoveryFrames = 1u << 1,
+    // The app installs newer versions of itself from the PC (Welcome.app_version).
+    kHelloUpdatesItself = 1u << 2,
 };
 
 struct Hello {
@@ -158,6 +160,9 @@ struct Welcome {
     std::string host_name;
     uint32_t session_id = 0;
     uint32_t features = 0;  // HostFeatures; optional trailing field (older engines omit it)
+    // Wi-Fi: version of the Android app this PC hands out over HTTP on the same port
+    // (/DisplayMaster.apk). Empty: none, or USB, where adb updates the app. Trailing too.
+    std::string app_version;
 
     void write(ByteWriter& w) const;
     bool read(ByteReader& r);

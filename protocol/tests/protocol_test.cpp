@@ -303,17 +303,23 @@ TEST(Protocol, ClientStatsTrailingFieldsAreOptional) {
     EXPECT_EQ(got->udp_lost_frames, 0u);
 }
 
-TEST(Protocol, WelcomeFeaturesAreOptional) {
+TEST(Protocol, WelcomeTrailingFieldsAreOptional) {
     Welcome w;
     w.accepted = true;
     w.host_name = "Desk";
     w.features = kFeatureWindows;
-    auto frame = encode(w);
-    auto got = decode<Welcome>(std::span<const uint8_t>(frame).subspan(kHeaderSize));
+    w.app_version = "1.2.3";
+    const auto frame = encode(w);
+    const auto payload = std::span<const uint8_t>(frame).subspan(kHeaderSize);
+    auto got = decode<Welcome>(payload);
     ASSERT_TRUE(got);
     EXPECT_EQ(got->features, kFeatureWindows);
-    // An engine from before the field.
-    got = decode<Welcome>(std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 4));
+    EXPECT_EQ(got->app_version, "1.2.3");
+    got = decode<Welcome>(payload.first(payload.size() - 7));  // engine 0.7.0 ends with the features
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->features, kFeatureWindows);
+    EXPECT_TRUE(got->app_version.empty());
+    got = decode<Welcome>(payload.first(payload.size() - 11));  // from before the features
     ASSERT_TRUE(got);
     EXPECT_EQ(got->features, 0u);
     EXPECT_EQ(got->host_name, "Desk");

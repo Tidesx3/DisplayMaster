@@ -68,6 +68,7 @@ void Welcome::write(ByteWriter& w) const {
     w.str(host_name);
     w.u32(session_id);
     w.u32(features);
+    w.str(app_version);
 }
 bool Welcome::read(ByteReader& r) {
     version = r.u16();
@@ -76,6 +77,7 @@ bool Welcome::read(ByteReader& r) {
     host_name = r.str();
     session_id = r.u32();
     features = r.remaining() >= 4 ? r.u32() : 0;
+    app_version = r.remaining() >= 2 ? r.str() : std::string();
     return r.ok();
 }
 

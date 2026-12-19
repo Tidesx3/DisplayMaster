@@ -669,4 +669,17 @@
   <data name="VideoError_Details" xml:space="preserve">
     <value>Technische Details: {0}</value>
   </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>Die App auf {0} braucht ein Update</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>Scanne mit dem Gerät den QR-Code auf der Seite „Verbindung“ und installiere die App von dort. Deine Einstellungen bleiben erhalten. Danach meldet sich die App selbst, wenn es ein Update gibt.</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>Scanne mit dem Gerät den QR-Code auf der Seite „Verbindung“ und installiere die App von dort. Deine Einstellungen bleiben erhalten. Danach meldet sich die App selbst, wenn es ein Update gibt.</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>QR-Code anzeigen</value>
+  </data>
 </root>

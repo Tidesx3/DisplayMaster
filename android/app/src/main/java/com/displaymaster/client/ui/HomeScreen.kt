@@ -50,6 +50,7 @@ import androidx.compose.material.icons.rounded.OpenInFull
 import androidx.compose.material.icons.automirrored.rounded.ScreenShare
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Usb
@@ -61,6 +62,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -86,6 +88,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.displaymaster.client.AppUpdate
 import com.displaymaster.client.DiscoveredPc
 import com.displaymaster.client.DisplayMode
 import com.displaymaster.client.DeviceInfo
@@ -97,6 +100,7 @@ import com.displaymaster.client.RecentHost
 import com.displaymaster.client.Settings
 import com.displaymaster.client.TouchMode
 import com.displaymaster.client.UiState
+import com.displaymaster.client.UpdateStep
 import com.displaymaster.client.addressIn
 import com.displaymaster.client.problemOf
 import com.displaymaster.client.ui.theme.LocalStatusColors
@@ -108,6 +112,9 @@ fun HomeScreen(
     recents: List<RecentHost>,
     nearby: List<DiscoveredPc>,
     hasPen: Boolean,
+    update: AppUpdate?,
+    updateNeedsPermission: () -> Boolean,
+    onUpdate: () -> Unit,
     onConnectUsb: () -> Unit,
     onConnectWifi: (String) -> Unit,
     onConnectNearby: (DiscoveredPc) -> Unit,
@@ -138,6 +145,7 @@ fun HomeScreen(
                     ) {
                         ErrorBanner(state.message, state.usb, onDismissError, onRetry, Modifier.padding(bottom = 16.dp))
                     }
+                    if (update != null) UpdateCard(update, updateNeedsPermission, onUpdate, Modifier.padding(bottom = 16.dp))
                     if (wide) {
                         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                             Column(Modifier.weight(1.15f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -398,17 +406,76 @@ private fun ErrorBanner(message: String, usb: Boolean, onDismiss: () -> Unit, on
                     }
                 }
             }
-            if (open && problem.tips != 0) ErrorHelp(problem, message, usb, Modifier.padding(start = 36.dp, top = 4.dp, end = 12.dp, bottom = 8.dp))
+            if (open && problem.tips != 0) ErrorHelp(problem.tips, message, usb, Modifier.padding(start = 36.dp, top = 4.dp, end = 12.dp, bottom = 8.dp))
+        }
+    }
+}
+
+/** A newer version of this app from the PC: one button, and what's going on. */
+@Composable
+private fun UpdateCard(update: AppUpdate, needsPermission: () -> Boolean, onUpdate: () -> Unit, modifier: Modifier = Modifier) {
+    val failed = update.step == UpdateStep.Failed
+    var hidden by rememberSaveable(update.version, failed) { mutableStateOf(false) }
+    var open by rememberSaveable(update.version, failed) { mutableStateOf(false) }
+    if (hidden) return
+    val busy = update.step == UpdateStep.Downloading || update.step == UpdateStep.Installing
+    val background = if (failed) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer
+    val color = if (failed) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
+    Surface(color = background, shape = MaterialTheme.shapes.medium, modifier = modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp, end = 16.dp).animateContentSize()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(if (failed) Icons.Rounded.ErrorOutline else Icons.Rounded.SystemUpdate, null, tint = color)
+                Spacer(Modifier.size(12.dp))
+                Text(
+                    when (update.step) {
+                        UpdateStep.Downloading -> stringResource(R.string.update_downloading, update.version)
+                        UpdateStep.Installing -> stringResource(R.string.update_installing, update.version)
+                        UpdateStep.Failed -> stringResource(update.problem.text)
+                        else -> stringResource(R.string.update_available, update.version)
+                    },
+                    color = color,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+            Column(Modifier.padding(start = 36.dp, top = 4.dp)) {
+                if (update.step == UpdateStep.Downloading) {
+                    LinearProgressIndicator(progress = { update.progress }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
+                } else if (!failed) {
+                    Text(
+                        stringResource(if (!busy && needsPermission()) R.string.update_allow else R.string.update_closes),
+                        color = color,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                if (!busy) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                        Button(
+                            onClick = onUpdate,
+                            colors = if (failed) ButtonDefaults.buttonColors(containerColor = color, contentColor = background) else ButtonDefaults.buttonColors(),
+                        ) { Text(stringResource(if (failed) R.string.retry else R.string.update_button)) }
+                        if (failed) {
+                            TextButton(onClick = { open = !open }) {
+                                Text(stringResource(R.string.help_title), color = color)
+                                Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = color)
+                            }
+                        }
+                        TextButton(onClick = { hidden = true }) { Text(stringResource(R.string.update_later), color = color) }
+                    }
+                }
+                if (failed && open) {
+                    ErrorHelp(update.problem.tips, "Update to ${update.version} failed: ${update.message}", usb = false, Modifier.padding(top = 4.dp, bottom = 8.dp))
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun ErrorHelp(problem: Problem, message: String, usb: Boolean, modifier: Modifier) {
+private fun ErrorHelp(tips: Int, message: String, usb: Boolean, modifier: Modifier) {
     val color = MaterialTheme.colorScheme.onErrorContainer
     val context = LocalContext.current
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        stringArrayResource(problem.tips).forEachIndexed { i, tip ->
+        stringArrayResource(tips).forEachIndexed { i, tip ->
             Row {
                 Text("${i + 1}.", Modifier.widthIn(min = 24.dp), color = color, style = MaterialTheme.typography.bodyMedium)
                 Text(tip, color = color, style = MaterialTheme.typography.bodyMedium)

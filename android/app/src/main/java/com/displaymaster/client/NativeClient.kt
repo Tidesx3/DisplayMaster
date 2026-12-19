@@ -120,6 +120,8 @@ class NativeClient(private val listener: Listener) : AutoCloseable {
         fun onPairing(code: String, pcKey: String)
         /** Right after connecting: what the PC offers (Proto.FEATURE_*). */
         fun onHostFeatures(features: Int)
+        /** Wi-Fi: the PC hands out this [version] of the app (see [AppUpdater]). */
+        fun onAppOffer(version: String)
         fun onWindowList(windows: List<PcWindow>)
         fun onMoveResult(result: MoveResult)
     }
@@ -202,6 +204,9 @@ class NativeClient(private val listener: Listener) : AutoCloseable {
 
     @Suppress("unused")
     private fun onNativeHostFeatures(features: Int) = listener.onHostFeatures(features)
+
+    @Suppress("unused")
+    private fun onNativeAppOffer(version: String) = listener.onAppOffer(version)
 
     @Suppress("unused")
     private fun onNativeWindowList(
