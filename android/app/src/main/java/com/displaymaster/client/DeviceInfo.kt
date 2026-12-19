@@ -31,6 +31,7 @@ object DeviceInfo {
         val codecMask: Int,
         val inputCaps: Int,
         val transport: Int,
+        val appVersion: String,
     )
 
     fun hello(activity: Activity, transport: Int, posture: Int): Hello = Hello(
@@ -42,7 +43,11 @@ object DeviceInfo {
         codecMask = decodableCodecs(),
         inputCaps = inputCaps(activity),
         transport = transport,
+        appVersion = appVersion(activity),
     )
+
+    fun appVersion(context: Context): String =
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
 
     /** Full window size in physical pixels (the stream activity runs edge-to-edge, fullscreen). */
     fun geometry(activity: Activity, posture: Int): Geometry {

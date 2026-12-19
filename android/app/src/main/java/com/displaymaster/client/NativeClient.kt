@@ -134,6 +134,7 @@ class NativeClient(private val listener: Listener) : AutoCloseable {
         info.geometry.width, info.geometry.height, info.geometry.dpi, info.geometry.refreshMhz,
         info.geometry.rotation, info.geometry.posture, info.codecMask, info.inputCaps, info.transport,
         settings.displayMode.wire, settings.touchMode.wire, settings.maxFps, settings.preferredCodec, identity,
+        info.appVersion,
     )
 
     fun confirmPairing(codesMatch: Boolean) = nativeConfirmPairing(handle, codesMatch)
@@ -228,7 +229,7 @@ class NativeClient(private val listener: Listener) : AutoCloseable {
         handle: Long, host: String, port: Int, deviceId: String, name: String, model: String, sdk: Int,
         width: Int, height: Int, dpi: Int, refreshMhz: Int, rotation: Int, posture: Int,
         codecs: Int, inputCaps: Int, transport: Int, mode: Int, touchMode: Int, maxFps: Int, codec: Int,
-        identity: ByteArray?,
+        identity: ByteArray?, appVersion: String,
     )
     private external fun nativeDisconnect(handle: Long)
     private external fun nativeConfirmPairing(handle: Long, codesMatch: Boolean)
@@ -260,5 +261,13 @@ class NativeClient(private val listener: Listener) : AutoCloseable {
         /** A new long-term key (32 bytes) from the OS random generator. */
         @JvmStatic
         external fun nativeGenerateIdentity(): ByteArray
+
+        /** The last lines of the native log, without addresses or PC names. */
+        @JvmStatic
+        external fun nativeRecentLog(): String
+
+        /** Adds a line to that log. It ends up in public reports: no addresses, no names. */
+        @JvmStatic
+        external fun nativeLog(line: String)
     }
 }

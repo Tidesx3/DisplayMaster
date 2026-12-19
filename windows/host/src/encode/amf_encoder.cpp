@@ -116,7 +116,7 @@ public:
         // Fails on non-AMD devices (create_encoder counts that as unsupported) and on a removed device.
         if (ctx_->InitDX11(device, amf::AMF_DX11_1) != AMF_OK) return InitResult::Failed;
         if (const AMF_RESULT r = factory_->CreateComponent(ctx_, p_->component, &enc_); r != AMF_OK) {
-            DM_LOGW("AMF: %s not supported on this GPU (%d)", codec_name(cfg.codec), r);
+            DM_LOGW("AMF: %s not supported on this GPU: %s", codec_name(cfg.codec), result_name(r).c_str());
             // Only final when the driver says the GPU has no such encoder (AV1 before RDNA 3, ...).
             if (r == AMF_ENCODER_NOT_PRESENT || r == AMF_CODEC_NOT_SUPPORTED || r == AMF_NOT_SUPPORTED ||
                 r == AMF_NOT_FOUND)
@@ -161,7 +161,8 @@ public:
 
         const AMF_RESULT r = enc_->Init(amf::AMF_SURFACE_NV12, cfg.width, cfg.height);
         if (r != AMF_OK) {
-            DM_LOGW("AMF: Init(%s %ux%u) failed %d", codec_name(cfg.codec), cfg.width, cfg.height, r);
+            DM_LOGW("AMF: Init(%s %ux%u) failed: %s", codec_name(cfg.codec), cfg.width, cfg.height,
+                    result_name(r).c_str());
             return InitResult::Failed;
         }
         return InitResult::Ok;
@@ -192,7 +193,7 @@ public:
         }
         AMF_RESULT r = enc_->SubmitInput(surf);
         if (r != AMF_OK) {
-            DM_LOGE("AMF: SubmitInput failed %d", r);
+            DM_LOGE("AMF: encoding a frame failed: %s", result_name(r).c_str());
             return false;
         }
         // With QueryTimeout set this normally returns on the first call; the loop
@@ -243,6 +244,12 @@ private:
     }
 
     HMODULE lib_ = nullptr;
+    std::string result_name(AMF_RESULT r) const {
+        amf::AMFTrace* trace = nullptr;
+        if (factory_->GetTrace(&trace) != AMF_OK || !trace) return std::to_string(r);
+        return to_utf8(trace->GetResultText(r)) + " (" + std::to_string(r) + ")";
+    }
+
     amf::AMFFactory* factory_ = nullptr;
     amf::AMFContextPtr ctx_;
     amf::AMFComponentPtr enc_;

@@ -1,5 +1,7 @@
 #include "decoder.h"
 
+#include "app_log.h"
+
 #include <android/log.h>
 #include <android/native_window.h>
 #include <media/NdkMediaFormat.h>
@@ -10,8 +12,8 @@
 #include <utility>
 
 #define LOG_TAG "DMDecoder"
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
-#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+#define LOGI(...) app_log(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+#define LOGE(...) app_log(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
 namespace dm {
 namespace {
@@ -21,6 +23,10 @@ uint64_t mono_us() {
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return static_cast<uint64_t>(ts.tv_sec) * 1000000 + ts.tv_nsec / 1000;
 }
+
+// The dequeue calls return a buffer index or an error, and two errors are positive: too few
+// resources (1100), and Android took the codec away for another app (1101).
+bool is_buffer(ssize_t idx) { return idx >= 0 && idx < AMEDIACODEC_ERROR_INSUFFICIENT_RESOURCE; }
 
 const char* mime_for(proto::Codec c) {
     switch (c) {
@@ -62,7 +68,7 @@ bool Decoder::configure(ANativeWindow* window, const proto::VideoConfig& cfg, ui
     AMediaFormat_delete(fmt);
     if (st == AMEDIA_OK) st = AMediaCodec_start(codec_);
     if (st != AMEDIA_OK) {
-        error_ = "start failed (" + std::to_string(st) + ")";
+        error_ = "start failed (" + media_error(st) + ")";
         LOGE("decoder for %s %ux%u: %s", mime, cfg.width, cfg.height, error_.c_str());
         AMediaCodec_delete(codec_);
         codec_ = nullptr;
@@ -107,7 +113,7 @@ void Decoder::resync_after(uint32_t last_lost) {
 }
 
 Decoder::Feed Decoder::broken(const char* call, long code) {
-    error_ = std::string(call) + " failed (" + std::to_string(code) + ")";
+    error_ = std::string(call) + " failed (" + media_error(code) + ")";
     LOGE("decoder broke: %s", error_.c_str());
     return Feed::Error;
 }
@@ -127,7 +133,7 @@ Decoder::Feed Decoder::feed(const proto::VideoFrame& f) {
 
     // Wait briefly for an input buffer; if the decoder is backed up, drop and resync.
     const ssize_t idx = AMediaCodec_dequeueInputBuffer(codec_, 20000);
-    if (idx < 0) {
+    if (!is_buffer(idx)) {
         if (idx != AMEDIACODEC_INFO_TRY_AGAIN_LATER) return broken("dequeueInputBuffer", idx);  // not just busy
         std::lock_guard lock(stats_mu_);
         ++stats_.dropped;
@@ -160,7 +166,7 @@ void Decoder::output_loop() {
     bool failing = false;
     while (running_) {
         const ssize_t idx = AMediaCodec_dequeueOutputBuffer(codec_, &info, 10000);
-        if (idx >= 0) {
+        if (is_buffer(idx)) {
             // Render immediately: no presentation-time scheduling, newest frame wins.
             AMediaCodec_releaseOutputBuffer(codec_, static_cast<size_t>(idx), info.size > 0);
             std::lock_guard lock(stats_mu_);
@@ -172,7 +178,7 @@ void Decoder::output_loop() {
             AMediaFormat_delete(f);
         } else if (idx != AMEDIACODEC_INFO_TRY_AGAIN_LATER && idx != AMEDIACODEC_INFO_OUTPUT_BUFFERS_CHANGED) {
             // Broken: feed() notices with the next frame. Say it once and don't spin until then.
-            if (!std::exchange(failing, true)) LOGE("decoder output failed (%ld)", static_cast<long>(idx));
+            if (!std::exchange(failing, true)) LOGE("decoder output failed (%s)", media_error(idx).c_str());
             std::this_thread::sleep_for(std::chrono::milliseconds(10));
         }
     }

@@ -222,8 +222,17 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
         catch (Exception e)
         {
+            AppLog.Handled("Log export", e);
             ExportResult = Loc.F("Export_Failed", e.Message);
         }
+    }
+
+    /// <summary>The log file plus the bug report form, filled in as far as possible.</summary>
+    [RelayCommand]
+    private async Task ReportProblemAsync()
+    {
+        ExportResult = Loc.S("Report_Working");
+        ExportResult = await ProblemReport.OpenAsync("");
     }
 
     [RelayCommand]

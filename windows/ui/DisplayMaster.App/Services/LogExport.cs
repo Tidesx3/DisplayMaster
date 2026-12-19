@@ -15,6 +15,7 @@ public static class LogExport
     // Enough for the last few sessions while staying small enough to paste or attach.
     private const int EngineLogLines = 5000;
     private const int CrashLogLines = 300;
+    private const int ProblemLines = 60;
 
     /// <summary>Writes the report and returns its path.</summary>
     public static Task<string> CreateAsync() => Task.Run(() =>
@@ -25,7 +26,9 @@ public static class LogExport
         Section(sb, "Display driver events, last 14 days", DriverEvents());
         Section(sb, "Settings (host.ini)", ReadLines(Path.Combine(dir, "host.ini")).DefaultIfEmpty("(none)"));
         // host.old.log holds what came before host.log (the engine rotates it at 4 MB).
-        var engine = ReadLines(Path.Combine(dir, "host.old.log")).Concat(ReadLines(Path.Combine(dir, "host.log")));
+        var engine = ReadLines(Path.Combine(dir, "host.old.log")).Concat(ReadLines(Path.Combine(dir, "host.log"))).ToList();
+        Section(sb, $"Start here: the last {ProblemLines} warnings, errors and ended connections (all from the engine log below)",
+            engine.Where(IsProblem).TakeLast(ProblemLines).DefaultIfEmpty("(none)"));
         Section(sb, $"Engine log (last {EngineLogLines} lines)", engine.TakeLast(EngineLogLines).DefaultIfEmpty("(empty)"));
         Section(sb, "App crashes and handled errors", ReadLines(Path.Combine(dir, "app-crash.log")).TakeLast(CrashLogLines).DefaultIfEmpty("(none)"));
 
@@ -34,6 +37,9 @@ public static class LogExport
         File.WriteAllText(path, sb.ToString(), new UTF8Encoding(false));
         return path;
     });
+
+    private static bool IsProblem(string line) =>
+        line.Contains("[W]") || line.Contains("[E]") || (line.Contains("Session ") && line.Contains(" ended"));
 
     private static void Section(StringBuilder sb, string title, IEnumerable<string> lines)
     {
@@ -80,6 +86,22 @@ public static class LogExport
         yield return "Monitors (DisplayMasterHost --list-monitors):";
         var engine = HostExecutable.Find();
         yield return engine is not null ? Run(engine, "--list-monitors", Encoding.UTF8).TrimEnd() : "(engine not found)";
+    }
+
+    /// <summary>Names only, one each: "NVIDIA GeForce RTX 3080, AMD Radeon(TM) Graphics".</summary>
+    public static string GraphicsCards()
+    {
+        try
+        {
+            return string.Join(", ", DisplayAdapters().Select(a => a.Split(": driver ")[0]).Where(n => n.Length > 0)
+                .Where(n => !n.Contains("Virtual", StringComparison.OrdinalIgnoreCase) && !n.StartsWith("Microsoft "))
+                .Distinct());
+        }
+        catch (Exception e)
+        {
+            AppLog.Handled("Graphics cards", e);
+            return "";
+        }
     }
 
     private static List<string> DisplayAdapters()

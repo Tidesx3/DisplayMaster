@@ -65,6 +65,7 @@ SessionStatus Session::status() const {
 
 void Session::start() {
     running_ = true;
+    start_us_ = summary_.start_us = now_us();
     recv_thread_ = std::thread([this] { receive_loop(); });
 }
 
@@ -92,7 +93,7 @@ bool Session::handshake_step(const proto::RawMessage& m) {
     }
     std::vector<uint8_t> payload;
     if (m.header.type != proto::MsgType::Handshake || !handshake_->read_message(m.payload, payload)) {
-        DM_LOGW("Session %u: handshake failed", id_);
+        DM_LOGW("Session %u: the first message wasn't a DisplayMaster handshake (another program, or damaged data)", id_);
         return false;
     }
     if (!handshake_->complete()) {
@@ -179,11 +180,32 @@ void Session::receive_loop() {
     if (video_thread_.joinable()) video_thread_.join();
     input_.release_all();
     if (have_monitor_) vdm_.release(id_);
+    log_summary(now_us());
     {
         std::lock_guard lock(mu_);
-        DM_LOGI("Session %u (%s) ended: %s", id_, hello_.device_name.c_str(), end_reason_.c_str());
+        const auto s = static_cast<unsigned>((now_us() - start_us_) / 1'000'000);
+        const std::string lasted = s < 60     ? strprintf("%u s", s)
+                                   : s < 3600 ? strprintf("%u min %u s", s / 60, s % 60)
+                                              : strprintf("%u h %u min", s / 3600, s / 60 % 60);
+        DM_LOGI("Session %u (%s) ended after %s: %s", id_,
+                hello_.device_name.empty() ? "unknown device" : hello_.device_name.c_str(), lasted.c_str(),
+                end_reason_.c_str());
     }
     finished_ = true;
+}
+
+// What the stream did since the last summary, so a stutter can be found later. Says nothing about a
+// still screen: only changes are sent.
+void Session::log_summary(uint64_t now) {
+    const auto sent = summary_sent_.exchange(0);
+    const auto bytes = summary_bytes_.exchange(0), work_us = summary_work_us_.exchange(0);
+    const Summary s = std::exchange(summary_, Summary{.start_us = now});
+    if (!s.start_us || !sent) return;
+    const double secs = (now - s.start_us) / 1e6;
+    DM_LOGI("Session %u: last %.0f s: %u frames sent, %u shown, %u dropped by the device, %u lost on Wi-Fi (%u pieces "
+            "repaired), %.1f Mbit/s, encoding %.1f ms, decoding %.1f ms",
+            id_, secs, sent, s.shown, s.dropped, s.lost, s.rebuilt, bytes * 8 / 1e6 / secs, work_us / 1000.0 / sent,
+            s.shown ? s.decode_us / 1000.0 / s.shown : 0.0);
 }
 
 void Session::start_udp(uint16_t port) {
@@ -252,8 +274,10 @@ bool Session::handle_hello(const proto::Hello& h) {
         settings_.mode = effective_mode(settings_.mode);
         if (opts_.placement_for) placement_ = opts_.placement_for(h.device_id);
     }
-    DM_LOGI("Session %u: \"%s\" (%s, Android API %u) %ux%u@%.0fHz via %s", id_, h.device_name.c_str(), h.model.c_str(),
-            h.sdk_int, h.geometry.width_px, h.geometry.height_px, h.geometry.refresh_mhz / 1000.0,
+    const std::string app = h.app_version.empty() ? "older than 0.7.2" : printable(h.app_version);
+    DM_LOGI("Session %u: \"%s\" (%s, Android API %u, app %s) %ux%u@%.0fHz via %s", id_, h.device_name.c_str(),
+            h.model.c_str(), h.sdk_int, app.c_str(), h.geometry.width_px, h.geometry.height_px,
+            h.geometry.refresh_mhz / 1000.0,
             usb_ ? "USB" : channel_ ? "Wi-Fi (encrypted)" : "Wi-Fi");
     {
         std::lock_guard lock(status_mu_);
@@ -324,6 +348,12 @@ void Session::handle(const proto::RawMessage& m) {
                         s->frames_dropped, s->avg_decode_us);
                 if (s->decoder_restarts)
                     DM_LOGW("Session %u: the video decoder on the device broke - it started a new one", id_);
+                summary_.shown += s->frames_decoded;
+                summary_.dropped += s->frames_dropped;
+                summary_.lost += s->udp_lost_frames;
+                summary_.rebuilt += s->udp_recovered_shards;
+                summary_.decode_us += static_cast<uint64_t>(s->avg_decode_us) * s->frames_decoded;
+                if (const uint64_t now = now_us(); now - summary_.start_us >= kSummaryUs) log_summary(now);
                 std::lock_guard lock(status_mu_);
                 status_.client_decode_ms = s->avg_decode_us / 1000.0;
                 status_.client_dropped = s->frames_dropped;
@@ -359,7 +389,8 @@ void Session::handle(const proto::RawMessage& m) {
         case MsgType::UdpFallback:
             if (udp_active_.exchange(false)) {
                 // UDP doesn't get through (router, firewall): back to this connection.
-                DM_LOGW("Session %u: device receives no UDP video - using TCP", id_);
+                DM_LOGW("Session %u: video over UDP doesn't arrive (a firewall or the router may block it) - using TCP, "
+                        "which stutters more on weak Wi-Fi", id_);
                 send(proto::VideoTransport{});
                 force_keyframe_ = true;
                 std::lock_guard lock(status_mu_);
@@ -669,6 +700,9 @@ void Session::video_loop() {
                 status_.mbps = mbps;
                 status_.work_ms = work_ms;
             }
+            summary_sent_ += stats_frames;
+            summary_bytes_ += stats_bytes;
+            summary_work_us_ += stats_work_us;
             stats_start_us = now_us();
             stats_frames = 0;
             stats_bytes = stats_work_us = 0;

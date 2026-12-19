@@ -12,7 +12,8 @@ void WINAPI on_registered(DWORD status, PVOID, PDNS_SERVICE_INSTANCE instance) {
     if (status == ERROR_SUCCESS)
         DM_LOGI("mDNS: advertising %s", to_utf8(instance ? instance->pszInstanceName : L"?").c_str());
     else
-        DM_LOGW("mDNS: registration failed (%lu) - devices must enter the PC address manually", status);
+        DM_LOGW("mDNS: registration failed, devices must enter the PC address manually: %s",
+                win_error(status).c_str());
     if (instance) DnsServiceFreeInstance(instance);
 }
 
@@ -43,7 +44,7 @@ bool MdnsAdvertiser::start(uint16_t port, const std::wstring& pc_name, const std
     request_.pRegisterCompletionCallback = on_registered;
     const DWORD r = DnsServiceRegister(&request_, nullptr);
     if (r != DNS_REQUEST_PENDING) {
-        DM_LOGW("mDNS: DnsServiceRegister failed (%lu)", r);
+        DM_LOGW("mDNS: devices must enter the PC address manually: DnsServiceRegister %s", win_error(r).c_str());
         DnsServiceFreeInstance(instance_);
         instance_ = nullptr;
         return false;

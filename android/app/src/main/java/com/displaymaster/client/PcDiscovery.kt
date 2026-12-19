@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
-import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,7 +35,7 @@ class PcDiscovery(context: Context) {
             override fun onDiscoveryStarted(type: String) = Unit
             override fun onDiscoveryStopped(type: String) = Unit
             override fun onStartDiscoveryFailed(type: String, error: Int) {
-                Log.w(TAG, "discovery failed: $error")
+                NativeClient.nativeLog("searching for PCs in the Wi-Fi failed (Android error $error)")
                 listener = null
             }
             override fun onStopDiscoveryFailed(type: String, error: Int) = Unit
@@ -113,7 +112,6 @@ class PcDiscovery(context: Context) {
     }
 
     companion object {
-        private const val TAG = "PcDiscovery"
         const val SERVICE_TYPE = "_displaymaster._tcp"
     }
 }

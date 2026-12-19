@@ -56,7 +56,7 @@ void write(Level level, const char* fmt, ...) {
     std::lock_guard lock(g_mutex);
     for (FILE* f : {stderr, g_file}) {
         if (!f) continue;
-        fprintf(f, "%02d:%02d:%02d.%03d [%s] %s\n", t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, tag(level), msg);
+        fprintf(f, "%04d-%02d-%02d %02d:%02d:%02d.%03d [%s] %s\n", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, tag(level), msg);
         fflush(f);
     }
 }

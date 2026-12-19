@@ -248,7 +248,7 @@ TEST(Protocol, HelloTrailingFieldsAreOptional) {
     EXPECT_EQ(got->udp_port, 50123);
 
     // An app from before these fields ends right after the settings.
-    const auto old = std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 3);
+    const auto old = std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 5);
     got = decode<Hello>(old);
     ASSERT_TRUE(got);
     EXPECT_EQ(got->flags, 0);
@@ -267,6 +267,22 @@ TEST(Protocol, VideoTransportRoundtrip) {
     EXPECT_TRUE(got->udp);
     EXPECT_EQ(got->key, t.key);
     EXPECT_EQ(got->fec_percent, 35);
+}
+
+TEST(Protocol, HelloAppVersionIsOptional) {
+    Hello h;
+    h.device_name = "Tab";
+    h.udp_port = 5000;
+    h.app_version = "1.2.3";
+    const auto frame = encode(h);
+    const auto payload = std::span<const uint8_t>(frame).subspan(kHeaderSize);
+    auto got = decode<Hello>(payload);
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->app_version, "1.2.3");
+    got = decode<Hello>(payload.first(payload.size() - 7));  // app 0.7.0 ends with the UDP port
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->udp_port, 5000);
+    EXPECT_TRUE(got->app_version.empty());
 }
 
 TEST(Protocol, ClientStatsTrailingFieldsAreOptional) {

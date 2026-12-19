@@ -1,5 +1,7 @@
 #include "client.h"
 
+#include "app_log.h"
+
 #include <algorithm>
 #include <android/log.h>
 #include <arpa/inet.h>
@@ -13,7 +15,7 @@
 #include <unistd.h>
 
 #define LOG_TAG "DMClient"
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+#define LOGI(...) app_log(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 
 namespace dm {
 namespace {
@@ -25,11 +27,13 @@ uint64_t mono_us() {
 }
 
 int connect_tcp(const std::string& host, uint16_t port, std::string& error) {
+    int why = ETIMEDOUT;
     addrinfo hints{};
     hints.ai_family = AF_UNSPEC;
     hints.ai_socktype = SOCK_STREAM;
     addrinfo* res = nullptr;
     if (getaddrinfo(host.c_str(), std::to_string(port).c_str(), &hints, &res) != 0 || !res) {
+        LOGI("can't find the PC by its name");
         error = "Can't resolve " + host;
         return -1;
     }
@@ -40,11 +44,14 @@ int connect_tcp(const std::string& host, uint16_t port, std::string& error) {
         timeval tv{5, 0};
         setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof tv);
         if (::connect(fd, a->ai_addr, a->ai_addrlen) == 0) break;
+        why = errno == EINPROGRESS ? ETIMEDOUT : errno;  // how Linux reports a connect() that ran out of time
         close(fd);
         fd = -1;
     }
     freeaddrinfo(res);
     if (fd < 0) {
+        // Refused: the PC is there but nothing listens. Timed out: wrong network, PC asleep or a firewall.
+        LOGI("can't reach the PC on port %u: %s", port, strerror(why));
         error = "Can't reach " + host + ":" + std::to_string(port) + " - is DisplayMaster running on the PC?";
         return -1;
     }
@@ -228,11 +235,11 @@ bool Client::handshake(int fd, const noise::Key& identity, proto::FrameParser& p
 void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optional<noise::Key> identity) {
     sdk_int_ = hello.sdk_int;
     pairing_code_.clear();  // USB has none; don't show a previous Wi-Fi connection's code
+    LOGI("connecting over %s, app %s", hello.transport == proto::Transport::UsbAdb ? "USB" : "Wi-Fi", hello.app_version.c_str());
     listener_->on_state(ClientListener::kConnecting, host);
     std::string error;
     const int fd = connect_tcp(host, port, error);
     if (fd < 0) {
-        LOGI("not connected: %s", error.c_str());
         if (running_.exchange(false)) listener_->on_state(ClientListener::kError, error);
         else listener_->on_state(ClientListener::kDisconnected, "");
         return;
@@ -307,7 +314,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
                     break;
                 }
                 welcomed = true;
-                LOGI("connected to %s", w->host_name.c_str());
+                LOGI("connected, waiting for video");
                 listener_->on_host_features(w->features);
                 listener_->on_state(ClientListener::kConnected, w->host_name);
                 continue;

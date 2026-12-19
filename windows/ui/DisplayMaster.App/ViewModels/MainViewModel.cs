@@ -249,6 +249,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     [ObservableProperty] public partial string VideoErrorTitle { get; set; } = "";
     [ObservableProperty] public partial string VideoErrorText { get; set; } = "";
+    [ObservableProperty] public partial string VideoErrorTips { get; set; } = "";
+    [ObservableProperty] public partial string VideoErrorDetails { get; set; } = "";
+    /// <summary>The same in English, for a bug report (public: no device name).</summary>
+    [ObservableProperty] public partial string VideoErrorReport { get; set; } = "";
     /// <summary>Shown on the Devices page; closing the banner hides that error (a new one shows again).</summary>
     [ObservableProperty] public partial bool HasVideoError { get; set; }
 
@@ -269,8 +273,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             }
             var gpu = string.IsNullOrEmpty(error.Gpu) ? Loc.S("VideoError_ThisGpu") : error.Gpu;
             VideoErrorTitle = Loc.F("VideoError_Title", error.Device);
-            VideoErrorText = Loc.F(error.Code == "driver_too_old" ? "VideoError_DriverTooOld" : "VideoError_NoEncoder",
-                                   gpu, error.Detail);
+            var kind = error.Code == "driver_too_old" ? "VideoError_DriverTooOld" : "VideoError_NoEncoder";
+            VideoErrorText = Loc.F(kind, gpu);
+            VideoErrorTips = Loc.S(kind + "Tips");
+            VideoErrorDetails = Loc.F("VideoError_Details", error.Detail);
+            VideoErrorReport = $"Video couldn't start: {error.Code}\n{error.Gpu}: {error.Detail}";
             HasVideoError = error.Id != _dismissedVideoErrorId;
             if (error.Id != _videoErrorId)
             {

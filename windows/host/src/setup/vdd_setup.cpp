@@ -52,7 +52,7 @@ bool create_device_node(const std::wstring& inf) {
     GUID class_guid;
     wchar_t class_name[MAX_CLASS_NAME_LEN];
     if (!SetupDiGetINFClassW(inf.c_str(), &class_guid, class_name, MAX_CLASS_NAME_LEN, nullptr)) {
-        DM_LOGE("VDD setup: can't read %s (%lu)", to_utf8(inf).c_str(), GetLastError());
+        DM_LOGE("VDD setup: can't read %s: %s", to_utf8(inf).c_str(), win_error(GetLastError()).c_str());
         return false;
     }
     HDEVINFO set = SetupDiCreateDeviceInfoList(&class_guid, nullptr);
@@ -64,7 +64,7 @@ bool create_device_node(const std::wstring& inf) {
     ok = ok && SetupDiSetDeviceRegistryPropertyW(set, &info, SPDRP_HARDWAREID, reinterpret_cast<const BYTE*>(ids.data()),
                                                  static_cast<DWORD>(ids.size() * sizeof(wchar_t)));
     ok = ok && SetupDiCallClassInstaller(DIF_REGISTERDEVICE, set, &info);
-    if (!ok) DM_LOGE("VDD setup: creating the device failed (%lu)", GetLastError());
+    if (!ok) DM_LOGE("VDD setup: creating the device failed: %s", win_error(GetLastError()).c_str());
     SetupDiDestroyDeviceInfoList(set);
     return ok;
 }
@@ -145,7 +145,8 @@ bool set_vdd_enabled(bool on) {
                 SetupDiCallClassInstaller(DIF_PROPERTYCHANGE, set, &info))
                 ok = true;
             else
-                DM_LOGW("VDD: %s the device failed (%lu)", on ? "enabling" : "disabling", GetLastError());
+                DM_LOGW("VDD: %s the driver failed: %s", on ? "switching on" : "switching off",
+                        win_error(GetLastError()).c_str());
         },
         true);
     return ok;
@@ -164,7 +165,7 @@ bool restart_vdd() {
                 SetupDiCallClassInstaller(DIF_PROPERTYCHANGE, set, &info))
                 ok = true;
             else
-                DM_LOGW("VDD: restarting the device failed (%lu)", GetLastError());
+                DM_LOGW("VDD: restarting the driver failed: %s", win_error(GetLastError()).c_str());
         },
         true);
     // A device that stays failed after a restart usually recovers from off/on.

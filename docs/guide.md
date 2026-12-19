@@ -125,9 +125,13 @@ USB get the matching Android app automatically.
   Wi-Fi connections on private networks for your safety.
 - Try typing the address shown on the PC's Connection page.
 
+**An error message shows up**
+Open **What you can try** right below it: the steps there fit that error.
+
 **Something else is wrong**
-Go to **Settings → Export logs**. This saves `DisplayMaster-logs-<date>.txt` to your desktop.
-Attach it when you [open an issue](https://github.com/Tidesx3/DisplayMaster/issues/new/choose).
+In the PC app, go to **Settings → Report a problem**. This saves `DisplayMaster-logs-<date>.txt` to your
+desktop and opens a filled-in report on GitHub. Drag the file into it and submit it.
+The Android app has the same under **What you can try → Report on GitHub**, but the log is on the PC.
 The file contains device names and IP addresses, but **no keys and nothing from your screen**.
 If the app won't open at all, run `DisplayMaster.exe --export-logs` instead.
 

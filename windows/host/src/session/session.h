@@ -132,6 +132,7 @@ private:
     bool send_frame(const std::vector<uint8_t>& frame);
     // Why this session ends, for the log. The first reason counts: what follows is a consequence.
     void set_end_reason(const std::string& reason);
+    void log_summary(uint64_t now);  // receive thread
 
     const uint32_t id_;
     std::unique_ptr<Connection> conn_;
@@ -174,6 +175,17 @@ private:
     std::atomic<bool> finished_{false};
     std::atomic<bool> force_keyframe_{true};
     std::atomic<bool> reconfigure_{false};
+
+    // Once a minute and at the end, the log says how the stream went.
+    static constexpr uint64_t kSummaryUs = 60'000'000;
+    struct Summary {
+        uint64_t start_us = 0, decode_us = 0;
+        uint32_t shown = 0, dropped = 0, lost = 0, rebuilt = 0;
+    };
+    Summary summary_;  // receive thread: what the device reports
+    std::atomic<uint32_t> summary_sent_{0};
+    std::atomic<uint64_t> summary_bytes_{0}, summary_work_us_{0};  // video thread adds
+    uint64_t start_us_ = 0;
 
     mutable std::mutex status_mu_;
     SessionStatus status_;

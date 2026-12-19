@@ -188,13 +188,18 @@ bool MttVddProvider::enabled() {
 
 bool MttVddProvider::failed() { return setup::vdd_state() == setup::VddState::Failed; }
 
+static void log_not_started() {
+    DM_LOGE("VDD: the virtual display driver did not answer within 8 s - extend mode won't work. Device Manager > "
+            "Display adapters shows its error, restarting the PC often helps");
+}
+
 bool MttVddProvider::restart() {
     if (!setup::restart_vdd()) return false;
     for (int i = 0; i < 40; ++i) {
         if (available()) return true;
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
-    DM_LOGE("VDD: driver did not start");
+    log_not_started();
     return false;
 }
 
@@ -208,7 +213,7 @@ bool MttVddProvider::set_enabled(bool on) {
         if (available()) return true;
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
-    DM_LOGE("VDD: driver did not start");
+    log_not_started();
     return false;
 }
 
@@ -286,7 +291,7 @@ std::optional<MonitorInfo> VirtualDisplayManager::apply_mode(size_t slot, const 
                                                             Placement placement) {
     auto mon = wait_for_slot(slot, false, 5000);
     if (!mon) {
-        DM_LOGE("Virtual monitor slot %zu did not appear", slot);
+        DM_LOGE("VDD: the driver runs, but Windows shows no virtual monitor %zu", slot);
         return std::nullopt;
     }
     // Also when active: Windows may have attached it as a duplicate of the laptop's screen.

@@ -209,7 +209,11 @@ public sealed class HostClient : IDisposable
         if (Process.GetProcessesByName("DisplayMasterHost").Length > 0) return;
         if (HostExecutable.RunTask()) return;  // installed: elevated, no UAC prompt
         var exe = HostExecutable.Find();
-        if (exe is null) return;
+        if (exe is null)
+        {
+            AppLog.Handled("Engine launch", new FileNotFoundException("DisplayMasterHost.exe is missing"));
+            return;
+        }
         try
         {
             Process.Start(new ProcessStartInfo(exe)
@@ -221,7 +225,7 @@ public sealed class HostClient : IDisposable
         }
         catch (Exception e)
         {
-            Debug.WriteLine($"Host launch failed: {e.Message}");
+            AppLog.Handled("Engine launch", e);
         }
     }
 
