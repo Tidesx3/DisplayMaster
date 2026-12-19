@@ -54,7 +54,8 @@ bool Decoder::configure(ANativeWindow* window, const proto::VideoConfig& cfg, ui
 
     media_status_t st = AMediaCodec_configure(codec_, fmt, window, nullptr, 0);
     AMediaFormat_delete(fmt);
-    if (st != AMEDIA_OK || AMediaCodec_start(codec_) != AMEDIA_OK) {
+    if (st == AMEDIA_OK) st = AMediaCodec_start(codec_);
+    if (st != AMEDIA_OK) {
         LOGE("configure/start failed (%d) for %s %ux%u", st, mime, cfg.width, cfg.height);
         AMediaCodec_delete(codec_);
         codec_ = nullptr;
@@ -69,7 +70,6 @@ bool Decoder::configure(ANativeWindow* window, const proto::VideoConfig& cfg, ui
     } else {
         LOGI("decoder for %s %ux%u@%u", mime, cfg.width, cfg.height, cfg.fps);
     }
-    waiting_for_key_ = true;
     running_ = true;
     out_thread_ = std::thread([this] { output_loop(); });
     return true;
@@ -83,9 +83,16 @@ void Decoder::release() {
         AMediaCodec_delete(codec_);
         codec_ = nullptr;
     }
+    waiting_for_key_ = true;
+    waiting_for_recovery_ = false;
+    std::lock_guard lock(stats_mu_);
+    stats_ = {};
+    decode_us_sum_ = 0;
 }
 
 void Decoder::resync_after(uint32_t last_lost) {
+    // A recovery frame still needs an older reference in this codec instance.
+    if (waiting_for_key_ && !waiting_for_recovery_) return;
     if (!waiting_for_recovery_ || static_cast<int32_t>(last_lost - recover_after_) > 0) recover_after_ = last_lost;
     if (!waiting_for_recovery_) lost_at_us_ = mono_us();
     waiting_for_key_ = true;
@@ -111,13 +118,16 @@ Decoder::Feed Decoder::feed(const proto::VideoFrame& f) {
         std::lock_guard lock(stats_mu_);
         ++stats_.dropped;
         waiting_for_key_ = true;
+        waiting_for_recovery_ = false;
         return Feed::NeedKeyframe;
     }
     size_t cap = 0;
     uint8_t* buf = AMediaCodec_getInputBuffer(codec_, static_cast<size_t>(idx), &cap);
     if (!buf || cap < f.data.size()) {
-        AMediaCodec_queueInputBuffer(codec_, static_cast<size_t>(idx), 0, 0, 0, 0);
+        if (AMediaCodec_queueInputBuffer(codec_, static_cast<size_t>(idx), 0, 0, 0, 0) != AMEDIA_OK)
+            return Feed::Error;
         waiting_for_key_ = true;
+        waiting_for_recovery_ = false;
         return Feed::NeedKeyframe;
     }
     std::memcpy(buf, f.data.data(), f.data.size());
