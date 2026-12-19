@@ -21,9 +21,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunValue = "DisplayMaster";
 
-    private readonly HostClient _host;
     private readonly DispatcherQueueTimer _debounce;
-    private readonly EngineSwitch _hotkeySwitch, _installSwitch;
+    private readonly EngineSetting<bool> _hotkeySwitch, _installSwitch;
+    private readonly EngineSetting<(int BitrateKbps, int MaxFps, double Scale, string Codec)> _picture;
     private bool _loaded, _applying;
 
     public IReadOnlyList<Choice<int>> FrameRates { get; } =
@@ -62,22 +62,23 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>Windows notification when a device connects or disconnects.</summary>
     [ObservableProperty] public partial bool NotifyDevices { get; set; } = true;
 
-    public bool CanEdit => !Locked;
+    /// <summary>Not before the engine reported its saved values: a change would overwrite the others.</summary>
+    public bool CanEdit => _loaded && !Locked;
     public string BitrateText => $"{BitrateMbps:0} Mbit/s";
     public string VersionText => Loc.F("About_Version", UpdateService.CurrentVersion.ToString(3));
 
     public SettingsViewModel(HostClient host, DispatcherQueue dispatcher)
     {
-        _host = host;
-        _hotkeySwitch = new EngineSwitch(host.SetWindowHotkeyAsync);
-        _installSwitch = new EngineSwitch(host.SetAdbAutoInstallAsync);
+        _hotkeySwitch = new EngineSetting<bool>(host.SetWindowHotkeyAsync);
+        _installSwitch = new EngineSetting<bool>(host.SetAdbAutoInstallAsync);
+        _picture = new(p => host.SetStreamAsync(p.BitrateKbps, p.MaxFps, p.Scale, p.Codec));
         // The timer first: setting a property below counts as a change and would use it.
         _debounce = dispatcher.CreateTimer();
         _debounce.Interval = TimeSpan.FromMilliseconds(400);
         _debounce.IsRepeating = false;
-        _debounce.Tick += async (_, _) => await _host.SetStreamAsync(
+        _debounce.Tick += (_, _) => _picture.Set((
             AutoBitrate ? 0 : (int)Math.Round(BitrateMbps * 1000), FrameRate?.Value ?? 120, Scale?.Value ?? 1.0,
-            Codec?.Value ?? "auto");
+            Codec?.Value ?? "auto"));
         // Defaults until the engine reports its saved values: not changes to send.
         _applying = true;
         FrameRate = FrameRates[0];
@@ -91,10 +92,12 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>Takes the engine's saved values once; afterwards the controls are the source of truth.</summary>
     public void Load(StreamSettings s)
     {
+        var known = _loaded;
+        _loaded = true;
         Locked = s.Locked;
         OnPropertyChanged(nameof(CanEdit));
-        if (_loaded && !s.Locked) return;
-        _loaded = true;
+        _picture.OnStatus();  // sends a change again that the engine didn't get
+        if (known && !s.Locked) return;
         _applying = true;
         AutoBitrate = s.BitrateKbps == 0;
         if (s.BitrateKbps > 0) BitrateMbps = Math.Clamp(s.BitrateKbps / 1000.0, 5, 150);

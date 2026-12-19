@@ -95,7 +95,8 @@ public partial class App : Application
         ViewModel.DeviceConnected += device => Notify(Loc.F("Notify_Connected", device.Name), $"{device.TransportText} · {device.ModeText}");
         ViewModel.DeviceDisconnected += name => Notify(Loc.F("Notify_Disconnected", name), Loc.S("Notify_DisconnectedText"));
         // Not a connect/disconnect message: shown even with those switched off.
-        ViewModel.VideoErrorRaised += (title, text) => Notify(title, text, always: true);
+        ViewModel.VideoProblem.Raised += (title, text) => Notify(title, text, always: true);
+        ViewModel.InstallProblem.Raised += (title, text) => Notify(title, text, always: true);
         ViewModel.OutdatedAppFound += (title, text) => Notify(title, text);
         ViewModel.DevicesChanged += count =>
         {

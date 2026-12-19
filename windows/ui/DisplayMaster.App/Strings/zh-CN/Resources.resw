@@ -682,4 +682,53 @@
   <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
     <value>显示二维码</value>
   </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>无法在 {0} 上安装或更新应用</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>设备阻止了安装。</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. 拔下设备再重新插上。如果设备询问此应用，请允许安装。如果 Google Play 保护机制询问，请让它扫描此应用。
+2. 小米、Redmi 和 POCO 设备：在开发者选项中打开“USB 安装”。
+3. 或者在“连接”页面打开 Wi-Fi，用设备扫描那里的二维码并安装应用。
+4. 这是工作或学校的设备吗？管理员可能不允许安装新应用。</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>没有及时在设备上确认安装。</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. 解锁设备，拔下再重新插上，并留意设备屏幕：如果设备询问此应用，请允许安装。如果 Google Play 保护机制询问，请让它扫描此应用。
+2. 或者在“连接”页面打开 Wi-Fi，用设备扫描那里的二维码并安装应用。</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>设备上的应用不是来自官方版本，因此无法更新。</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. 在设备上卸载 DisplayMaster。之后使用 Wi-Fi 时需要重新与这台电脑配对。
+2. 拔下设备再重新插上，这台电脑就会安装正确的应用。</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>设备的可用空间不足，无法安装应用。</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. 在设备上删除不需要的文件或应用。
+2. 拔下设备再重新插上。</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>此应用需要 Android 7 或更高版本。</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. 在设备的设置中查看是否有 Android 更新。
+2. 如果没有，请使用其他设备。</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>安装时出错。</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. 拔下设备再重新插上。
+2. 重启设备并解锁，然后插上。
+3. 或者在“连接”页面打开 Wi-Fi，用设备扫描那里的二维码并安装应用。</value>
+  </data>
 </root>

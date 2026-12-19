@@ -682,4 +682,53 @@
   <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
     <value>Show QR code</value>
   </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>The app on {0} couldn't be installed or updated</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>The device blocked the installation.</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. Unplug the device and plug it in again. If it asks about the app, allow the installation. If Google Play Protect asks, let it scan the app.
+2. On Xiaomi, Redmi and POCO devices, turn on “Install via USB” in the developer options.
+3. Or turn on Wi-Fi on the Connection page, scan the QR code there with the device and install the app from there.
+4. Is it a work or school device? Its administrator may not allow new apps.</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>The installation wasn't confirmed on the device in time.</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. Unlock the device, unplug it and plug it in again. Watch its screen: if it asks about the app, allow the installation. If Google Play Protect asks, let it scan the app.
+2. Or turn on Wi-Fi on the Connection page, scan the QR code there with the device and install the app from there.</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>The device has a copy of the app that isn't from an official release, so it can't be updated.</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. Uninstall DisplayMaster on the device. For Wi-Fi, you'll have to pair it with this PC again afterwards.
+2. Unplug the device and plug it in again. This PC then installs the right app.</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>The device doesn't have enough free space for the app.</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. Delete files or apps you don't need on the device.
+2. Unplug the device and plug it in again.</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>The app needs Android 7 or newer.</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. Check in the device's settings if there's an Android update.
+2. If not, use another device.</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>Something went wrong during the installation.</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. Unplug the device and plug it in again.
+2. Restart the device and unlock it, then plug it in.
+3. Or turn on Wi-Fi on the Connection page, scan the QR code there with the device and install the app from there.</value>
+  </data>
 </root>

@@ -682,4 +682,53 @@
   <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
     <value>QR-Code anzeigen</value>
   </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>Die App auf {0} konnte nicht installiert oder aktualisiert werden</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>Das Gerät hat die Installation blockiert.</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. Zieh das Kabel ab und steck es wieder ein. Fragt das Gerät nach der App, erlaube die Installation. Fragt Google Play Protect, lass die App scannen.
+2. Auf Geräten von Xiaomi, Redmi und POCO: Schalte in den Entwickleroptionen „Über USB installieren“ ein.
+3. Oder schalte auf der Seite „Verbindung“ WLAN ein, scanne dort mit dem Gerät den QR-Code und installiere die App von dort.
+4. Ist das ein Arbeits- oder Schulgerät? Dann lässt die Verwaltung vielleicht keine neuen Apps zu.</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>Die Installation wurde auf dem Gerät nicht rechtzeitig bestätigt.</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. Entsperre das Gerät, zieh das Kabel ab und steck es wieder ein. Achte auf den Bildschirm: Fragt das Gerät nach der App, erlaube die Installation. Fragt Google Play Protect, lass die App scannen.
+2. Oder schalte auf der Seite „Verbindung“ WLAN ein, scanne dort mit dem Gerät den QR-Code und installiere die App von dort.</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>Auf dem Gerät ist eine Kopie der App, die nicht aus einer offiziellen Version stammt. Sie lässt sich nicht aktualisieren.</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. Deinstalliere DisplayMaster auf dem Gerät. Für WLAN musst du es danach neu mit diesem PC koppeln.
+2. Zieh das Kabel ab und steck es wieder ein. Dieser PC installiert dann die richtige App.</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>Auf dem Gerät ist nicht genug Speicherplatz für die App frei.</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. Lösche auf dem Gerät Dateien oder Apps, die du nicht brauchst.
+2. Zieh das Kabel ab und steck es wieder ein.</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>Die App braucht Android 7 oder neuer.</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. Sieh in den Einstellungen des Geräts nach, ob es ein Android-Update gibt.
+2. Wenn nicht, nimm ein anderes Gerät.</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>Bei der Installation ist etwas schiefgegangen.</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. Zieh das Kabel ab und steck es wieder ein.
+2. Starte das Gerät neu, entsperre es und steck das Kabel ein.
+3. Oder schalte auf der Seite „Verbindung“ WLAN ein, scanne dort mit dem Gerät den QR-Code und installiere die App von dort.</value>
+  </data>
 </root>

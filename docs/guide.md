@@ -134,6 +134,10 @@ the device in.
 - Make sure **USB debugging** is on and you tapped **Allow** on the device.
 - Try a different cable. Some cables only charge and can't transfer data.
 
+**The app doesn't install over USB**
+- The PC app's Devices page says why, with the steps that fit, for example when the device blocked
+  it or has no free space.
+
 **My PC doesn't show up over Wi-Fi**
 - Both devices must be on the **same network**.
 - In Windows, the network must be set to **Private** (not Public). DisplayMaster only allows

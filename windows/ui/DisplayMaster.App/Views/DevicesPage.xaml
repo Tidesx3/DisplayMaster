@@ -26,17 +26,30 @@
                         <local:ErrorHelp x:Uid="DevicesPage_Engine" Margin="0,0,16,0" Problem="The DisplayMaster engine isn't running" />
                     </InfoBar.Content>
                 </InfoBar>
-                <!-- Video couldn't start: no usable encoder on this PC (text from the view model) -->
-                <InfoBar Title="{x:Bind ViewModel.VideoErrorTitle, Mode=OneWay}"
-                    Message="{x:Bind ViewModel.VideoErrorText, Mode=OneWay}"
-                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasVideoError), Mode=OneWay}"
+                <!-- Video couldn't start: no usable encoder on this PC (texts from the view model) -->
+                <InfoBar Title="{x:Bind ViewModel.VideoProblem.Title, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.VideoProblem.Text, Mode=OneWay}"
+                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.VideoProblem.IsOpen), Mode=OneWay}"
                     IsClosable="True"
-                    IsOpen="{x:Bind ViewModel.HasVideoError, Mode=TwoWay}"
+                    IsOpen="{x:Bind ViewModel.VideoProblem.IsOpen, Mode=TwoWay}"
                     Severity="Error">
                     <InfoBar.Content>
-                        <local:ErrorHelp Details="{x:Bind ViewModel.VideoErrorDetails, Mode=OneWay}"
-                            Problem="{x:Bind ViewModel.VideoErrorReport, Mode=OneWay}"
-                            Tips="{x:Bind ViewModel.VideoErrorTips, Mode=OneWay}" />
+                        <local:ErrorHelp Details="{x:Bind ViewModel.VideoProblem.Details, Mode=OneWay}"
+                            Problem="{x:Bind ViewModel.VideoProblem.Report, Mode=OneWay}"
+                            Tips="{x:Bind ViewModel.VideoProblem.Tips, Mode=OneWay}" />
+                    </InfoBar.Content>
+                </InfoBar>
+                <!-- The app couldn't be installed or updated over USB (texts from the view model) -->
+                <InfoBar Title="{x:Bind ViewModel.InstallProblem.Title, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.InstallProblem.Text, Mode=OneWay}"
+                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.InstallProblem.IsOpen), Mode=OneWay}"
+                    IsClosable="True"
+                    IsOpen="{x:Bind ViewModel.InstallProblem.IsOpen, Mode=TwoWay}"
+                    Severity="Error">
+                    <InfoBar.Content>
+                        <local:ErrorHelp Details="{x:Bind ViewModel.InstallProblem.Details, Mode=OneWay}"
+                            Problem="{x:Bind ViewModel.InstallProblem.Report, Mode=OneWay}"
+                            Tips="{x:Bind ViewModel.InstallProblem.Tips, Mode=OneWay}" />
                     </InfoBar.Content>
                 </InfoBar>
                 <!-- A Wi-Fi device with an app that doesn't offer updates yet (title from the view model) -->
