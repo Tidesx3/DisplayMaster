@@ -78,6 +78,7 @@ private:
     void on_frame(const proto::VideoFrame& f);
     void reconfigure_decoder_locked();
     void decoder_failed_locked();
+    void say_bye_locked(int fd, const std::string& reason);  // state_mu_ held
     void send_raw(const std::vector<uint8_t>& data);
     void tick_stats();
     void request_keyframe();  // rate-limited, any thread
@@ -91,6 +92,7 @@ private:
     std::thread udp_thread_;
     std::atomic<bool> udp_on_{false};
     std::atomic<uint32_t> udp_lost_{0}, udp_recovered_{0};  // since the last stats message
+    std::atomic<uint32_t> decoder_restarts_{0};              // likewise
     std::atomic<uint64_t> video_config_us_{0};  // when the latest VideoConfig arrived
 
     ClientListener* listener_;

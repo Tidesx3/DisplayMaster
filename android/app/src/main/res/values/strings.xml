@@ -65,7 +65,7 @@
     <string name="err_verification">Data from the PC failed verification</string>
     <string name="err_corrupt">Corrupt data from the PC</string>
     <string name="err_unexpected">Unexpected reply from the PC</string>
-    <string name="err_decode">This device can\'t decode the video format</string>
+    <string name="err_decode">This device couldn\'t play the video. Try again first. If it keeps happening, open Settings in the DisplayMaster app on the PC and set Video format to H.264.</string>
     <string name="err_pairing_cancelled">Pairing cancelled</string>
     <string name="err_not_approved">Not approved on the PC</string>
     <string name="err_kicked">Disconnected from the PC</string>

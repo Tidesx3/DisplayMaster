@@ -65,7 +65,7 @@
     <string name="err_verification">来自电脑的数据验证失败</string>
     <string name="err_corrupt">来自电脑的数据已损坏</string>
     <string name="err_unexpected">收到来自电脑的意外回复</string>
-    <string name="err_decode">此设备无法解码该视频格式</string>
+    <string name="err_decode">此设备无法播放该视频。请先重试。如果问题仍然出现，请在电脑上的 DisplayMaster 应用中打开“设置”，将“视频格式”改为 H.264。</string>
     <string name="err_pairing_cancelled">配对已取消</string>
     <string name="err_not_approved">电脑端未批准</string>
     <string name="err_kicked">与电脑的连接已断开</string>

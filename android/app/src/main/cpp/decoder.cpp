@@ -5,7 +5,9 @@
 #include <media/NdkMediaFormat.h>
 #include <time.h>
 
+#include <chrono>
 #include <cstring>
+#include <utility>
 
 #define LOG_TAG "DMDecoder"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
@@ -34,10 +36,14 @@ const char* mime_for(proto::Codec c) {
 bool Decoder::configure(ANativeWindow* window, const proto::VideoConfig& cfg, uint32_t sdk_int) {
     release();
     const char* mime = mime_for(cfg.codec);
-    if (!mime || !window) return false;
+    if (!mime || !window) {
+        error_ = mime ? "no window" : "unknown video format";
+        return false;
+    }
     codec_ = AMediaCodec_createDecoderByType(mime);
     if (!codec_) {
-        LOGE("no decoder for %s", mime);
+        error_ = std::string("no decoder for ") + mime;
+        LOGE("%s", error_.c_str());
         return false;
     }
     AMediaFormat* fmt = AMediaFormat_new();
@@ -56,7 +62,8 @@ bool Decoder::configure(ANativeWindow* window, const proto::VideoConfig& cfg, ui
     AMediaFormat_delete(fmt);
     if (st == AMEDIA_OK) st = AMediaCodec_start(codec_);
     if (st != AMEDIA_OK) {
-        LOGE("configure/start failed (%d) for %s %ux%u", st, mime, cfg.width, cfg.height);
+        error_ = "start failed (" + std::to_string(st) + ")";
+        LOGE("decoder for %s %ux%u: %s", mime, cfg.width, cfg.height, error_.c_str());
         AMediaCodec_delete(codec_);
         codec_ = nullptr;
         return false;
@@ -99,6 +106,12 @@ void Decoder::resync_after(uint32_t last_lost) {
     waiting_for_recovery_ = true;
 }
 
+Decoder::Feed Decoder::broken(const char* call, long code) {
+    error_ = std::string(call) + " failed (" + std::to_string(code) + ")";
+    LOGE("decoder broke: %s", error_.c_str());
+    return Feed::Error;
+}
+
 Decoder::Feed Decoder::feed(const proto::VideoFrame& f) {
     if (!codec_) return Feed::Error;
     const bool key = f.flags & proto::kFrameKey;
@@ -115,7 +128,7 @@ Decoder::Feed Decoder::feed(const proto::VideoFrame& f) {
     // Wait briefly for an input buffer; if the decoder is backed up, drop and resync.
     const ssize_t idx = AMediaCodec_dequeueInputBuffer(codec_, 20000);
     if (idx < 0) {
-        if (idx != AMEDIACODEC_INFO_TRY_AGAIN_LATER) return Feed::Error;  // broken, not busy
+        if (idx != AMEDIACODEC_INFO_TRY_AGAIN_LATER) return broken("dequeueInputBuffer", idx);  // not just busy
         std::lock_guard lock(stats_mu_);
         ++stats_.dropped;
         waiting_for_key_ = true;
@@ -125,8 +138,8 @@ Decoder::Feed Decoder::feed(const proto::VideoFrame& f) {
     size_t cap = 0;
     uint8_t* buf = AMediaCodec_getInputBuffer(codec_, static_cast<size_t>(idx), &cap);
     if (!buf || cap < f.data.size()) {
-        if (AMediaCodec_queueInputBuffer(codec_, static_cast<size_t>(idx), 0, 0, 0, 0) != AMEDIA_OK)
-            return Feed::Error;
+        if (auto st = AMediaCodec_queueInputBuffer(codec_, static_cast<size_t>(idx), 0, 0, 0, 0); st != AMEDIA_OK)
+            return broken("queueInputBuffer", st);
         waiting_for_key_ = true;
         waiting_for_recovery_ = false;
         return Feed::NeedKeyframe;
@@ -134,8 +147,9 @@ Decoder::Feed Decoder::feed(const proto::VideoFrame& f) {
     std::memcpy(buf, f.data.data(), f.data.size());
     // PTS carries our local receive time so the output thread can measure decode latency.
     const uint64_t pts = mono_us();
-    if (AMediaCodec_queueInputBuffer(codec_, static_cast<size_t>(idx), 0, f.data.size(), pts, 0) != AMEDIA_OK)
-        return Feed::Error;
+    if (auto st = AMediaCodec_queueInputBuffer(codec_, static_cast<size_t>(idx), 0, f.data.size(), pts, 0);
+        st != AMEDIA_OK)
+        return broken("queueInputBuffer", st);
     waiting_for_key_ = false;
     waiting_for_recovery_ = false;
     return Feed::Ok;
@@ -143,6 +157,7 @@ Decoder::Feed Decoder::feed(const proto::VideoFrame& f) {
 
 void Decoder::output_loop() {
     AMediaCodecBufferInfo info;
+    bool failing = false;
     while (running_) {
         const ssize_t idx = AMediaCodec_dequeueOutputBuffer(codec_, &info, 10000);
         if (idx >= 0) {
@@ -155,6 +170,10 @@ void Decoder::output_loop() {
             AMediaFormat* f = AMediaCodec_getOutputFormat(codec_);
             LOGI("output format: %s", AMediaFormat_toString(f));
             AMediaFormat_delete(f);
+        } else if (idx != AMEDIACODEC_INFO_TRY_AGAIN_LATER && idx != AMEDIACODEC_INFO_OUTPUT_BUFFERS_CHANGED) {
+            // Broken: feed() notices with the next frame. Say it once and don't spin until then.
+            if (!std::exchange(failing, true)) LOGE("decoder output failed (%ld)", static_cast<long>(idx));
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
         }
     }
 }

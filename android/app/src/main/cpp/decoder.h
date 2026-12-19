@@ -6,6 +6,7 @@
 #include <atomic>
 #include <cstdint>
 #include <mutex>
+#include <string>
 #include <thread>
 
 #include "dm/protocol.h"
@@ -22,6 +23,8 @@ public:
     bool configure(ANativeWindow* window, const proto::VideoConfig& cfg, uint32_t sdk_int);
     void release();
     bool ready() const { return codec_ != nullptr; }
+    // What went wrong last, for the logs (configure() returned false or feed() Error).
+    const std::string& error() const { return error_; }
 
     enum class Feed { Ok, NeedKeyframe, Dropped, Error };
     Feed feed(const proto::VideoFrame& f);
@@ -41,7 +44,9 @@ public:
 
 private:
     void output_loop();
+    Feed broken(const char* call, long code);
 
+    std::string error_;
     AMediaCodec* codec_ = nullptr;
     std::thread out_thread_;
     std::atomic<bool> running_{false};

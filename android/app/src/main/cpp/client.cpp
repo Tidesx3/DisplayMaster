@@ -90,13 +90,7 @@ void Client::disconnect() {
         running_ = false;
         const int fd = sock_.exchange(-1);  // mark user cancellation before waking run()
         if (fd >= 0) {
-            // Goodbye is best-effort. Never wait behind an input send to a stalled PC.
-            std::unique_lock writer(send_mu_, std::try_to_lock);
-            if (writer) {
-                auto bye = proto::encode(proto::Bye{"disconnected on the device"});
-                if (channel_) bye = channel_->seal(bye);
-                ::send(fd, bye.data(), bye.size(), MSG_NOSIGNAL | MSG_DONTWAIT);
-            }
+            say_bye_locked(fd, "disconnected on the device");
             shutdown(fd, SHUT_RDWR);
         }
     }
@@ -133,6 +127,15 @@ void Client::set_surface(ANativeWindow* window) {
     reconfigure_decoder_locked();
 }
 
+void Client::say_bye_locked(int fd, const std::string& reason) {
+    // Best-effort, for the PC's log. Never wait behind an input send to a stalled PC.
+    std::unique_lock writer(send_mu_, std::try_to_lock);
+    if (!writer) return;
+    auto bye = proto::encode(proto::Bye{reason});
+    if (channel_) bye = channel_->seal(bye);
+    ::send(fd, bye.data(), bye.size(), MSG_NOSIGNAL | MSG_DONTWAIT);
+}
+
 void Client::decoder_failed_locked() {
     // Called on the UI, TCP or UDP thread. Never join a worker or notify the UI
     // under dec_mu_. The receive loop owns teardown and the final state change.
@@ -140,7 +143,11 @@ void Client::decoder_failed_locked() {
     running_ = false;
     std::lock_guard lock(state_mu_);
     const int fd = sock_;
-    if (fd >= 0) shutdown(fd, SHUT_RDWR);
+    if (fd < 0) return;
+    const char* codec = config_.codec == proto::Codec::H264 ? "H.264" : config_.codec == proto::Codec::AV1 ? "AV1" : "HEVC";
+    say_bye_locked(fd, std::string("the device can't play the video (") + codec + " " + std::to_string(config_.width) +
+                           "x" + std::to_string(config_.height) + ", " + decoder_.error() + ")");
+    shutdown(fd, SHUT_RDWR);
 }
 
 void Client::reconfigure_decoder_locked() {
@@ -225,6 +232,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
     std::string error;
     const int fd = connect_tcp(host, port, error);
     if (fd < 0) {
+        LOGI("not connected: %s", error.c_str());
         if (running_.exchange(false)) listener_->on_state(ClientListener::kError, error);
         else listener_->on_state(ClientListener::kDisconnected, "");
         return;
@@ -239,6 +247,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
     std::vector<uint8_t> buf(256 * 1024);
     bool welcomed = false;
     std::string end_reason = "The PC closed the connection";
+    bool tell_pc = false;  // we end it: the PC's log should say why
 
     if (running_ && identity && !handshake(fd, *identity, parser, end_reason)) running_ = false;
     {
@@ -271,6 +280,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
             if (channel_) {
                 if (outer.header.type != proto::MsgType::Encrypted || !channel_->open(outer.payload, msg)) {
                     end_reason = "Data from the PC failed verification";
+                    tell_pc = true;
                     running_ = false;
                     break;
                 }
@@ -292,6 +302,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
                 // New PC: no streaming (or input) until the user confirmed the code here too.
                 if (!wait_for_pairing_confirmation()) {
                     if (running_) end_reason = "Pairing cancelled";
+                    tell_pc = true;
                     running_ = false;
                     break;
                 }
@@ -310,6 +321,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
         }
         if (parser.error()) {
             end_reason = "Corrupt data from the PC";
+            tell_pc = true;
             break;
         }
         if (running_) tick_stats();
@@ -320,7 +332,10 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
         std::lock_guard lock(state_mu_);
         running_ = false;
         user_initiated = sock_.exchange(-1) < 0;
-        if (!user_initiated) shutdown(fd, SHUT_RDWR);
+        if (!user_initiated) {
+            if (tell_pc) say_bye_locked(fd, end_reason);
+            shutdown(fd, SHUT_RDWR);
+        }
     }
     stop_udp();
     if (udp_fd_ >= 0) {
@@ -339,6 +354,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
         have_config_ = false;
         if (decoder_failed_) end_reason = "This device can't decode the video format";
     }
+    LOGI("session ended: %s", user_initiated ? "disconnected on the device" : end_reason.c_str());
     listener_->on_state(user_initiated ? ClientListener::kDisconnected : ClientListener::kError,
                         user_initiated ? std::string() : end_reason);
 }
@@ -399,7 +415,8 @@ void Client::on_frame(const proto::VideoFrame& f) {
             if (decoder_restart_us_ && now - decoder_restart_us_ < kDecoderRestartUs) {
                 decoder_failed_locked();
             } else {
-                LOGI("decoder broke - starting a new one");
+                LOGI("starting a new decoder");
+                ++decoder_restarts_;
                 decoder_restart_us_ = now;
                 reconfigure_decoder_locked();
             }
@@ -518,7 +535,7 @@ void Client::tick_stats() {
     s.lost_frames = lost;
     listener_->on_stats(s);
     send(proto::ClientStats{ds.decoded, ds.dropped, ds.avg_decode_us, static_cast<uint32_t>(elapsed / 1000), lost,
-                            udp_recovered_.exchange(0)});
+                            udp_recovered_.exchange(0), decoder_restarts_.exchange(0)});
     stats_start_us_ = now;
     bytes_ = 0;
 }
