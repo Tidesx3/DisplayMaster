@@ -57,7 +57,7 @@ bool apply_paths(std::vector<DISPLAYCONFIG_PATH_INFO>& paths, std::vector<DISPLA
                                     static_cast<UINT32>(modes.size()), modes.empty() ? nullptr : modes.data(),
                                     SDC_APPLY | SDC_USE_SUPPLIED_DISPLAY_CONFIG | SDC_ALLOW_CHANGES |
                                         SDC_SAVE_TO_DATABASE);
-    if (r != ERROR_SUCCESS) DM_LOGE("SetDisplayConfig failed: %ld", r);
+    if (r != ERROR_SUCCESS) DM_LOGE("Windows refused the new screen layout: SetDisplayConfig %s", win_error(r).c_str());
     return r == ERROR_SUCCESS;
 }
 

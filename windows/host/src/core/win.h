@@ -14,7 +14,9 @@ using Microsoft::WRL::ComPtr;
 
 std::string to_utf8(std::wstring_view w);
 std::wstring to_wide(std::string_view s);
-std::string hr_string(HRESULT hr);
+// Error codes for the log: the number (to search for) and Windows' own words for it.
+std::string hr_string(HRESULT hr);   // "0x80070005 (Access is denied)"
+std::string win_error(DWORD code);   // "5 (Access is denied)"; for GetLastError() and Winsock
 // printf into a std::string.
 std::string strprintf(const char* fmt, ...);
 

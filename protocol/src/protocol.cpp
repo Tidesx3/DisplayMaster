@@ -40,6 +40,7 @@ void Hello::write(ByteWriter& w) const {
     settings.write(w);
     w.u8(flags);
     w.u16(udp_port);
+    w.str(app_version);
 }
 bool Hello::read(ByteReader& r) {
     magic = r.u32();
@@ -56,6 +57,7 @@ bool Hello::read(ByteReader& r) {
     settings.read(r);
     flags = r.remaining() ? r.u8() : 0;
     udp_port = r.remaining() >= 2 ? r.u16() : 0;
+    app_version = r.remaining() >= 2 ? r.str() : std::string();
     return r.ok() && magic == kMagic;
 }
 

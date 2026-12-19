@@ -31,11 +31,27 @@ std::string strprintf(const char* fmt, ...) {
     return n < 0 ? std::string() : std::string(buf, std::min<size_t>(static_cast<size_t>(n), sizeof buf - 1));
 }
 
+namespace {
+// " (Access is denied)", in English where Windows has it, else in its display language.
+std::string system_text(DWORD code) {
+    wchar_t buf[300];
+    for (const DWORD lang : {static_cast<DWORD>(MAKELANGID(LANG_ENGLISH, SUBLANG_ENGLISH_US)), DWORD{0}}) {
+        DWORD n = FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS | FORMAT_MESSAGE_MAX_WIDTH_MASK,
+                                 nullptr, code, lang, buf, ARRAYSIZE(buf), nullptr);
+        while (n && (buf[n - 1] == L' ' || buf[n - 1] == L'.')) --n;
+        if (n) return " (" + to_utf8({buf, n}) + ")";
+    }
+    return {};
+}
+}  // namespace
+
 std::string hr_string(HRESULT hr) {
     char buf[32];
     snprintf(buf, sizeof buf, "0x%08lX", static_cast<unsigned long>(hr));
-    return buf;
+    return buf + system_text(static_cast<DWORD>(hr));
 }
+
+std::string win_error(DWORD code) { return std::to_string(code) + system_text(code); }
 
 uint64_t now_us() {
     static const int64_t freq = [] {

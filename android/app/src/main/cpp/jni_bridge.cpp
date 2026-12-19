@@ -1,4 +1,5 @@
 // JNI surface for com.displaymaster.client.NativeClient.
+#include <android/log.h>
 #include <android/native_window_jni.h>
 #include <jni.h>
 
@@ -6,6 +7,7 @@
 #include <vector>
 #include <string>
 
+#include "app_log.h"
 #include "client.h"
 #include "dm/input_math.h"
 #include "dm/keymap.h"
@@ -220,7 +222,8 @@ JNIEXPORT void JNICALL Java_com_displaymaster_client_NativeClient_nativeDestroy(
 JNIEXPORT void JNICALL Java_com_displaymaster_client_NativeClient_nativeConnect(
     JNIEnv* env, jobject, jlong h, jstring host, jint port, jstring device_id, jstring name, jstring model, jint sdk,
     jint width, jint height, jint dpi, jint refresh_mhz, jint rotation, jint posture, jint codecs, jint input_caps,
-    jint transport, jint mode, jint touch_mode, jint max_fps, jint preferred_codec, jbyteArray identity) {
+    jint transport, jint mode, jint touch_mode, jint max_fps, jint preferred_codec, jbyteArray identity,
+    jstring app_version) {
     proto::Hello hello;
     hello.device_id = to_string(env, device_id);
     hello.device_name = to_string(env, name);
@@ -232,6 +235,7 @@ JNIEXPORT void JNICALL Java_com_displaymaster_client_NativeClient_nativeConnect(
     hello.decode_codecs = static_cast<uint32_t>(codecs);
     hello.input_caps = static_cast<uint32_t>(input_caps);
     hello.max_bitrate_kbps = 0;
+    hello.app_version = to_string(env, app_version);
     hello.transport = static_cast<proto::Transport>(transport);
     hello.settings.mode = static_cast<proto::DisplayMode>(mode);
     hello.settings.touch_mode = static_cast<proto::TouchMode>(touch_mode);
@@ -249,6 +253,18 @@ JNIEXPORT void JNICALL Java_com_displaymaster_client_NativeClient_nativeConnect(
 JNIEXPORT void JNICALL Java_com_displaymaster_client_NativeClient_nativeConfirmPairing(JNIEnv*, jobject, jlong h,
                                                                                        jboolean codes_match) {
     client_of(h)->confirm_pairing(codes_match);
+}
+
+JNIEXPORT void JNICALL Java_com_displaymaster_client_NativeClient_nativeLog(JNIEnv* env, jclass, jstring line) {
+    app_log(ANDROID_LOG_WARN, "DMClient", "%s", to_string(env, line).c_str());
+}
+
+// What the app logged lately, for a bug report.
+JNIEXPORT jstring JNICALL Java_com_displaymaster_client_NativeClient_nativeRecentLog(JNIEnv* env, jclass) {
+    std::string ascii = recent_app_log();
+    for (char& c : ascii)
+        if (static_cast<unsigned char>(c) >= 0x80) c = '?';  // NewStringUTF aborts on malformed text
+    return env->NewStringUTF(ascii.c_str());
 }
 
 // A fresh long-term key for this install (32 bytes from the OS RNG).

@@ -3,6 +3,7 @@
 #include <ws2tcpip.h>
 
 #include "core/log.h"
+#include "core/win.h"
 
 namespace dm {
 
@@ -85,7 +86,7 @@ bool TcpServer::start(uint16_t port, bool allow_lan, AcceptFn on_accept) {
     // Loopback-only unless Wi-Fi is enabled: adb reverse connects via 127.0.0.1.
     addr.sin_addr.s_addr = htonl(allow_lan ? INADDR_ANY : INADDR_LOOPBACK);
     if (bind(listen_, reinterpret_cast<sockaddr*>(&addr), sizeof addr) != 0 || listen(listen_, 8) != 0) {
-        DM_LOGE("Cannot listen on port %u (in use?)", port);
+        DM_LOGE("Devices can't connect: port %u isn't free. %s", port, win_error(WSAGetLastError()).c_str());
         closesocket(listen_);
         listen_ = INVALID_SOCKET;
         return false;
