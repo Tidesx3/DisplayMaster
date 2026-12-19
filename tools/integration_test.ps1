@@ -36,6 +36,14 @@ function Stop-Engine($process) {
     }
 }
 
+# The engine hands out the Android app from this file. A stand-in is enough for these tests.
+$apk = Join-Path (Split-Path $hostExe) 'android\DisplayMaster.apk'
+$madeApk = -not (Test-Path $apk)
+if ($madeApk) {
+    New-Item -ItemType Directory -Force (Split-Path $apk) | Out-Null
+    [IO.File]::WriteAllBytes($apk, [byte[]]::new(300000))
+}
+
 # ---------------------------------------------------------------- USB-style (plain) connections
 $log = Join-Path $env:TEMP 'dm-integration-host.log'
 Remove-Item $log -ErrorAction SilentlyContinue
@@ -208,6 +216,18 @@ try {
         $r = Run-Client "--port $SecurePort --clients 1 --seconds 5 --secure --key $key --udp --udp-blocked"
         if ($r.Code) { throw 'client failed' }
     }
+    Check 'Wi-Fi: an outdated app hears about the PC''s version and can download it' {
+        $old = Run-Client "--port $SecurePort --clients 1 --seconds 1 --secure --key $key --app-version 0.0.1"
+        $new = Run-Client "--port $SecurePort --clients 1 --seconds 1 --secure --key $key --app-version 0.0.1 --updates-itself"
+        if ($old.Code -or $new.Code) { throw 'client failed' }
+        if ($new.Output -notmatch 'the PC has app version \d+\.\d+') { throw 'the PC did not name its app version' }
+        if (-not (Select-String -Path $slog -Pattern 'older than this PC.*update it with the QR code' -Quiet)) { throw 'no hint for an app that cannot update itself' }
+        if (-not (Select-String -Path $slog -Pattern 'older than this PC.*it can update itself' -Quiet)) { throw 'the log does not say that the app can update itself' }
+        $web = [Net.WebClient]::new()
+        $got = $web.DownloadData("http://127.0.0.1:$SecurePort/DisplayMaster.apk").Length
+        if ($got -ne (Get-Item $apk).Length) { throw "downloaded $got bytes" }
+        Write-Host "downloaded $got bytes"
+    }
     Check 'Wi-Fi: app without encryption is told to update' {
         $r = Run-Client "--port $SecurePort --clients 1 --seconds 2"
         if (-not $r.Code) { throw 'plain connection was accepted' }
@@ -216,6 +236,7 @@ try {
 } finally {
     Stop-Engine $engine
     Remove-Item $data -Recurse -Force -ErrorAction SilentlyContinue
+    if ($madeApk) { Remove-Item $apk }
 }
 
 if ($failed) { Write-Host "`n$failed case(s) failed - engine logs: $log, $slog" -ForegroundColor Red; exit 1 }
