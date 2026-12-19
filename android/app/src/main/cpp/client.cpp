@@ -106,6 +106,7 @@ void Client::disconnect() {
     decoder_.release();
     have_config_ = false;
     decoder_failed_ = false;
+    decoder_restart_us_ = 0;
 }
 
 void Client::confirm_pairing(bool codes_match) {
@@ -391,7 +392,18 @@ void Client::on_frame(const proto::VideoFrame& f) {
         std::lock_guard lock(dec_mu_);
         if (!running_ || !decoder_.ready()) return;  // no surface yet; a keyframe is requested once it exists
         r = decoder_.feed(f);
-        if (r == Decoder::Feed::Error) decoder_failed_locked();
+        if (r == Decoder::Feed::Error) {
+            // A codec can break mid-stream (e.g. Android takes it back for another app): start a
+            // new one, which asks for a keyframe. Give up if that one breaks right away too.
+            const uint64_t now = mono_us();
+            if (decoder_restart_us_ && now - decoder_restart_us_ < kDecoderRestartUs) {
+                decoder_failed_locked();
+            } else {
+                LOGI("decoder broke - starting a new one");
+                decoder_restart_us_ = now;
+                reconfigure_decoder_locked();
+            }
+        }
     }
     if (r == Decoder::Feed::NeedKeyframe) request_keyframe();
 }

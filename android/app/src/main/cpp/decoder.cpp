@@ -115,6 +115,7 @@ Decoder::Feed Decoder::feed(const proto::VideoFrame& f) {
     // Wait briefly for an input buffer; if the decoder is backed up, drop and resync.
     const ssize_t idx = AMediaCodec_dequeueInputBuffer(codec_, 20000);
     if (idx < 0) {
+        if (idx != AMEDIACODEC_INFO_TRY_AGAIN_LATER) return Feed::Error;  // broken, not busy
         std::lock_guard lock(stats_mu_);
         ++stats_.dropped;
         waiting_for_key_ = true;
