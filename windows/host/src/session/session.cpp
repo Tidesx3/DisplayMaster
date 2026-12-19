@@ -16,6 +16,14 @@ namespace {
 // Starts like the generic "Could not start video" Bye, which older device apps already show
 // (and don't retry); newer ones recognize the whole phrase.
 constexpr char kByeNoEncoder[] = "Could not start video: no video encoder on this PC";
+
+// Text from the device for one line of the log.
+std::string printable(std::string s) {
+    if (s.size() > 200) s.resize(200);
+    for (char& c : s)
+        if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) c = ' ';
+    return s;
+}
 }  // namespace
 
 Session::Session(uint32_t id, std::unique_ptr<Connection> conn, const HostOptions& opts, VirtualDisplayManager& vdm,
@@ -39,7 +47,13 @@ std::string Session::device_name() const {
     return hello_.device_name;
 }
 
+void Session::set_end_reason(const std::string& reason) {
+    std::lock_guard lock(mu_);
+    if (end_reason_.empty()) end_reason_ = reason;
+}
+
 void Session::kick(const std::string& reason) {
+    set_end_reason(reason);
     send(proto::Bye{reason});
     conn_->close();
 }
@@ -55,6 +69,7 @@ void Session::start() {
 }
 
 void Session::stop() {
+    set_end_reason("DisplayMaster on the PC is closing");
     running_ = false;
     conn_->close();
     // The receive thread owns (starts and joins) the video thread.
@@ -110,7 +125,10 @@ void Session::receive_loop() {
     if (!usb_) begin_handshake();
     while (running_) {
         const int n = conn_->recv(buf.data(), static_cast<int>(buf.size()));
-        if (n <= 0) break;
+        if (n <= 0) {
+            set_end_reason("connection lost or app closed");
+            break;
+        }
         // A phone's browser fetching the Android app (QR code in the PC app), not a device.
         if (std::exchange(first, false) && looks_like_http(buf.data(), static_cast<size_t>(n))) {
             serve_http(*conn_, buf.data(), static_cast<size_t>(n));
@@ -124,6 +142,7 @@ void Session::receive_loop() {
                 begin_handshake();
             if (handshake_) {
                 if (!handshake_step(outer)) {
+                    set_end_reason("no secure connection");
                     running_ = false;
                     break;
                 }
@@ -132,6 +151,7 @@ void Session::receive_loop() {
             if (channel_ && (outer.header.type != proto::MsgType::Encrypted || !channel_->open(outer.payload, inner))) {
                 // Forged, corrupted or replayed: the stream can't be trusted any more.
                 DM_LOGW("Session %u: message failed authentication", id_);
+                set_end_reason("data from the device failed verification");
                 running_ = false;
                 break;
             }
@@ -140,6 +160,7 @@ void Session::receive_loop() {
                 auto hello = msg.header.type == proto::MsgType::Hello ? proto::decode<proto::Hello>(msg.payload)
                                                                       : std::nullopt;
                 if (!hello || !handle_hello(*hello)) {
+                    set_end_reason(hello ? "rejected" : "unexpected first message");
                     running_ = false;
                     break;
                 }
@@ -150,6 +171,7 @@ void Session::receive_loop() {
         }
         if (parser.error()) {
             DM_LOGW("Session %u: corrupt stream", id_);
+            set_end_reason("corrupt data from the device");
             break;
         }
     }
@@ -157,7 +179,10 @@ void Session::receive_loop() {
     if (video_thread_.joinable()) video_thread_.join();
     input_.release_all();
     if (have_monitor_) vdm_.release(id_);
-    DM_LOGI("Session %u (%s) ended", id_, hello_.device_name.c_str());
+    {
+        std::lock_guard lock(mu_);
+        DM_LOGI("Session %u (%s) ended: %s", id_, hello_.device_name.c_str(), end_reason_.c_str());
+    }
     finished_ = true;
 }
 
@@ -297,6 +322,8 @@ void Session::handle(const proto::RawMessage& m) {
             if (auto s = proto::decode<proto::ClientStats>(m.payload)) {
                 DM_LOGD("Session %u: client decoded %u dropped %u avg decode %u us", id_, s->frames_decoded,
                         s->frames_dropped, s->avg_decode_us);
+                if (s->decoder_restarts)
+                    DM_LOGW("Session %u: the video decoder on the device broke - it started a new one", id_);
                 std::lock_guard lock(status_mu_);
                 status_.client_decode_ms = s->avg_decode_us / 1000.0;
                 status_.client_dropped = s->frames_dropped;
@@ -341,7 +368,11 @@ void Session::handle(const proto::RawMessage& m) {
             break;
         case MsgType::WindowListRequest:
         case MsgType::MoveWindow: handle_windows(m); break;
-        case MsgType::Bye: running_ = false; conn_->close(); break;
+        case MsgType::Bye:
+            if (auto b = proto::decode<proto::Bye>(m.payload)) set_end_reason(printable(b->reason));
+            running_ = false;
+            conn_->close();
+            break;
         default: break;
     }
 }
@@ -557,6 +588,7 @@ void Session::video_loop() {
                 const auto& problem = pipe.problem();
                 DM_LOGE("Session %u: no video encoder on %s - %s", id_, pipe.adapter_name().c_str(),
                         problem.detail.c_str());
+                set_end_reason("no video encoder");
                 if (opts_.on_no_encoder) opts_.on_no_encoder(device_name(), pipe.adapter_name(), pipe.adapter_luid(), problem);
                 send(proto::Bye{std::string(kByeNoEncoder) + " (" + problem.detail + ")"});
                 conn_->close();
@@ -564,6 +596,7 @@ void Session::video_loop() {
             }
             if (!ready) {
                 if (++failures > 20) {
+                    set_end_reason("video could not be started");
                     send(proto::Bye{"Could not start video on this PC - see host log"});
                     conn_->close();
                     break;

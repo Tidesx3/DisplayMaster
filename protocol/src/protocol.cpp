@@ -244,6 +244,7 @@ void ClientStats::write(ByteWriter& w) const {
     w.u32(interval_ms);
     w.u32(udp_lost_frames);
     w.u32(udp_recovered_shards);
+    w.u32(decoder_restarts);
 }
 bool ClientStats::read(ByteReader& r) {
     frames_decoded = r.u32();
@@ -254,6 +255,7 @@ bool ClientStats::read(ByteReader& r) {
         udp_lost_frames = r.u32();
         udp_recovered_shards = r.u32();
     }
+    if (r.remaining() >= 4) decoder_restarts = r.u32();
     return r.ok();
 }
 

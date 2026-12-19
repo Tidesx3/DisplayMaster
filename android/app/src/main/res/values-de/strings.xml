@@ -63,7 +63,7 @@
     <string name="err_verification">Daten vom PC konnten nicht verifiziert werden</string>
     <string name="err_corrupt">Beschädigte Daten vom PC</string>
     <string name="err_unexpected">Unerwartete Antwort vom PC</string>
-    <string name="err_decode">Dieses Gerät kann das Videoformat nicht dekodieren</string>
+    <string name="err_decode">Dieses Gerät konnte das Video nicht abspielen. Versuche es zuerst noch einmal. Wenn es wieder passiert, öffne in der DisplayMaster-App auf dem PC die Einstellungen und stelle das Videoformat auf H.264.</string>
     <string name="err_pairing_cancelled">Kopplung abgebrochen</string>
     <string name="err_not_approved">Am PC nicht zugelassen</string>
     <string name="err_kicked">Vom PC getrennt</string>

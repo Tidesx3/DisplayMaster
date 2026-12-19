@@ -72,6 +72,14 @@ try {
         if ($r.Code) { throw 'the new connection failed' }
         if ($firstOut -notmatch 'Connected again from this device') { throw 'the older session was not ended' }
     }
+    Check 'the log says why each session ended' {
+        Start-Sleep -Seconds 1
+        $ended = @(Select-String -Path $log -Pattern 'Session \d+ \(.*\) ended' | ForEach-Object Line)
+        $ended | ForEach-Object { Write-Host $_ }
+        if (@($ended -match 'ended: test finished$').Count -lt 4) { throw "the device's reason is missing" }
+        if (@($ended -match 'ended: Connected again from this device$').Count -ne 1) { throw "the PC's reason is missing" }
+        if ($ended -match 'ended:?\s*$') { throw 'a session ended without a reason' }
+    }
 } finally {
     Stop-Engine $engine
 }
