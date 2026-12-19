@@ -112,6 +112,8 @@ private:
     proto::VideoConfig config_;
     bool have_config_ = false;
     bool decoder_failed_ = false;  // reported once by run(), after cleanup
+    uint64_t decoder_restart_us_ = 0;  // when a broken decoder was last replaced (0: never)
+    static constexpr uint64_t kDecoderRestartUs = 10000000;  // breaking again within this: give up
     uint16_t sdk_int_ = 0;
 
     // Stats (receive thread only).
