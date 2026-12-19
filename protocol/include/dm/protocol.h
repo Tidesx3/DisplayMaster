@@ -354,6 +354,8 @@ struct ClientStats {
     // UDP video (trailing, optional): frames lost for good, data shards rebuilt from parity.
     uint32_t udp_lost_frames = 0;
     uint32_t udp_recovered_shards = 0;
+    // Trailing, optional: times the video decoder broke and was replaced.
+    uint32_t decoder_restarts = 0;
 
     void write(ByteWriter& w) const;
     bool read(ByteReader& r);

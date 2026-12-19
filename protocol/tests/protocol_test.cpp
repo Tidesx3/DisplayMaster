@@ -269,13 +269,18 @@ TEST(Protocol, VideoTransportRoundtrip) {
     EXPECT_EQ(got->fec_percent, 35);
 }
 
-TEST(Protocol, ClientStatsUdpFieldsAreOptional) {
-    ClientStats s{60, 1, 4000, 1000, 2, 17};
+TEST(Protocol, ClientStatsTrailingFieldsAreOptional) {
+    ClientStats s{60, 1, 4000, 1000, 2, 17, 3};
     auto frame = encode(s);
     auto got = decode<ClientStats>(std::span<const uint8_t>(frame).subspan(kHeaderSize));
     ASSERT_TRUE(got);
     EXPECT_EQ(got->udp_lost_frames, 2u);
     EXPECT_EQ(got->udp_recovered_shards, 17u);
+    EXPECT_EQ(got->decoder_restarts, 3u);
+    got = decode<ClientStats>(std::span<const uint8_t>(frame).subspan(kHeaderSize, 24));  // app 0.7.0
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->udp_recovered_shards, 17u);
+    EXPECT_EQ(got->decoder_restarts, 0u);
     got = decode<ClientStats>(std::span<const uint8_t>(frame).subspan(kHeaderSize, 16));
     ASSERT_TRUE(got);
     EXPECT_EQ(got->frames_decoded, 60u);

@@ -130,6 +130,8 @@ private:
         return send_frame(proto::encode(msg));
     }
     bool send_frame(const std::vector<uint8_t>& frame);
+    // Why this session ends, for the log. The first reason counts: what follows is a consequence.
+    void set_end_reason(const std::string& reason);
 
     const uint32_t id_;
     std::unique_ptr<Connection> conn_;
@@ -164,6 +166,7 @@ private:
     proto::Hello hello_;
     proto::ClientSettings settings_;
     Placement placement_ = Placement::Right;
+    std::string end_reason_;
     bool have_monitor_ = false;
 
     std::thread recv_thread_, video_thread_;
