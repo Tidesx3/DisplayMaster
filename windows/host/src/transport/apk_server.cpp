@@ -66,7 +66,7 @@ void serve_http(Connection& conn, const uint8_t* data, size_t n) {
     }
     DM_LOGI("Sending the Android app %s to %s", DM_VERSION, conn.peer().c_str());
     send_text(conn, "HTTP/1.1 200 OK\r\nContent-Type: application/vnd.android.package-archive\r\n"
-                    "Content-Disposition: attachment; filename=\"DisplayMaster.apk\"\r\n"
+                    "Content-Disposition: attachment; filename=\"DisplayMaster-" DM_VERSION ".apk\"\r\n"  // a new name per version, or Chrome asks "Download file again?"
                     "Content-Length: " + std::to_string(size) + "\r\nConnection: close\r\n\r\n");
     if (!is_head) {
         uint64_t sent = 0;

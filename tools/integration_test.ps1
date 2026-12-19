@@ -226,7 +226,9 @@ try {
         $web = [Net.WebClient]::new()
         $got = $web.DownloadData("http://127.0.0.1:$SecurePort/DisplayMaster.apk").Length
         if ($got -ne (Get-Item $apk).Length) { throw "downloaded $got bytes" }
-        Write-Host "downloaded $got bytes"
+        $name = $web.ResponseHeaders['Content-Disposition']
+        if ($name -notmatch 'DisplayMaster-\d+\.\d+.*\.apk') { throw "no version in the file name: $name" }
+        Write-Host "downloaded $got bytes, $name"
     }
     Check 'Wi-Fi: app without encryption is told to update' {
         $r = Run-Client "--port $SecurePort --clients 1 --seconds 2"
