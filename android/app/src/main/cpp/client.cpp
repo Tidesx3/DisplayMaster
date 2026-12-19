@@ -261,7 +261,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
         std::lock_guard lock(state_mu_);
         if (need_confirmation_) hello.flags |= proto::kHelloConfirmPairing;  // the PC shows its code too
         hello.flags |= proto::kHelloRecoveryFrames;  // UDP losses are repaired without keyframes
-        hello.flags |= proto::kHelloUpdatesItself;   // AppUpdater.kt
+        hello.flags |= proto::kHelloOffersUpdates;   // AppUpdater.kt
         // Declined before Hello (auto-connect to an unknown PC): leave without the PC asking anyone.
         if (need_confirmation_ && pair_decision_ == 0) {
             end_reason = "Pairing cancelled";

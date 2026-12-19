@@ -297,7 +297,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         if (!value && !_syncingVideoError) _dismissedVideoErrorId = _videoErrorId;  // the user closed it
     }
 
-    // ---- A Wi-Fi device whose app is older than this PC's and can't update itself (before 0.7.3)
+    // ---- A Wi-Fi device whose app is older than this PC's and doesn't offer updates yet (0.7.2 and older)
 
     /// <summary>Stays after the device disconnects, so the user can follow it while installing.</summary>
     [ObservableProperty] public partial bool HasOutdatedApp { get; set; }

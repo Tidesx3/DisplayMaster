@@ -107,10 +107,10 @@ It downloads, checks and installs the update for you (one admin prompt).
 The Android app comes from your PC, always in the matching version:
 
 - **Over USB**, the PC updates it when you plug the device in.
-- **Over Wi-Fi**, the app fetches the new version from your PC while you're connected. When you
-  disconnect, its home screen shows **Update**. The first time, Android asks if DisplayMaster may
-  install apps. The app closes for the update, so open it again afterwards. If *Google Play Protect*
-  asks about the app, let it scan it.
+- **Over Wi-Fi**, the app hears about the new version when you connect. When you disconnect, its home
+  screen shows **Update**: your browser downloads the app from your PC, then you open the file and
+  confirm. Chrome says about every app file that it might be harmful. If *Google Play Protect* asks
+  about the app, let it scan it.
 
 Apps older than 0.7.3 can't do this yet. Scan the **QR code** on the Connection page once, or plug
 the device in.

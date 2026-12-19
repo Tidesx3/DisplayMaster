@@ -218,11 +218,11 @@ try {
     }
     Check 'Wi-Fi: an outdated app hears about the PC''s version and can download it' {
         $old = Run-Client "--port $SecurePort --clients 1 --seconds 1 --secure --key $key --app-version 0.0.1"
-        $new = Run-Client "--port $SecurePort --clients 1 --seconds 1 --secure --key $key --app-version 0.0.1 --updates-itself"
+        $new = Run-Client "--port $SecurePort --clients 1 --seconds 1 --secure --key $key --app-version 0.0.1 --offers-updates"
         if ($old.Code -or $new.Code) { throw 'client failed' }
         if ($new.Output -notmatch 'the PC has app version \d+\.\d+') { throw 'the PC did not name its app version' }
-        if (-not (Select-String -Path $slog -Pattern 'older than this PC.*update it with the QR code' -Quiet)) { throw 'no hint for an app that cannot update itself' }
-        if (-not (Select-String -Path $slog -Pattern 'older than this PC.*it can update itself' -Quiet)) { throw 'the log does not say that the app can update itself' }
+        if (-not (Select-String -Path $slog -Pattern 'older than this PC.*update it with the QR code' -Quiet)) { throw 'no hint for an app that does not offer updates' }
+        if (-not (Select-String -Path $slog -Pattern 'older than this PC.*it offers the update' -Quiet)) { throw 'the log does not say that the app offers the update' }
         $web = [Net.WebClient]::new()
         $got = $web.DownloadData("http://127.0.0.1:$SecurePort/DisplayMaster.apk").Length
         if ($got -ne (Get-Item $apk).Length) { throw "downloaded $got bytes" }

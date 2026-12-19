@@ -283,16 +283,16 @@ bool Session::handle_hello(const proto::Hello& h) {
             h.geometry.refresh_mhz / 1000.0,
             usb_ ? "USB" : channel_ ? "Wi-Fi (encrypted)" : "Wi-Fi");
     const bool older = !w.app_version.empty() && compare_versions(h.app_version, w.app_version) < 0;
-    const bool updates_itself = h.flags & proto::kHelloUpdatesItself;
+    const bool offers_updates = h.flags & proto::kHelloOffersUpdates;
     if (older)
         DM_LOGI("Session %u: the app on the device is older than this PC's (%s) - %s", id_, w.app_version.c_str(),
-                updates_itself ? "it can update itself from this PC"
+                offers_updates ? "it offers the update to the user"
                                : "update it with the QR code on the Connection page, or over USB");
     {
         std::lock_guard lock(status_mu_);
         status_.id = id_;
         status_.app_version = printable(h.app_version);
-        status_.app_outdated = older && !updates_itself;
+        status_.app_outdated = older && !offers_updates;
         status_.device_name = h.device_name;
         status_.model = h.model;
         status_.peer = conn_->peer();

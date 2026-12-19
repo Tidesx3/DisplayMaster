@@ -62,7 +62,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -100,7 +99,6 @@ import com.displaymaster.client.RecentHost
 import com.displaymaster.client.Settings
 import com.displaymaster.client.TouchMode
 import com.displaymaster.client.UiState
-import com.displaymaster.client.UpdateStep
 import com.displaymaster.client.addressIn
 import com.displaymaster.client.problemOf
 import com.displaymaster.client.ui.theme.LocalStatusColors
@@ -113,7 +111,6 @@ fun HomeScreen(
     nearby: List<DiscoveredPc>,
     hasPen: Boolean,
     update: AppUpdate?,
-    updateNeedsPermission: () -> Boolean,
     onUpdate: () -> Unit,
     onConnectUsb: () -> Unit,
     onConnectWifi: (String) -> Unit,
@@ -145,7 +142,7 @@ fun HomeScreen(
                     ) {
                         ErrorBanner(state.message, state.usb, onDismissError, onRetry, Modifier.padding(bottom = 16.dp))
                     }
-                    if (update != null) UpdateCard(update, updateNeedsPermission, onUpdate, Modifier.padding(bottom = 16.dp))
+                    if (update != null) UpdateCard(update, onUpdate, Modifier.padding(bottom = 16.dp))
                     if (wide) {
                         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                             Column(Modifier.weight(1.15f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -411,14 +408,13 @@ private fun ErrorBanner(message: String, usb: Boolean, onDismiss: () -> Unit, on
     }
 }
 
-/** A newer version of this app from the PC: one button, and what's going on. */
+/** A newer version of this app from the PC. */
 @Composable
-private fun UpdateCard(update: AppUpdate, needsPermission: () -> Boolean, onUpdate: () -> Unit, modifier: Modifier = Modifier) {
-    val failed = update.step == UpdateStep.Failed
+private fun UpdateCard(update: AppUpdate, onUpdate: () -> Unit, modifier: Modifier = Modifier) {
+    val failed = update.problem != null
     var hidden by rememberSaveable(update.version, failed) { mutableStateOf(false) }
     var open by rememberSaveable(update.version, failed) { mutableStateOf(false) }
     if (hidden) return
-    val busy = update.step == UpdateStep.Downloading || update.step == UpdateStep.Installing
     val background = if (failed) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer
     val color = if (failed) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
     Surface(color = background, shape = MaterialTheme.shapes.medium, modifier = modifier.fillMaxWidth()) {
@@ -427,43 +423,29 @@ private fun UpdateCard(update: AppUpdate, needsPermission: () -> Boolean, onUpda
                 Icon(if (failed) Icons.Rounded.ErrorOutline else Icons.Rounded.SystemUpdate, null, tint = color)
                 Spacer(Modifier.size(12.dp))
                 Text(
-                    when (update.step) {
-                        UpdateStep.Downloading -> stringResource(R.string.update_downloading, update.version)
-                        UpdateStep.Installing -> stringResource(R.string.update_installing, update.version)
-                        UpdateStep.Failed -> stringResource(update.problem.text)
-                        else -> stringResource(R.string.update_available, update.version)
-                    },
+                    if (failed) stringResource(R.string.update_err_download) else stringResource(R.string.update_available, update.version),
                     color = color,
                     style = MaterialTheme.typography.bodyLarge,
                 )
             }
             Column(Modifier.padding(start = 36.dp, top = 4.dp)) {
-                if (update.step == UpdateStep.Downloading) {
-                    LinearProgressIndicator(progress = { update.progress }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
-                } else if (!failed) {
-                    Text(
-                        stringResource(if (!busy && needsPermission()) R.string.update_allow else R.string.update_closes),
-                        color = color,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-                if (!busy) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                        Button(
-                            onClick = onUpdate,
-                            colors = if (failed) ButtonDefaults.buttonColors(containerColor = color, contentColor = background) else ButtonDefaults.buttonColors(),
-                        ) { Text(stringResource(if (failed) R.string.retry else R.string.update_button)) }
-                        if (failed) {
-                            TextButton(onClick = { open = !open }) {
-                                Text(stringResource(R.string.help_title), color = color)
-                                Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = color)
-                            }
+                if (!failed) Text(stringResource(R.string.update_browser), color = color, style = MaterialTheme.typography.bodyMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                    Button(
+                        onClick = onUpdate,
+                        enabled = !update.checking,
+                        colors = if (failed) ButtonDefaults.buttonColors(containerColor = color, contentColor = background) else ButtonDefaults.buttonColors(),
+                    ) { Text(stringResource(if (failed) R.string.retry else R.string.update_button)) }
+                    if (failed) {
+                        TextButton(onClick = { open = !open }) {
+                            Text(stringResource(R.string.help_title), color = color)
+                            Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = color)
                         }
-                        TextButton(onClick = { hidden = true }) { Text(stringResource(R.string.update_later), color = color) }
                     }
+                    TextButton(onClick = { hidden = true }) { Text(stringResource(R.string.update_later), color = color) }
                 }
                 if (failed && open) {
-                    ErrorHelp(update.problem.tips, "Update to ${update.version} failed: ${update.message}", usb = false, Modifier.padding(top = 4.dp, bottom = 8.dp))
+                    ErrorHelp(R.array.tips_update_download, "Update to ${update.version} failed: ${update.problem}", usb = false, Modifier.padding(top = 4.dp, bottom = 8.dp))
                 }
             }
         }

@@ -143,38 +143,13 @@
 
     <!-- New version of this app from the PC -->
     <string name="update_available">Version %1$s dieser App ist verfügbar</string>
-    <string name="update_downloading">Version %1$s wird heruntergeladen…</string>
-    <string name="update_installing">Version %1$s wird installiert…</string>
-    <string name="update_closes">Die App schließt sich für das Update. Öffne sie danach wieder.</string>
-    <string name="update_allow">Android fragt zuerst, ob DisplayMaster Apps installieren darf. Erlaube es und komm dann hierher zurück.</string>
+    <string name="update_browser">Dein Browser lädt sie vom PC herunter. Öffne danach die Datei und bestätige das Update.</string>
     <string name="update_button">Aktualisieren</string>
     <string name="update_later">Später</string>
     <string name="update_err_download">Das Update konnte nicht vom PC geladen werden.</string>
-    <string name="update_err_storage">Für das Update ist nicht genug Speicherplatz frei.</string>
-    <string name="update_err_blocked">Dieses Gerät hat das Update blockiert.</string>
-    <string name="update_err_key">Diese Kopie der App lässt sich nicht aktualisieren, weil sie nicht aus einer offiziellen Version stammt.</string>
-    <string name="update_err_other">Das Update konnte nicht installiert werden.</string>
     <string-array name="tips_update_download">
         <item>Prüfe, ob der PC an ist, DisplayMaster darauf läuft und beide im selben WLAN sind. Tippe dann auf „Erneut versuchen“.</item>
         <item>Oder verbinde dieses Gerät mit einem USB-Kabel mit dem PC. Der PC aktualisiert dann die App.</item>
-    </string-array>
-    <string-array name="tips_update_storage">
-        <item>Lösche Dateien oder Apps, die du nicht brauchst, und tippe dann auf „Erneut versuchen“.</item>
-    </string-array>
-    <string-array name="tips_update_blocked">
-        <item>Fragt Google Play Protect nach der App, lass sie scannen. Geht das Update danach nicht weiter, tippe auf „Erneut versuchen“.</item>
-        <item>Auf Samsung-Geräten verhindert die „Automatische Sperre“ (Auto Blocker) solche Installationen. Du findest sie in den Einstellungen des Geräts unter „Sicherheit und Datenschutz“.</item>
-        <item>Prüfe, ob DisplayMaster Apps installieren darf: Tippe auf „Erneut versuchen“. Wenn Android fragt, erlaube es.</item>
-        <item>Ist das ein Arbeits- oder Schulgerät? Dann lässt die Verwaltung vielleicht keine neuen Apps zu.</item>
-    </string-array>
-    <string-array name="tips_update_key">
-        <item>Deinstalliere diese App. Du musst sie danach neu mit dem PC koppeln.</item>
-        <item>Scanne dann den QR-Code auf der Seite „Verbindung“ am PC und installiere die App von dort.</item>
-    </string-array>
-    <string-array name="tips_update_other">
-        <item>Tippe auf „Erneut versuchen“.</item>
-        <item>Verbinde dieses Gerät mit einem USB-Kabel mit dem PC. Der PC aktualisiert dann die App.</item>
-        <item>Oder scanne den QR-Code auf der Seite „Verbindung“ am PC und installiere die App von dort.</item>
     </string-array>
 
     <!-- Stream quick panel -->

@@ -54,7 +54,7 @@ struct Options {
     bool windows = false;
     std::string device_id;  // --device-id: the same for every client (default: one per client)
     std::string app_version;    // --app-version: the version the app claims to be
-    bool updates_itself = false;  // --updates-itself: an app that can install the PC's version
+    bool offers_updates = false;  // --offers-updates: an app that tells the user about the PC's version
 };
 
 struct Result {
@@ -177,7 +177,7 @@ Result run_client(const Options& o, int index) {
     hello.settings.preferred_codec = o.codec;
     if (us != INVALID_SOCKET && o.rfi) hello.flags |= proto::kHelloRecoveryFrames;
     hello.app_version = o.app_version;
-    if (o.updates_itself) hello.flags |= proto::kHelloUpdatesItself;
+    if (o.offers_updates) hello.flags |= proto::kHelloOffersUpdates;
     if (us != INVALID_SOCKET) {
         sockaddr_in a{};
         int len = sizeof a;
@@ -453,8 +453,8 @@ int main(int argc, char** argv) {
             o.device_id = next();
         } else if (a == "--app-version") {
             o.app_version = next();
-        } else if (a == "--updates-itself") {
-            o.updates_itself = true;
+        } else if (a == "--offers-updates") {
+            o.offers_updates = true;
         }
     }
     WSADATA wsa;

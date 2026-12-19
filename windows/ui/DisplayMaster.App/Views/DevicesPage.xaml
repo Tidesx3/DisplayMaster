@@ -39,7 +39,7 @@
                             Tips="{x:Bind ViewModel.VideoErrorTips, Mode=OneWay}" />
                     </InfoBar.Content>
                 </InfoBar>
-                <!-- A Wi-Fi device with an app that can't update itself yet (title from the view model) -->
+                <!-- A Wi-Fi device with an app that doesn't offer updates yet (title from the view model) -->
                 <InfoBar x:Uid="DevicesPage_Outdated"
                     Title="{x:Bind ViewModel.OutdatedAppTitle, Mode=OneWay}"
                     Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasOutdatedApp), Mode=OneWay}"

@@ -145,38 +145,13 @@
 
     <!-- New version of this app from the PC -->
     <string name="update_available">此应用有新版本 %1$s</string>
-    <string name="update_downloading">正在下载版本 %1$s……</string>
-    <string name="update_installing">正在安装版本 %1$s……</string>
-    <string name="update_closes">更新时应用会关闭。完成后请重新打开。</string>
-    <string name="update_allow">Android 会先询问是否允许 DisplayMaster 安装应用。请允许，然后返回此处。</string>
+    <string name="update_browser">浏览器会从电脑下载它。下载后请打开文件并确认更新。</string>
     <string name="update_button">更新</string>
     <string name="update_later">稍后</string>
     <string name="update_err_download">无法从电脑下载更新。</string>
-    <string name="update_err_storage">可用空间不足，无法更新。</string>
-    <string name="update_err_blocked">此设备阻止了更新。</string>
-    <string name="update_err_key">此应用不是来自官方版本，因此无法更新。</string>
-    <string name="update_err_other">无法安装更新。</string>
     <string-array name="tips_update_download">
         <item>检查电脑是否已开机、DisplayMaster 是否已打开，以及两台设备是否在同一 Wi-Fi 中。然后点按“重试”。</item>
         <item>或者用 USB 数据线将此设备连接到电脑，电脑会更新此应用。</item>
-    </string-array>
-    <string-array name="tips_update_storage">
-        <item>删除不需要的文件或应用，然后点按“重试”。</item>
-    </string-array>
-    <string-array name="tips_update_blocked">
-        <item>如果 Google Play 保护机制询问此应用，请让它扫描。如果之后更新没有继续，请点按“重试”。</item>
-        <item>在三星设备上，“自动拦截程序 (Auto Blocker)”会阻止此类安装。可在设备设置的“安全和隐私”中找到它。</item>
-        <item>检查是否允许 DisplayMaster 安装应用：点按“重试”。如果 Android 询问，请允许。</item>
-        <item>这是工作或学校的设备吗？管理员可能不允许安装新应用。</item>
-    </string-array>
-    <string-array name="tips_update_key">
-        <item>卸载此应用。之后需要重新与电脑配对。</item>
-        <item>然后扫描电脑“连接”页面上的二维码，从那里安装应用。</item>
-    </string-array>
-    <string-array name="tips_update_other">
-        <item>点按“重试”。</item>
-        <item>用 USB 数据线将此设备连接到电脑，电脑会更新此应用。</item>
-        <item>或者扫描电脑“连接”页面上的二维码，从那里安装应用。</item>
     </string-array>
 
     <!-- Stream quick panel -->

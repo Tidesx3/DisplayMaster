@@ -85,7 +85,6 @@ class MainActivity : ComponentActivity() {
                         nearby = nearby,
                         hasPen = hasPen,
                         update = update,
-                        updateNeedsPermission = vm.updater::needsPermission,
                         onUpdate = { vm.updater.update(this) },
                         onConnectUsb = { connect("127.0.0.1", Proto.DEFAULT_PORT, Proto.TRANSPORT_USB_ADB) },
                         onConnectWifi = { connectTyped(it) },
@@ -141,11 +140,6 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         vm.helloProvider = { transport -> DeviceInfo.hello(this, transport, posture) }
         vm.discovery.start()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        vm.updater.onResume()
     }
 
     override fun onStop() {

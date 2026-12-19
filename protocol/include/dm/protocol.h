@@ -121,8 +121,8 @@ enum HelloFlags : uint8_t {
     kHelloConfirmPairing = 1u << 0,
     // The device handles recovery frames (kFrameRecovery) and sends InvalidateFrames on loss.
     kHelloRecoveryFrames = 1u << 1,
-    // The app installs newer versions of itself from the PC (Welcome.app_version).
-    kHelloUpdatesItself = 1u << 2,
+    // The app tells the user about the PC's newer version of it (Welcome.app_version).
+    kHelloOffersUpdates = 1u << 2,
 };
 
 struct Hello {
