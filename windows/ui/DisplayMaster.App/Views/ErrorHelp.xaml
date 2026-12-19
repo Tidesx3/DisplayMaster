@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inside an error's InfoBar: "What you can try", unfolding to the steps and a button that reports it. -->
+<UserControl
+    x:Class="DisplayMaster.Views.ErrorHelp"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DisplayMaster.Views">
+
+    <Expander x:Uid="ErrorHelp_1" Margin="0,0,0,14" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <StackPanel Spacing="12">
+            <TextBlock Text="{x:Bind Tips, Mode=OneWay}" TextWrapping="Wrap" LineHeight="24" />
+            <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                IsTextSelectionEnabled="True" Text="{x:Bind Details, Mode=OneWay}" TextWrapping="Wrap"
+                Visibility="{x:Bind local:Bind.VisibleIfText(Details), Mode=OneWay}" />
+            <StackPanel Spacing="6">
+                <TextBlock x:Uid="ErrorHelp_2" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock x:Uid="ErrorHelp_3" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                <Button x:Name="ReportButton" x:Uid="ErrorHelp_4" Click="Report_Click" />
+                <TextBlock x:Name="ResultText" TextWrapping="Wrap" Visibility="Collapsed" />
+            </StackPanel>
+        </StackPanel>
+    </Expander>
+</UserControl>

@@ -36,7 +36,12 @@
     <string name="pen_detected">Stift erkannt: Druck, Neigung, Schweben und die Seitentaste funktionieren in Windows-Ink-Apps.</string>
 
     <!-- Errors and dialogs -->
-    <string name="connection_lost">Verbindung verloren</string>
+    <string name="connection_lost">Die Verbindung zum PC ist abgebrochen.</string>
+    <string name="help_title">Das kannst du versuchen</string>
+    <string name="report_title">Klappt es immer noch nicht?</string>
+    <string name="report_button">Auf GitHub melden</string>
+    <string name="report_hint">Öffnet einen ausgefüllten Bericht in deinem Browser. Du brauchst ein GitHub-Konto. Gesendet wird erst etwas, wenn du ihn abschickst.</string>
+    <string name="report_no_browser">Kein Browser gefunden. Melden kannst du es hier: %1$s</string>
     <string name="dismiss">Schließen</string>
     <string name="retry">Erneut versuchen</string>
     <string name="cancel">Abbrechen</string>
@@ -55,22 +60,86 @@
     <string name="reaching">%1$s wird erreicht…</string>
 
     <!-- Messages from the connection (native client / PC) -->
-    <string name="err_cant_reach">%1$s ist nicht erreichbar – läuft DisplayMaster auf dem PC?</string>
-    <string name="err_cant_resolve">%1$s wurde nicht gefunden</string>
-    <string name="err_pc_closed">Der PC hat die Verbindung getrennt</string>
-    <string name="err_pc_outdated">DisplayMaster auf dem PC ist zu alt für verschlüsseltes WLAN – bitte auf dem PC aktualisieren</string>
-    <string name="err_secure_failed">Sichere Verbindung zum PC fehlgeschlagen</string>
-    <string name="err_verification">Daten vom PC konnten nicht verifiziert werden</string>
-    <string name="err_corrupt">Beschädigte Daten vom PC</string>
-    <string name="err_unexpected">Unerwartete Antwort vom PC</string>
-    <string name="err_decode">Dieses Gerät konnte das Video nicht abspielen. Versuche es zuerst noch einmal. Wenn es wieder passiert, öffne in der DisplayMaster-App auf dem PC die Einstellungen und stelle das Videoformat auf H.264.</string>
-    <string name="err_pairing_cancelled">Kopplung abgebrochen</string>
-    <string name="err_not_approved">Am PC nicht zugelassen</string>
-    <string name="err_kicked">Vom PC getrennt</string>
-    <string name="err_app_outdated">Aktualisiere die DisplayMaster-App auf diesem Gerät, um über WLAN zu verbinden</string>
-    <string name="err_version">DisplayMaster-Versionen passen nicht zusammen – bitte auf beiden Geräten aktualisieren</string>
-    <string name="err_no_video">Der PC konnte das Video nicht starten – siehe Protokoll auf dem PC</string>
-    <string name="err_no_encoder">Die Grafikkarte dieses PCs kann das Video nicht kodieren. Die DisplayMaster-App auf dem PC zeigt, warum.</string>
+    <string name="err_cant_reach_usb">Dieses Gerät erreicht deinen PC nicht über USB.</string>
+    <string name="err_cant_reach">Dieses Gerät erreicht den PC unter %1$s nicht.</string>
+    <string name="err_cant_resolve">In diesem Netzwerk gibt es keinen PC namens „%1$s“.</string>
+    <string name="err_pc_closed">Der PC hat die Verbindung beendet.</string>
+    <string name="err_pc_outdated">Der PC hat nicht wie erwartet geantwortet. DisplayMaster ist dort vielleicht zu alt.</string>
+    <string name="err_secure_failed">Die sichere Verbindung zum PC hat nicht geklappt.</string>
+    <string name="err_bad_data">Die App konnte die Daten vom PC nicht lesen und hat die Verbindung getrennt.</string>
+    <string name="err_decode">Dieses Gerät konnte das Video vom PC nicht abspielen.</string>
+    <string name="err_pairing_cancelled">Die Kopplung wurde abgebrochen.</string>
+    <string name="err_not_approved">Der PC hat dieses Gerät nicht zugelassen.</string>
+    <string name="err_kicked">Dieses Gerät wurde am PC getrennt.</string>
+    <string name="err_app_outdated">Diese App ist zu alt für die DisplayMaster-Version auf dem PC.</string>
+    <string name="err_version">Die App und DisplayMaster auf dem PC haben verschiedene Versionen, die nicht zusammenpassen.</string>
+    <string name="err_no_video">Der PC konnte das Video nicht starten.</string>
+    <string name="err_no_encoder">Der PC kann das Video für dieses Gerät nicht erzeugen.</string>
+    <string name="err_unknown">Etwas ist schiefgelaufen.</string>
+
+    <!-- What to try, shown as a numbered list under the error -->
+    <string-array name="tips_connection">
+        <item>Prüfe, ob der PC an ist, nicht schläft und DisplayMaster dort geöffnet ist. Tippe dann auf „Erneut versuchen“.</item>
+        <item>Bei WLAN: Geh näher an den Router oder nimm ein USB-Kabel.</item>
+        <item>Bei USB: Zieh das Kabel ab und steck es wieder an.</item>
+        <item>Starte DisplayMaster auf dem PC neu: Rechtsklick auf das Symbol neben der Uhr, „Beenden“ wählen, dann wieder öffnen.</item>
+    </string-array>
+    <string-array name="tips_usb">
+        <item>Öffne DisplayMaster auf dem PC und lass es laufen.</item>
+        <item>Zieh das Kabel ab und steck es wieder an. Manche Kabel laden nur, probiere auch ein anderes.</item>
+        <item>Entsperre dieses Gerät. Fragt es „USB-Debugging zulassen?“, tippe auf Zulassen.</item>
+        <item>USB-Debugging muss an sein. Du findest es in den Einstellungen dieses Geräts unter Entwickleroptionen.</item>
+    </string-array>
+    <string-array name="tips_wifi">
+        <item>Öffne DisplayMaster auf dem PC. Schalte auf der Seite „Verbindung“ WLAN ein.</item>
+        <item>Verbinde beide Geräte mit demselben WLAN. Gastnetze trennen Geräte oft voneinander.</item>
+        <item>Vergleiche die Adresse mit der auf der Seite „Verbindung“ am PC.</item>
+        <item>Stelle das Netzwerk am PC auf „Privat“: Windows-Einstellungen › Netzwerk und Internet › Eigenschaften deines Netzwerks.</item>
+        <item>Nimm stattdessen ein USB-Kabel.</item>
+    </string-array>
+    <string-array name="tips_name">
+        <item>Prüfe die Schreibweise.</item>
+        <item>Gib stattdessen die Adresse mit Zahlen ein. DisplayMaster auf dem PC zeigt sie auf der Seite „Verbindung“.</item>
+        <item>Verbinde beide Geräte mit demselben WLAN.</item>
+    </string-array>
+    <string-array name="tips_pc_outdated">
+        <item>Tippe auf „Erneut versuchen“. Wenn DisplayMaster auf dem PC gerade erst gestartet ist, klappt es jetzt.</item>
+        <item>Öffne auf dem PC DisplayMaster › Einstellungen › Nach Updates suchen.</item>
+        <item>Starte DisplayMaster auf dem PC neu: Rechtsklick auf das Symbol neben der Uhr, „Beenden“ wählen, dann wieder öffnen.</item>
+    </string-array>
+    <string-array name="tips_data">
+        <item>Tippe auf „Erneut versuchen“. Oft passiert das nur einmal.</item>
+        <item>Aktualisiere DisplayMaster auf dem PC: Einstellungen › Nach Updates suchen.</item>
+        <item>Verbinde dieses Gerät mit einem USB-Kabel. DisplayMaster aktualisiert dann auch diese App.</item>
+    </string-array>
+    <string-array name="tips_decode">
+        <item>Schließe andere Apps, die Video oder die Kamera nutzen, und tippe dann auf „Erneut versuchen“.</item>
+        <item>Öffne auf dem PC DisplayMaster › Einstellungen und stelle das Videoformat auf H.264.</item>
+        <item>Wähle auf derselben Seite eine niedrigere Bildrate.</item>
+        <item>Starte dieses Gerät neu.</item>
+    </string-array>
+    <string-array name="tips_not_approved">
+        <item>Tippe auf „Erneut versuchen“ und klicke dann am PC innerhalb einer Minute auf „Zulassen“.</item>
+        <item>Keine Frage am PC? Öffne DisplayMaster über das Symbol neben der Uhr und tippe dann auf „Erneut versuchen“.</item>
+    </string-array>
+    <string-array name="tips_app_outdated">
+        <item>Verbinde dieses Gerät mit einem USB-Kabel. DisplayMaster auf dem PC aktualisiert dann die App.</item>
+        <item>Oder scanne den QR-Code auf der Seite „Verbindung“ am PC und installiere die App von dort.</item>
+    </string-array>
+    <string-array name="tips_version">
+        <item>Öffne auf dem PC DisplayMaster › Einstellungen › Nach Updates suchen.</item>
+        <item>Verbinde dieses Gerät dann mit einem USB-Kabel, damit die App dieselbe Version bekommt.</item>
+    </string-array>
+    <string-array name="tips_no_encoder">
+        <item>Schau in DisplayMaster auf dem PC nach. Dort steht, was fehlt.</item>
+        <item>Aktualisiere den Grafiktreiber auf dem PC und starte den PC neu.</item>
+        <item>Unter Windows N installiere das Media Feature Pack: Windows-Einstellungen › Apps › Optionale Features.</item>
+    </string-array>
+    <string-array name="tips_no_video">
+        <item>Entsperre den PC, prüfe, ob sein Bildschirm an ist, und tippe dann auf „Erneut versuchen“.</item>
+        <item>Starte DisplayMaster auf dem PC neu: Rechtsklick auf das Symbol neben der Uhr, „Beenden“ wählen, dann wieder öffnen.</item>
+        <item>Aktualisiere den Grafiktreiber auf dem PC und starte den PC neu.</item>
+    </string-array>
 
     <!-- Stream quick panel -->
     <string name="connected">Verbunden</string>

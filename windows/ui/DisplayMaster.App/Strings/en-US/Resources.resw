@@ -32,10 +32,10 @@
     <value>Devices</value>
   </data>
   <data name="DevicesPage_2.Title" xml:space="preserve">
-    <value>DisplayMaster engine isn't running</value>
+    <value>DisplayMaster isn't ready</value>
   </data>
   <data name="DevicesPage_2.Message" xml:space="preserve">
-    <value>Starting it now… If this persists, reinstall DisplayMaster.</value>
+    <value>The part that sends the picture to your devices isn't running. DisplayMaster is starting it now, which takes a few seconds.</value>
   </data>
   <data name="DevicesPage_3.Title" xml:space="preserve">
     <value>Accept USB debugging on your device</value>
@@ -458,7 +458,7 @@
     <value>The update needs administrator permission.</value>
   </data>
   <data name="Update_Failed" xml:space="preserve">
-    <value>Update failed: {0}</value>
+    <value>The update didn't work: {0} Try again in a few minutes. If it fails again, click What's new and download the installer there.</value>
   </data>
   <data name="SettingsPage_23.Text" xml:space="preserve">
     <value>Send windows to your device</value>
@@ -489,12 +489,12 @@
     <comment>{0}: device name</comment>
   </data>
   <data name="VideoError_NoEncoder" xml:space="preserve">
-    <value>Neither {0} nor Windows could encode the video. On a Windows N edition, install the Media Feature Pack (Settings › Apps › Optional features). Details: {1}</value>
-    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+    <value>Neither {0} nor Windows could create the video for the device.</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_DriverTooOld" xml:space="preserve">
-    <value>The NVIDIA driver for {0} is too old to encode video. Install NVIDIA driver 471.41 or newer. If there is no newer driver for this graphics card, it can't encode video for DisplayMaster. Details: {1}</value>
-    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+    <value>The NVIDIA driver for {0} is too old to create the video for the device.</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_ThisGpu" xml:space="preserve">
     <value>this PC's graphics card</value>
@@ -625,5 +625,48 @@
   <data name="Guide_Connected" xml:space="preserve">
     <value>{0} is connected</value>
     <comment>{0}: device name</comment>
+  </data>
+  <data name="DevicesPage_Engine.Tips" xml:space="preserve">
+    <value>1. Wait about 10 seconds. This message goes away by itself.
+2. Restart DisplayMaster: right-click its icon next to the clock, choose Quit, then open it again.
+3. Check whether your antivirus blocked DisplayMasterHost.exe, and allow it.
+4. Restart the PC. If that doesn't help, install DisplayMaster again.</value>
+  </data>
+  <data name="ErrorHelp_1.Header" xml:space="preserve">
+    <value>What you can try</value>
+  </data>
+  <data name="ErrorHelp_2.Text" xml:space="preserve">
+    <value>Still not working?</value>
+  </data>
+  <data name="ErrorHelp_3.Text" xml:space="preserve">
+    <value>Saves the log file on your desktop and opens a filled-in report in your browser. Drag the file into the report. You need a GitHub account. Nothing is sent until you submit it.</value>
+  </data>
+  <data name="ErrorHelp_4.Content" xml:space="preserve">
+    <value>Report on GitHub</value>
+  </data>
+  <data name="SettingsPage_29.Content" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="Report_Working" xml:space="preserve">
+    <value>Collecting the logs…</value>
+  </data>
+  <data name="Report_Done" xml:space="preserve">
+    <value>Saved {0} on your desktop. Drag it into the “Log file” box of the report in your browser. It contains device names and network addresses, but no keys and nothing from your screen.</value>
+  </data>
+  <data name="Report_NoBrowser" xml:space="preserve">
+    <value>The browser didn't open. You can report it here: {0}</value>
+  </data>
+  <data name="VideoError_NoEncoderTips" xml:space="preserve">
+    <value>1. Restart the PC, then connect the device again.
+2. Update the graphics driver: get it from NVIDIA, AMD or Intel, or through Windows Update.
+3. Only on a Windows “N” edition (see Windows Settings › System › About): install the Media Feature Pack under Windows Settings › Apps › Optional features.</value>
+  </data>
+  <data name="VideoError_DriverTooOldTips" xml:space="preserve">
+    <value>1. Install NVIDIA driver 471.41 or newer from nvidia.com/drivers, then restart the PC.
+2. No newer driver for this graphics card? On a Windows N edition, install the Media Feature Pack: Windows Settings › Apps › Optional features. The processor can then create the video instead.
+3. Connect the device again.</value>
+  </data>
+  <data name="VideoError_Details" xml:space="preserve">
+    <value>Technical details: {0}</value>
   </data>
 </root>

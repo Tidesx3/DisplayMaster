@@ -38,7 +38,12 @@
     <string name="pen_detected">Pen detected: pressure, tilt, hover and the side button work in Windows Ink apps.</string>
 
     <!-- Errors and dialogs -->
-    <string name="connection_lost">Connection lost</string>
+    <string name="connection_lost">The connection to the PC was lost.</string>
+    <string name="help_title">What you can try</string>
+    <string name="report_title">Still not working?</string>
+    <string name="report_button">Report on GitHub</string>
+    <string name="report_hint">Opens a filled-in report in your browser. You need a GitHub account. Nothing is sent until you submit it.</string>
+    <string name="report_no_browser">No browser found. You can report it here: %1$s</string>
     <string name="dismiss">Dismiss</string>
     <string name="retry">Retry</string>
     <string name="cancel">Cancel</string>
@@ -57,22 +62,86 @@
     <string name="reaching">Reaching %1$s…</string>
 
     <!-- Messages from the connection (native client / PC) -->
-    <string name="err_cant_reach">Can\'t reach %1$s - is DisplayMaster running on the PC?</string>
-    <string name="err_cant_resolve">Can\'t find %1$s</string>
-    <string name="err_pc_closed">The PC closed the connection</string>
-    <string name="err_pc_outdated">The PC\'s DisplayMaster is too old for encrypted Wi-Fi - update DisplayMaster on the PC</string>
-    <string name="err_secure_failed">Secure connection to the PC failed</string>
-    <string name="err_verification">Data from the PC failed verification</string>
-    <string name="err_corrupt">Corrupt data from the PC</string>
-    <string name="err_unexpected">Unexpected reply from the PC</string>
-    <string name="err_decode">This device couldn\'t play the video. Try again first. If it keeps happening, open Settings in the DisplayMaster app on the PC and set Video format to H.264.</string>
-    <string name="err_pairing_cancelled">Pairing cancelled</string>
-    <string name="err_not_approved">Not approved on the PC</string>
-    <string name="err_kicked">Disconnected from the PC</string>
-    <string name="err_app_outdated">Update the DisplayMaster app on this device to connect over Wi-Fi</string>
-    <string name="err_version">DisplayMaster versions don\'t match - update the app on both devices</string>
-    <string name="err_no_video">The PC couldn\'t start the video - see the log on the PC</string>
-    <string name="err_no_encoder">This PC\'s graphics card can\'t encode the video. The DisplayMaster app on the PC shows why.</string>
+    <string name="err_cant_reach_usb">This device can\'t reach your PC over USB.</string>
+    <string name="err_cant_reach">This device can\'t reach the PC at %1$s.</string>
+    <string name="err_cant_resolve">There\'s no PC called “%1$s” on this network.</string>
+    <string name="err_pc_closed">The PC ended the connection.</string>
+    <string name="err_pc_outdated">The PC didn\'t answer as expected. DisplayMaster there may be too old.</string>
+    <string name="err_secure_failed">The secure connection to the PC didn\'t work.</string>
+    <string name="err_bad_data">The app couldn\'t read the data from the PC, so it disconnected.</string>
+    <string name="err_decode">This device couldn\'t play the video from the PC.</string>
+    <string name="err_pairing_cancelled">Pairing was cancelled.</string>
+    <string name="err_not_approved">The PC didn\'t allow this device.</string>
+    <string name="err_kicked">This device was disconnected on the PC.</string>
+    <string name="err_app_outdated">This app is too old for the DisplayMaster version on the PC.</string>
+    <string name="err_version">The app and DisplayMaster on the PC have different versions that don\'t work together.</string>
+    <string name="err_no_video">The PC couldn\'t start the video.</string>
+    <string name="err_no_encoder">The PC can\'t create the video for this device.</string>
+    <string name="err_unknown">Something went wrong.</string>
+
+    <!-- What to try, shown as a numbered list under the error -->
+    <string-array name="tips_connection">
+        <item>Check that the PC is on and not asleep, and that DisplayMaster is open on it. Then tap Retry.</item>
+        <item>On Wi-Fi: move closer to the router, or use a USB cable.</item>
+        <item>On USB: unplug the cable and plug it in again.</item>
+        <item>Restart DisplayMaster on the PC: right-click its icon next to the clock, choose Quit, then open it again.</item>
+    </string-array>
+    <string-array name="tips_usb">
+        <item>Open DisplayMaster on the PC and leave it running.</item>
+        <item>Unplug the cable and plug it in again. Some cables only charge, so try another one too.</item>
+        <item>Unlock this device. If it asks “Allow USB debugging?”, tap Allow.</item>
+        <item>USB debugging has to be on. You find it in this device\'s settings under Developer options.</item>
+    </string-array>
+    <string-array name="tips_wifi">
+        <item>Open DisplayMaster on the PC. On its Connection page, turn on Wi-Fi.</item>
+        <item>Connect both devices to the same Wi-Fi. Guest networks often keep devices apart.</item>
+        <item>Compare the address with the one on the PC\'s Connection page.</item>
+        <item>On the PC, set the network to Private: Windows Settings › Network &amp; internet › properties of your network.</item>
+        <item>Use a USB cable instead.</item>
+    </string-array>
+    <string-array name="tips_name">
+        <item>Check the spelling.</item>
+        <item>Enter the address with numbers instead. DisplayMaster on the PC shows it on the Connection page.</item>
+        <item>Connect both devices to the same Wi-Fi.</item>
+    </string-array>
+    <string-array name="tips_pc_outdated">
+        <item>Tap Retry. If the PC was just starting DisplayMaster, it works now.</item>
+        <item>On the PC, open DisplayMaster › Settings › Check for updates.</item>
+        <item>Restart DisplayMaster on the PC: right-click its icon next to the clock, choose Quit, then open it again.</item>
+    </string-array>
+    <string-array name="tips_data">
+        <item>Tap Retry. Often this happens only once.</item>
+        <item>Update DisplayMaster on the PC: Settings › Check for updates.</item>
+        <item>Connect this device with a USB cable. DisplayMaster then updates this app too.</item>
+    </string-array>
+    <string-array name="tips_decode">
+        <item>Close other apps that use video or the camera, then tap Retry.</item>
+        <item>On the PC, open DisplayMaster › Settings and set Video format to H.264.</item>
+        <item>On the same page, choose a lower frame rate.</item>
+        <item>Restart this device.</item>
+    </string-array>
+    <string-array name="tips_not_approved">
+        <item>Tap Retry, then click Allow on the PC within one minute.</item>
+        <item>No question on the PC? Open DisplayMaster with its icon next to the clock, then tap Retry.</item>
+    </string-array>
+    <string-array name="tips_app_outdated">
+        <item>Connect this device with a USB cable. DisplayMaster on the PC then updates the app.</item>
+        <item>Or scan the QR code on the PC\'s Connection page and install the app from there.</item>
+    </string-array>
+    <string-array name="tips_version">
+        <item>On the PC, open DisplayMaster › Settings › Check for updates.</item>
+        <item>Then connect this device with a USB cable, so this app gets the same version.</item>
+    </string-array>
+    <string-array name="tips_no_encoder">
+        <item>Look at DisplayMaster on the PC. It says what\'s missing.</item>
+        <item>Update the graphics driver on the PC, then restart the PC.</item>
+        <item>On Windows N, install the Media Feature Pack: Windows Settings › Apps › Optional features.</item>
+    </string-array>
+    <string-array name="tips_no_video">
+        <item>Unlock the PC and check that its screen is on, then tap Retry.</item>
+        <item>Restart DisplayMaster on the PC: right-click its icon next to the clock, choose Quit, then open it again.</item>
+        <item>Update the graphics driver on the PC, then restart the PC.</item>
+    </string-array>
 
     <!-- Stream quick panel -->
     <string name="connected">Connected</string>

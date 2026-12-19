@@ -21,14 +21,24 @@
                     Visibility="{x:Bind local:Bind.CollapsedIf(ViewModel.HostReachable), Mode=OneWay}"
                     IsClosable="False"
                     IsOpen="{x:Bind local:Bind.Not(ViewModel.HostReachable), Mode=OneWay}"
-                    Severity="Error" />
+                    Severity="Error">
+                    <InfoBar.Content>
+                        <local:ErrorHelp x:Uid="DevicesPage_Engine" Margin="0,0,16,0" Problem="The DisplayMaster engine isn't running" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <!-- Video couldn't start: no usable encoder on this PC (text from the view model) -->
                 <InfoBar Title="{x:Bind ViewModel.VideoErrorTitle, Mode=OneWay}"
                     Message="{x:Bind ViewModel.VideoErrorText, Mode=OneWay}"
                     Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasVideoError), Mode=OneWay}"
                     IsClosable="True"
                     IsOpen="{x:Bind ViewModel.HasVideoError, Mode=TwoWay}"
-                    Severity="Error" />
+                    Severity="Error">
+                    <InfoBar.Content>
+                        <local:ErrorHelp Details="{x:Bind ViewModel.VideoErrorDetails, Mode=OneWay}"
+                            Problem="{x:Bind ViewModel.VideoErrorReport, Mode=OneWay}"
+                            Tips="{x:Bind ViewModel.VideoErrorTips, Mode=OneWay}" />
+                    </InfoBar.Content>
+                </InfoBar>
                 <InfoBar x:Uid="DevicesPage_3"
                     Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.UsbPromptPending), Mode=OneWay}"
                     IsClosable="False"

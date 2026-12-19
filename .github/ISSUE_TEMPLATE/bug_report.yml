@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for taking the time to report a problem!
 
-        **The log file helps most.** In the DisplayMaster app on the PC, open **Settings → Export logs**. It saves `DisplayMaster-logs-<date>.txt` on your desktop with your Windows version, graphics cards and drivers, monitors and the engine log. It contains device names and network addresses, but no keys and nothing from your screen. If the app won't open, run `DisplayMaster.exe --export-logs` from the install folder instead.
+        **The log file helps most.** In the DisplayMaster app on the PC, open **Settings → Report a problem** (or **Export logs**). It saves `DisplayMaster-logs-<date>.txt` on your desktop with your Windows version, graphics cards and drivers, monitors and the engine log. It contains device names and network addresses, but no keys and nothing from your screen. If the app won't open, run `DisplayMaster.exe --export-logs` from the install folder instead.
 
   - type: textarea
     id: what-happened

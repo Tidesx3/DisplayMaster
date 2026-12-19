@@ -51,8 +51,9 @@ public sealed partial class UpdateViewModel : ObservableObject
             Show(update);
             CheckResult = Loc.F("Update_Found", update.Version.ToString(3));
         }
-        catch (Exception)
+        catch (Exception e)
         {
+            AppLog.Handled("Update check", e);
             CheckResult = Loc.S("Update_Offline");
         }
     }
@@ -89,6 +90,7 @@ public sealed partial class UpdateViewModel : ObservableObject
         }
         catch (Exception e)
         {
+            AppLog.Handled("Update", e);
             Error = Loc.F("Update_Failed", e.Message);
         }
         finally

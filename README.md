@@ -139,7 +139,7 @@ No, only with Android devices and Windows PCs.
 <summary><b>My device doesn't show up, or something else is wrong</b></summary>
 <br>
 
-The guide has a [troubleshooting section](docs/guide.md#troubleshooting). If that doesn't help, [open an issue](https://github.com/Tidesx3/DisplayMaster/issues/new/choose) and attach your logs (**Settings → Export logs**).
+The guide has a [troubleshooting section](docs/guide.md#troubleshooting). If that doesn't help, [open an issue](https://github.com/Tidesx3/DisplayMaster/issues/new/choose) and attach your logs. **Settings → Report a problem** in the PC app does both for you.
 </details>
 
 ## Coming soon
