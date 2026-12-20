@@ -141,7 +141,7 @@ struct Hello {
     ClientSettings settings;  // initial preferences, so the first stream is already right
     uint8_t flags = 0;        // HelloFlags; optional trailing field (older apps omit it)
     uint16_t udp_port = 0;    // Wi-Fi: the device's UDP port for video (0: none); trailing too
-    std::string app_version;  // "0.7.2", for the log; trailing too
+    std::string app_version;  // "0.7.1", for the log; trailing too
 
     void write(ByteWriter& w) const;
     bool read(ByteReader& r);

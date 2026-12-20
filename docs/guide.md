@@ -112,7 +112,7 @@ The Android app comes from your PC, always in the matching version:
   confirm. Chrome says about every app file that it might be harmful. If *Google Play Protect* asks
   about the app, let it scan it.
 
-Apps older than 0.7.3 can't do this yet. Scan the **QR code** on the Connection page once, or plug
+Apps older than 0.7.1 can't do this yet. Scan the **QR code** on the Connection page once, or plug
 the device in.
 
 ## Tips for specific devices

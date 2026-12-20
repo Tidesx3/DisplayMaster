@@ -2,6 +2,7 @@
 // %DM_FAKEADB%, so installing the app over USB can be tested without a device.
 //   boot.txt     what `getprop sys.boot_completed` answers
 //   version.txt  the installed app's version (missing: not installed)
+//   build.txt    its build number (missing: 1)
 //   install.txt  one answer per install, e.g. "Failure [INSTALL_FAILED_USER_RESTRICTED]"; none left: it works
 //   becomes.txt  the app's version after an install that worked
 //   calls.log    every command the engine ran
@@ -49,7 +50,11 @@ int main(int argc, char** argv) {
     } else if (is("device_name")) {
         printf("Test phone\n");
     } else if (is("dumpsys package")) {
-        if (const auto v = first("version.txt"); !v.empty()) printf("    versionName=%s\n", v.c_str());
+        if (const auto v = first("version.txt"); !v.empty()) {
+            const auto build = first("build.txt");
+            printf("    versionCode=%s minSdk=24 targetSdk=36\n    versionName=%s\n",
+                   build.empty() ? "1" : build.c_str(), v.c_str());
+        }
     } else if (is(" install ")) {
         printf("Performing Streamed Install\n");
         auto answers = lines("install.txt");

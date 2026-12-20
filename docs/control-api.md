@@ -44,7 +44,7 @@ Unknown commands return `{"ok":false,"error":"unknown command"}`.
     "encoder": "AMF", "gpu": "AMD Radeon 780M Graphics", "monitor": "\\\\.\\DISPLAY3", "pen": true,
     "sent_fps": 119.6, "mbps": 41.2, "encode_ms": 3.1, "decode_ms": 4.4, "dropped": 0,
     "rect": {"x": 2880, "y": 0, "w": 2800, "h": 1752},
-    "app_version": "0.7.3", "app_outdated": false
+    "app_version": "0.7.1", "app_outdated": false
   } ]
 }
 ```

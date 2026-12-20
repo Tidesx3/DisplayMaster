@@ -239,6 +239,23 @@ try {
         Wait-For 'the app to be updated and started' 10 { (Get-Calls 'am start') -gt $starts }
         if ((Send-Engine '{"cmd":"status"}').app_install_error) { throw 'the error is still there' }
     }
+    # Like Android, the engine goes by the build number, not the name: before 0.7.1 they were like 700.
+    $v = [version] $version
+    $build = $v.Major * 1000000 + $v.Minor * 10000 + $v.Build * 100
+    foreach ($phone in @{ Name = '99.0.5'; Build = 705; Replaced = $true }, @{ Name = $version; Build = 701; Replaced = $true },
+                       @{ Name = $version; Build = $build; Replaced = $false }, @{ Name = '99.0.5'; Build = 99000500; Replaced = $false }) {
+        Check "USB: app $($phone.Name) with build number $($phone.Build) $(if ($phone.Replaced) { 'is replaced' } else { 'stays' })" {
+            Send-Engine '{"cmd":"set_adb_auto_install","enabled":false}' | Out-Null
+            Start-Sleep -Seconds 3
+            Set-Phone 'version.txt' $phone.Name
+            Set-Phone 'build.txt' $phone.Build
+            $looks = Get-Calls 'dumpsys package'; $installs = Get-Calls ' install '
+            Send-Engine '{"cmd":"set_adb_auto_install","enabled":true}' | Out-Null
+            Wait-For 'the engine to look at the app' 10 { (Get-Calls 'dumpsys package') -gt $looks }
+            if ($phone.Replaced) { Wait-For 'the app to be replaced' 10 { (Get-Calls ' install ') -eq $installs + 1 } }
+            else { Start-Sleep -Seconds 3; if ((Get-Calls ' install ') -ne $installs) { throw 'installed over a newer app' } }
+        }
+    }
 } finally {
     Stop-Engine $engine
     Remove-Item Env:DM_FAKEADB

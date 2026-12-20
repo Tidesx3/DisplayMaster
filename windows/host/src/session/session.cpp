@@ -277,7 +277,7 @@ bool Session::handle_hello(const proto::Hello& h) {
         settings_.mode = effective_mode(settings_.mode);
         if (opts_.placement_for) placement_ = opts_.placement_for(h.device_id);
     }
-    const std::string app = h.app_version.empty() ? "older than 0.7.2" : printable(h.app_version);
+    const std::string app = h.app_version.empty() ? "older than 0.7.1" : printable(h.app_version);
     DM_LOGI("Session %u: \"%s\" (%s, Android API %u, app %s) %ux%u@%.0fHz via %s", id_, h.device_name.c_str(),
             h.model.c_str(), h.sdk_int, app.c_str(), h.geometry.width_px, h.geometry.height_px,
             h.geometry.refresh_mhz / 1000.0,

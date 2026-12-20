@@ -287,7 +287,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             error.Detail, $"The Android app couldn't be installed over USB: {error.Code}\n{error.Detail}");
     }
 
-    // ---- A Wi-Fi device whose app is older than this PC's and doesn't offer updates yet (0.7.2 and older)
+    // ---- A Wi-Fi device whose app is older than this PC's and doesn't offer updates yet (0.7.0 and older)
 
     /// <summary>Stays after the device disconnects, so the user can follow it while installing.</summary>
     [ObservableProperty] public partial bool HasOutdatedApp { get; set; }

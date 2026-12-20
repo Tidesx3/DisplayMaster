@@ -4,6 +4,7 @@
 #include <windows.h>
 
 #include <chrono>
+#include <cstdlib>
 #include <filesystem>
 #include <sstream>
 #include <vector>
@@ -177,19 +178,19 @@ AdbManager::Install AdbManager::ensure_app_installed(const std::wstring& adb, co
     };
     std::string out;
     run(adb + L" -s " + s + L" shell dumpsys package " + to_wide(kAppPackage), out);
-    constexpr std::string_view kKey = "versionName=";
-    const auto at = out.find(kKey);
-    const auto begin = at + kKey.size();
-    const std::string installed =
-        at == std::string::npos ? "" : out.substr(begin, out.find_first_of("\r\n ", begin) - begin);
-    if (installed == DM_VERSION) {
-        forget_error();
-        return Install::NotNeeded;
-    }
-    if (compare_versions(installed, DM_VERSION) > 0) {
-        // Updated by a newer PC, or over Wi-Fi. Android refuses to go back anyway.
-        DM_LOGI("ADB: the DisplayMaster app on %s is newer (%s) than this PC's (%s) - keeping it", serial.c_str(),
-                installed.c_str(), DM_VERSION);
+    const auto value = [&out](std::string_view key) -> std::string {
+        const auto at = out.find(key);
+        if (at == std::string::npos) return "";
+        const auto begin = at + key.size();
+        return out.substr(begin, out.find_first_of("\r\n ", begin) - begin);
+    };
+    const std::string installed = value("versionName=");
+    const int64_t build = std::strtoll(value("versionCode=").c_str(), nullptr, 10);
+    if (build >= app_build(DM_VERSION)) {
+        // Newer: updated by a newer PC, or over Wi-Fi. Android refuses to go back anyway.
+        if (build > app_build(DM_VERSION))
+            DM_LOGI("ADB: the DisplayMaster app on %s is newer (%s) than this PC's (%s) - keeping it", serial.c_str(),
+                    installed.c_str(), DM_VERSION);
         forget_error();
         return Install::NotNeeded;
     }

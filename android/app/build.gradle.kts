@@ -17,7 +17,9 @@ android {
         // the engine reinstalls the app over USB when the device has a different version.
         val dmVersion = (project.findProperty("dmVersion") as String?) ?: "0.1.0"
         val (major, minor, patch) = dmVersion.split(".").map { it.toInt() }
-        versionCode = major * 10000 + minor * 100 + patch
+        // Android only installs over an app with a lower or equal number. Up to 0.7.0 and in the test
+        // builds after it the number was 100 times smaller. Same formula: app_build() in version.h.
+        versionCode = major * 1_000_000 + minor * 10_000 + patch * 100
         versionName = dmVersion
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild {

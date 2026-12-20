@@ -80,7 +80,7 @@ struct SessionStatus {
     bool has_pen = false;
     bool udp = false;  // video over UDP (Wi-Fi)
     Placement placement = Placement::Right;
-    std::string app_version;    // empty: before 0.7.2
+    std::string app_version;    // empty: before 0.7.1
     bool app_outdated = false;  // older than this PC's, and it doesn't say so itself: the user has to
     // Live, updated once per second.
     double sent_fps = 0, mbps = 0, work_ms = 0, client_decode_ms = 0;
