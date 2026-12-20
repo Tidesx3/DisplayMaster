@@ -1,5 +1,8 @@
 package com.displaymaster.client.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.unit.sp
 import com.displaymaster.client.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -286,12 +289,14 @@ private fun QuickPanel(
             }
             if (state.canMoveWindows) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(onClick = onPullWindow, modifier = Modifier.weight(1f)) {
+                    val padding = PaddingValues(horizontal = 12.dp)
+                    FilledTonalButton(onClick = onPullWindow, contentPadding = padding, modifier = Modifier.weight(1f)) {
                         Icon(Icons.AutoMirrored.Rounded.Input, null, Modifier.size(18.dp))
                         Spacer(Modifier.size(8.dp))
-                        Text(stringResource(R.string.pull_window), maxLines = 1)
+                        // Little room next to the other button: longer texts get smaller instead of cut off.
+                        Text(stringResource(R.string.pull_window), maxLines = 1, autoSize = TextAutoSize.StepBased(10.sp, 14.sp, 0.5.sp))
                     }
-                    OutlinedButton(onClick = onChooseWindow) { Text(stringResource(R.string.choose_window), maxLines = 1) }
+                    OutlinedButton(onClick = onChooseWindow, contentPadding = padding) { Text(stringResource(R.string.choose_window), maxLines = 1) }
                 }
             }
             FilledTonalButton(onClick = onKeyboard, modifier = Modifier.fillMaxWidth()) {

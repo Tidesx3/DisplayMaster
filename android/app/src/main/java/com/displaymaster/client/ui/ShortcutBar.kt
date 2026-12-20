@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Input
@@ -51,6 +52,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.displaymaster.client.NativeClient
@@ -161,14 +163,25 @@ private fun ShortcutButton(
         if (icon != null) Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(24.dp))
         if (text != null) {
             Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) {
-                Text(text, color = tint, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                FittingText(text, 16.sp, tint, FontWeight.SemiBold)
             }
         }
         if (label.isNotEmpty()) {
-            Text(label, color = if (active) colors.onPrimary else colors.onSurfaceVariant, fontSize = 10.sp, maxLines = 1)
+            FittingText(label, 10.sp, if (active) colors.onPrimary else colors.onSurfaceVariant)
         }
     }
 }
+
+/** One line in the narrow bar: longer words ("Wiederholen", "Leertaste") get smaller instead of cut off. */
+@Composable
+private fun FittingText(text: String, size: TextUnit, color: Color, weight: FontWeight? = null) = Text(
+    text,
+    color = color,
+    fontWeight = weight,
+    letterSpacing = 0.sp,
+    maxLines = 1,
+    autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = size, stepSize = 0.5.sp),
+)
 
 /** Held while pressed; a quick tap latches it until the next tap. */
 @Composable

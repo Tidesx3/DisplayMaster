@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -201,7 +202,13 @@ private fun UsbCard(onConnect: () -> Unit) {
                 )
                 Spacer(Modifier.height(8.dp))
                 Button(onClick = onConnect) {
-                    Text(stringResource(R.string.usb_connect))
+                    // Keeps room for the arrow on narrow screens.
+                    Text(
+                        stringResource(R.string.usb_connect),
+                        Modifier.weight(1f, fill = false),
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(11.sp, 14.sp, 0.5.sp),
+                    )
                     Spacer(Modifier.size(8.dp))
                     Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp))
                 }
@@ -297,6 +304,7 @@ private fun SwitchRow(
             Text(title, style = MaterialTheme.typography.bodyLarge)
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        Spacer(Modifier.size(12.dp))
         Switch(checked = checked, onCheckedChange = onChange)
     }
 }
