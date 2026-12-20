@@ -165,3 +165,76 @@ TEST(UdpVideo, CipherRejectsTampering) {
     Key other{};
     EXPECT_FALSE(Cipher(other).open(c.seal(1, plain), out, seq));
 }
+
+TEST(UdpVideo, WaitsForFirstKeyframeWhileItsLastShardIsInFlight) {
+    FrameAssembler a;
+    const auto key = make_frame(0, kShardSize + 1, 1);
+    const auto packets = packetize(key, 20);
+    a.add(packets[0], 1);
+    a.add(packetize(make_frame(1, 20, 2), 20)[0], 2);
+    proto::VideoFrame out;
+    EXPECT_FALSE(a.pop(out, 3));
+    a.add(packets[1], 4);
+    ASSERT_TRUE(a.pop(out, 4));
+    EXPECT_EQ(out.data, key.data);
+    ASSERT_TRUE(a.pop(out, 4));
+    EXPECT_EQ(out.frame_id, 1u);
+    EXPECT_EQ(a.take_lost(), 0u);
+}
+
+TEST(UdpVideo, IncompleteFirstFrameExpiresEvenWithAZeroClockOrigin) {
+    FrameAssembler a;
+    a.add(packetize(make_frame(7, kShardSize + 1, 1), 20)[0], 0);
+    a.add(packetize(make_frame(8, 20, 2), 20)[0], 0);
+    proto::VideoFrame out;
+    EXPECT_FALSE(a.pop(out, 0));
+    EXPECT_FALSE(a.pop(out, FrameAssembler::kReorderWaitUs - 1));
+    ASSERT_TRUE(a.pop(out, FrameAssembler::kReorderWaitUs));
+    EXPECT_EQ(out.frame_id, 8u);
+    uint32_t first, last;
+    EXPECT_EQ(a.take_lost(first, last), 1u);
+    EXPECT_EQ(first, 7u);
+    EXPECT_EQ(last, 7u);
+}
+
+TEST(UdpVideo, LastShardAtCapacityDoesNotEvictItsOwnFrame) {
+    FrameAssembler a;
+    const auto key = make_frame(0, kShardSize + 1, 1);
+    const auto packets = packetize(key, 20);
+    a.add(packets[0], 1);
+    for (uint32_t i = 1; i < 128; ++i) a.add(packetize(make_frame(i, 1, i), 20)[0], 2);
+    a.add(packets[1], 3);
+    proto::VideoFrame out;
+    ASSERT_TRUE(a.pop(out, 3));
+    EXPECT_EQ(out.frame_id, 0u);
+    EXPECT_EQ(out.data.size(), key.data.size());
+}
+
+TEST(UdpVideo, KeepsNewestFramesAcrossIdWrap) {
+    FrameAssembler a;
+    for (uint32_t i = 0; i < 129; ++i)
+        a.add(packetize(make_frame(UINT32_MAX - 1 + i, 1, i), 20)[0], 1);
+    proto::VideoFrame out;
+    for (uint32_t i = 0; i < 128; ++i) {
+        ASSERT_TRUE(a.pop(out, 1));
+        ASSERT_EQ(out.frame_id, UINT32_MAX + i);
+    }
+    EXPECT_FALSE(a.pop(out, 1));
+}
+
+TEST(UdpVideo, SkipsLongGapAcrossWrapWithoutSkippingReadyFrames) {
+    FrameAssembler a;
+    proto::VideoFrame out;
+    a.add(packetize(make_frame(UINT32_MAX - 1, 1, 1), 20)[0], 0);
+    ASSERT_TRUE(a.pop(out, 0));
+    a.add(packetize(make_frame(10001, 1, 2), 20)[0], 2);
+    a.add(packetize(make_frame(10000, 1, 3), 20)[0], 3);
+    ASSERT_TRUE(a.pop(out, 2 + FrameAssembler::kReorderWaitUs));
+    EXPECT_EQ(out.frame_id, 10000u);
+    uint32_t first, last;
+    EXPECT_EQ(a.take_lost(first, last), 10001u);
+    EXPECT_EQ(first, UINT32_MAX);
+    EXPECT_EQ(last, 9999u);
+    ASSERT_TRUE(a.pop(out, 3 + FrameAssembler::kReorderWaitUs));
+    EXPECT_EQ(out.frame_id, 10001u);
+}
