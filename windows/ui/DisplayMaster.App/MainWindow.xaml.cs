@@ -1,3 +1,4 @@
+using DisplayMaster.Services;
 using DisplayMaster.Views;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -35,6 +36,8 @@ public sealed partial class MainWindow : Window
 
         Nav.Loaded += (_, _) =>
         {
+            // Windows' own word for "Settings" differs from the page's in some languages (Russian).
+            if (Nav.SettingsItem is NavigationViewItem settings) settings.Content = Loc.S("SettingsPage_1/Text");
             if (ContentFrame.Content is SettingsPage) Nav.SelectedItem = Nav.SettingsItem;
         };
         Guide.PropertyChanged += (_, e) =>
