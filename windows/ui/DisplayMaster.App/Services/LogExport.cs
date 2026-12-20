@@ -64,7 +64,7 @@ public static class LogExport
 
     private static IEnumerable<string> SystemInfo()
     {
-        yield return $"DisplayMaster {UpdateService.CurrentVersion.ToString(3)}, exported {DateTime.Now:yyyy-MM-dd HH:mm:ss zzz}";
+        yield return $"DisplayMaster {UpdateService.CurrentVersion}, exported {DateTime.Now:yyyy-MM-dd HH:mm:ss zzz}";
         using (var nt = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion"))
             yield return $"Windows {nt?.GetValue("DisplayVersion")} build {nt?.GetValue("CurrentBuild")}.{nt?.GetValue("UBR")}";
         using (var bios = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS"))

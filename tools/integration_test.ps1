@@ -240,8 +240,9 @@ try {
         if ((Send-Engine '{"cmd":"status"}').app_install_error) { throw 'the error is still there' }
     }
     # Like Android, the engine goes by the build number, not the name: before 0.7.1 they were like 700.
-    $v = [version] $version
-    $build = $v.Major * 1000000 + $v.Minor * 10000 + $v.Build * 100
+    if ($version -notmatch '^(\d+)\.(\d+)\.(\d+)(?:-test(\d+))?$') { throw "unexpected version $version" }
+    $build = [int] $Matches[1] * 1000000 + [int] $Matches[2] * 10000 + [int] $Matches[3] * 100
+    if ($Matches[4]) { $build += [int] $Matches[4] - 100 }
     foreach ($phone in @{ Name = '99.0.5'; Build = 705; Replaced = $true }, @{ Name = $version; Build = 701; Replaced = $true },
                        @{ Name = $version; Build = $build; Replaced = $false }, @{ Name = '99.0.5'; Build = 99000500; Replaced = $false }) {
         Check "USB: app $($phone.Name) with build number $($phone.Build) $(if ($phone.Replaced) { 'is replaced' } else { 'stays' })" {

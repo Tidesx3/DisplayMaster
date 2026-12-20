@@ -126,6 +126,10 @@ public partial class App : Application
         Services.HostClient.LaunchEngine = false;
         // Texts must resolve (x:Uid and Loc share the app's .pri); a missing one shows its key.
         if (Loc.S("Tray_Quit") == "Tray_Quit") Environment.Exit(3);
+        // Updates depend on this order, and a test build must never miss the release after it.
+        var order = new[] { "0.7.1", "0.7.2-test1", "0.7.2-test2", "0.7.2-test10+abc", "v0.7.2", "0.7.10", "0.8.0-test1", "0.8.0" }
+            .Select(Services.ProductVersion.Parse).ToArray();
+        if (order.Zip(order.Skip(1)).Any(p => p.First is null || p.First.CompareTo(p.Second) >= 0)) Environment.Exit(4);
         var dispatcher = DispatcherQueue.GetForCurrentThread();
         ViewModel = new MainViewModel(dispatcher);
         _window = new MainWindow();
