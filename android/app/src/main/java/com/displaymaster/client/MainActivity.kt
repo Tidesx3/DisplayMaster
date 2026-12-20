@@ -55,6 +55,7 @@ class MainActivity : ComponentActivity() {
                 val nearby by vm.discovery.pcs.collectAsStateWithLifecycle()
                 val windowSheet by vm.windowSheet.collectAsStateWithLifecycle()
                 val moveNotice by vm.moveNotice.collectAsStateWithLifecycle()
+                val update by vm.updater.state.collectAsStateWithLifecycle()
                 val windowActions = remember {
                     WindowActions(vm::pullWindow, vm::sendWindowBack, vm::openWindows, vm::closeWindows, vm::clearMoveNotice)
                 }
@@ -83,6 +84,8 @@ class MainActivity : ComponentActivity() {
                         recents = recents,
                         nearby = nearby,
                         hasPen = hasPen,
+                        update = update,
+                        onUpdate = { vm.updater.update(this) },
                         onConnectUsb = { connect("127.0.0.1", Proto.DEFAULT_PORT, Proto.TRANSPORT_USB_ADB) },
                         onConnectWifi = { connectTyped(it) },
                         onConnectNearby = { pc -> connect(pc.address, pc.port, Proto.TRANSPORT_WIFI) },

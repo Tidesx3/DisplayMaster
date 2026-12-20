@@ -248,7 +248,7 @@ TEST(Protocol, HelloTrailingFieldsAreOptional) {
     EXPECT_EQ(got->udp_port, 50123);
 
     // An app from before these fields ends right after the settings.
-    const auto old = std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 3);
+    const auto old = std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 5);
     got = decode<Hello>(old);
     ASSERT_TRUE(got);
     EXPECT_EQ(got->flags, 0);
@@ -269,30 +269,57 @@ TEST(Protocol, VideoTransportRoundtrip) {
     EXPECT_EQ(got->fec_percent, 35);
 }
 
-TEST(Protocol, ClientStatsUdpFieldsAreOptional) {
-    ClientStats s{60, 1, 4000, 1000, 2, 17};
+TEST(Protocol, HelloAppVersionIsOptional) {
+    Hello h;
+    h.device_name = "Tab";
+    h.udp_port = 5000;
+    h.app_version = "1.2.3";
+    const auto frame = encode(h);
+    const auto payload = std::span<const uint8_t>(frame).subspan(kHeaderSize);
+    auto got = decode<Hello>(payload);
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->app_version, "1.2.3");
+    got = decode<Hello>(payload.first(payload.size() - 7));  // app 0.7.0 ends with the UDP port
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->udp_port, 5000);
+    EXPECT_TRUE(got->app_version.empty());
+}
+
+TEST(Protocol, ClientStatsTrailingFieldsAreOptional) {
+    ClientStats s{60, 1, 4000, 1000, 2, 17, 3};
     auto frame = encode(s);
     auto got = decode<ClientStats>(std::span<const uint8_t>(frame).subspan(kHeaderSize));
     ASSERT_TRUE(got);
     EXPECT_EQ(got->udp_lost_frames, 2u);
     EXPECT_EQ(got->udp_recovered_shards, 17u);
+    EXPECT_EQ(got->decoder_restarts, 3u);
+    got = decode<ClientStats>(std::span<const uint8_t>(frame).subspan(kHeaderSize, 24));  // app 0.7.0
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->udp_recovered_shards, 17u);
+    EXPECT_EQ(got->decoder_restarts, 0u);
     got = decode<ClientStats>(std::span<const uint8_t>(frame).subspan(kHeaderSize, 16));
     ASSERT_TRUE(got);
     EXPECT_EQ(got->frames_decoded, 60u);
     EXPECT_EQ(got->udp_lost_frames, 0u);
 }
 
-TEST(Protocol, WelcomeFeaturesAreOptional) {
+TEST(Protocol, WelcomeTrailingFieldsAreOptional) {
     Welcome w;
     w.accepted = true;
     w.host_name = "Desk";
     w.features = kFeatureWindows;
-    auto frame = encode(w);
-    auto got = decode<Welcome>(std::span<const uint8_t>(frame).subspan(kHeaderSize));
+    w.app_version = "1.2.3";
+    const auto frame = encode(w);
+    const auto payload = std::span<const uint8_t>(frame).subspan(kHeaderSize);
+    auto got = decode<Welcome>(payload);
     ASSERT_TRUE(got);
     EXPECT_EQ(got->features, kFeatureWindows);
-    // An engine from before the field.
-    got = decode<Welcome>(std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 4));
+    EXPECT_EQ(got->app_version, "1.2.3");
+    got = decode<Welcome>(payload.first(payload.size() - 7));  // engine 0.7.0 ends with the features
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->features, kFeatureWindows);
+    EXPECT_TRUE(got->app_version.empty());
+    got = decode<Welcome>(payload.first(payload.size() - 11));  // from before the features
     ASSERT_TRUE(got);
     EXPECT_EQ(got->features, 0u);
     EXPECT_EQ(got->host_name, "Desk");

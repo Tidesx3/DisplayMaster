@@ -27,7 +27,7 @@ InputInjector::InputInjector() {
     pen_dev_ = CreateSyntheticPointerDevice(PT_PEN, 1, POINTER_FEEDBACK_DEFAULT);
     touch_dev_ = CreateSyntheticPointerDevice(PT_TOUCH, kMaxContacts, POINTER_FEEDBACK_DEFAULT);
     if (!pen_dev_ || !touch_dev_)
-        DM_LOGE("CreateSyntheticPointerDevice failed (%lu) - pen/touch input unavailable", GetLastError());
+        DM_LOGE("Pen and touch won't work: CreateSyntheticPointerDevice %s", win_error(GetLastError()).c_str());
     keepalive_ = std::thread([this] { keepalive_loop(); });
 }
 

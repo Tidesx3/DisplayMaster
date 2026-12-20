@@ -8,7 +8,8 @@ $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 $hostExe = "$root\build\windows-x64\windows\host\$Config\DisplayMasterHost.exe"
 $client = "$root\build\windows-x64\$Config\dm_testclient.exe"
-foreach ($f in $hostExe, $client) { if (-not (Test-Path $f)) { throw "Build first: $f missing" } }
+$fakeAdb = "$root\build\windows-x64\$Config\dm_fakeadb.exe"
+foreach ($f in $hostExe, $client, $fakeAdb) { if (-not (Test-Path $f)) { throw "Build first: $f missing" } }
 
 $failed = 0
 function Check($name, [scriptblock] $test) {
@@ -34,6 +35,14 @@ function Stop-Engine($process) {
         $script:failed++
         Write-Host "FAILED: engine $($process.Id) still running 15 s after it was stopped" -ForegroundColor Red
     }
+}
+
+# The engine hands out the Android app from this file. A stand-in is enough for these tests.
+$apk = Join-Path (Split-Path $hostExe) 'android\DisplayMaster.apk'
+$madeApk = -not (Test-Path $apk)
+if ($madeApk) {
+    New-Item -ItemType Directory -Force (Split-Path $apk) | Out-Null
+    [IO.File]::WriteAllBytes($apk, [byte[]]::new(300000))
 }
 
 # ---------------------------------------------------------------- USB-style (plain) connections
@@ -71,6 +80,14 @@ try {
         Write-Host "first: $($firstOut.TrimEnd())"
         if ($r.Code) { throw 'the new connection failed' }
         if ($firstOut -notmatch 'Connected again from this device') { throw 'the older session was not ended' }
+    }
+    Check 'the log says why each session ended' {
+        Start-Sleep -Seconds 1
+        $ended = @(Select-String -Path $log -Pattern 'Session \d+ \(.*\) ended' | ForEach-Object Line)
+        $ended | ForEach-Object { Write-Host $_ }
+        if (@($ended -match 'ended after .*: test finished$').Count -lt 4) { throw "the device's reason is missing" }
+        if (@($ended -match 'ended after .*: Connected again from this device$').Count -ne 1) { throw "the PC's reason is missing" }
+        if ($ended -match 'ended[^:]*:?\s*$') { throw 'a session ended without a reason' }
     }
 } finally {
     Stop-Engine $engine
@@ -155,6 +172,96 @@ try {
     Stop-Engine $engine
 }
 
+# ---------------------------------------------------------------- the app over USB (a stand-in for adb)
+$fake = Join-Path $env:TEMP 'dm-integration-adb'
+Remove-Item $fake -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory $fake | Out-Null
+$tools = Join-Path (Split-Path $hostExe) 'platform-tools'
+if (Test-Path $tools) { throw "$tools exists - remove it, the test needs its own adb there" }
+New-Item -ItemType Directory $tools | Out-Null
+Copy-Item $fakeAdb (Join-Path $tools 'adb.exe')
+$version = (Select-String -Path "$root\build\windows-x64\CMakeCache.txt" -Pattern '^DM_VERSION:\w+=(.+)$').Matches[0].Groups[1].Value
+function Set-Phone($name, [string[]] $text) { [IO.File]::WriteAllLines("$fake\$name", [string[]] $text) }
+function Get-Calls($what) { @(Get-Content "$fake\calls.log" -ErrorAction SilentlyContinue | Where-Object { $_ -match $what }).Count }
+function Wait-For($what, [int] $seconds, [scriptblock] $done) {
+    $until = (Get-Date).AddSeconds($seconds)
+    while (-not (& $done)) { if ((Get-Date) -gt $until) { throw "waited $seconds s for: $what" }; Start-Sleep -Milliseconds 200 }
+}
+function Send-Engine([string] $request) {
+    $pipe = [IO.Pipes.NamedPipeClientStream]::new('.', 'DisplayMaster.Control.Test', [IO.Pipes.PipeDirection]::InOut)
+    try {
+        $pipe.Connect(3000)
+        $pipe.ReadMode = [IO.Pipes.PipeTransmissionMode]::Message
+        $bytes = [Text.Encoding]::UTF8.GetBytes($request)
+        $pipe.Write($bytes, 0, $bytes.Length)
+        $buffer = [byte[]]::new(65536)
+        return [Text.Encoding]::UTF8.GetString($buffer, 0, $pipe.Read($buffer, 0, $buffer.Length)) | ConvertFrom-Json
+    } finally { $pipe.Dispose() }
+}
+$ulog = Join-Path $env:TEMP 'dm-integration-usb.log'
+Remove-Item $ulog -ErrorAction SilentlyContinue
+$env:DM_FAKEADB = $fake
+Set-Phone 'boot.txt' ''  # still starting
+Set-Phone 'version.txt' '0.0.1'
+Set-Phone 'becomes.txt' $version
+Set-Phone 'install.txt' "cmd: Can't find service: package"
+$engine = Start-Process $hostExe -ArgumentList "--port $SecurePort --no-input --test-mode --log `"$ulog`"" -PassThru -WindowStyle Hidden
+try {
+    Check 'USB: waits until the device has started, then updates the app, also at the second try' {
+        Wait-For 'the engine to look at the device' 10 { (Get-Calls 'boot_completed') -ge 2 }
+        if (Get-Calls ' install ') { throw 'installed while the device was starting' }
+        Set-Phone 'boot.txt' '1'
+        Wait-For 'the app to be updated and started' 20 { (Get-Calls ' install ') -eq 2 -and (Get-Calls 'am start') -eq 1 }
+        Wait-For 'the device to be ready' 5 { (Send-Engine '{"cmd":"status"}').host.adb_ready -contains 'FAKE0001' }
+        if ((Send-Engine '{"cmd":"status"}').app_install_error) { throw 'an error although it worked' }
+    }
+    Check 'USB: an install the device blocks is reported, and not tried over and over' {
+        Send-Engine '{"cmd":"set_adb_auto_install","enabled":false}' | Out-Null
+        Set-Phone 'version.txt' '0.0.1'
+        Set-Phone 'install.txt' 'Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]'
+        $before = Get-Calls ' install '
+        Start-Sleep -Seconds 3
+        if ((Get-Calls ' install ') -ne $before) { throw 'installed although switched off' }
+        Send-Engine '{"cmd":"set_adb_auto_install","enabled":true}' | Out-Null  # also for a device that's already plugged in
+        Wait-For 'the error' 10 { (Send-Engine '{"cmd":"status"}').app_install_error }
+        $e = (Send-Engine '{"cmd":"status"}').app_install_error
+        Write-Host "$($e.device): $($e.code), $($e.detail)"
+        if ($e.code -ne 'blocked' -or $e.device -ne 'Test phone') { throw 'wrong code or device' }
+        if ($e.detail -match 'FAKE0001|[A-Z]:\\') { throw 'the detail names the device or a folder' }
+        Start-Sleep -Seconds 7
+        if ((Get-Calls ' install ') -ne $before + 1) { throw 'tried again' }
+    }
+    Check 'USB: the error goes away once the app is installed' {
+        Send-Engine '{"cmd":"set_adb_auto_install","enabled":false}' | Out-Null
+        Start-Sleep -Seconds 3
+        $starts = Get-Calls 'am start'
+        Send-Engine '{"cmd":"set_adb_auto_install","enabled":true}' | Out-Null
+        Wait-For 'the app to be updated and started' 10 { (Get-Calls 'am start') -gt $starts }
+        if ((Send-Engine '{"cmd":"status"}').app_install_error) { throw 'the error is still there' }
+    }
+    # Like Android, the engine goes by the build number, not the name: before 0.7.1 they were like 700.
+    $v = [version] $version
+    $build = $v.Major * 1000000 + $v.Minor * 10000 + $v.Build * 100
+    foreach ($phone in @{ Name = '99.0.5'; Build = 705; Replaced = $true }, @{ Name = $version; Build = 701; Replaced = $true },
+                       @{ Name = $version; Build = $build; Replaced = $false }, @{ Name = '99.0.5'; Build = 99000500; Replaced = $false }) {
+        Check "USB: app $($phone.Name) with build number $($phone.Build) $(if ($phone.Replaced) { 'is replaced' } else { 'stays' })" {
+            Send-Engine '{"cmd":"set_adb_auto_install","enabled":false}' | Out-Null
+            Start-Sleep -Seconds 3
+            Set-Phone 'version.txt' $phone.Name
+            Set-Phone 'build.txt' $phone.Build
+            $looks = Get-Calls 'dumpsys package'; $installs = Get-Calls ' install '
+            Send-Engine '{"cmd":"set_adb_auto_install","enabled":true}' | Out-Null
+            Wait-For 'the engine to look at the app' 10 { (Get-Calls 'dumpsys package') -gt $looks }
+            if ($phone.Replaced) { Wait-For 'the app to be replaced' 10 { (Get-Calls ' install ') -eq $installs + 1 } }
+            else { Start-Sleep -Seconds 3; if ((Get-Calls ' install ') -ne $installs) { throw 'installed over a newer app' } }
+        }
+    }
+} finally {
+    Stop-Engine $engine
+    Remove-Item Env:DM_FAKEADB
+    Remove-Item $tools, $fake -Recurse -Force
+}
+
 # ---------------------------------------------------------------- encrypted Wi-Fi (test mode)
 $data = Join-Path $env:TEMP 'DisplayMaster-test'
 Remove-Item $data -Recurse -Force -ErrorAction SilentlyContinue
@@ -200,6 +307,20 @@ try {
         $r = Run-Client "--port $SecurePort --clients 1 --seconds 5 --secure --key $key --udp --udp-blocked"
         if ($r.Code) { throw 'client failed' }
     }
+    Check 'Wi-Fi: an outdated app hears about the PC''s version and can download it' {
+        $old = Run-Client "--port $SecurePort --clients 1 --seconds 1 --secure --key $key --app-version 0.0.1"
+        $new = Run-Client "--port $SecurePort --clients 1 --seconds 1 --secure --key $key --app-version 0.0.1 --offers-updates"
+        if ($old.Code -or $new.Code) { throw 'client failed' }
+        if ($new.Output -notmatch 'the PC has app version \d+\.\d+') { throw 'the PC did not name its app version' }
+        if (-not (Select-String -Path $slog -Pattern 'older than this PC.*update it with the QR code' -Quiet)) { throw 'no hint for an app that does not offer updates' }
+        if (-not (Select-String -Path $slog -Pattern 'older than this PC.*it offers the update' -Quiet)) { throw 'the log does not say that the app offers the update' }
+        $web = [Net.WebClient]::new()
+        $got = $web.DownloadData("http://127.0.0.1:$SecurePort/DisplayMaster.apk").Length
+        if ($got -ne (Get-Item $apk).Length) { throw "downloaded $got bytes" }
+        $name = $web.ResponseHeaders['Content-Disposition']
+        if ($name -notmatch 'DisplayMaster-\d+\.\d+.*\.apk') { throw "no version in the file name: $name" }
+        Write-Host "downloaded $got bytes, $name"
+    }
     Check 'Wi-Fi: app without encryption is told to update' {
         $r = Run-Client "--port $SecurePort --clients 1 --seconds 2"
         if (-not $r.Code) { throw 'plain connection was accepted' }
@@ -208,6 +329,7 @@ try {
 } finally {
     Stop-Engine $engine
     Remove-Item $data -Recurse -Force -ErrorAction SilentlyContinue
+    if ($madeApk) { Remove-Item $apk }
 }
 
 if ($failed) { Write-Host "`n$failed case(s) failed - engine logs: $log, $slog" -ForegroundColor Red; exit 1 }

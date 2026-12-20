@@ -9,7 +9,8 @@ namespace DisplayMaster.Services;
 // Mirrors Host::status_json() in windows/host/src/session/host.cpp.
 public sealed record StatusResponse(
     bool Ok, string? Version, HostInfo? Host, List<SessionInfo>? Sessions,
-    List<PendingDevice>? Pending, List<TrustedDevice>? Trusted, VideoError? VideoError = null);
+    List<PendingDevice>? Pending, List<TrustedDevice>? Trusted, VideoError? VideoError = null,
+    AppInstallError? AppInstallError = null);
 
 /// <summary>
 /// Video couldn't start on a device because the PC has no usable encoder (cleared once a device
@@ -17,6 +18,12 @@ public sealed record StatusResponse(
 /// A new error gets a new <c>Id</c>.
 /// </summary>
 public sealed record VideoError(int Id, string Device, string Gpu, string Code, string Detail);
+
+/// <summary>
+/// The Android app couldn't be installed or updated over USB (cleared once it worked on that device).
+/// <c>Code</c>: "blocked", "no_answer", "other_key", "storage", "old_android" or "failed".
+/// </summary>
+public sealed record AppInstallError(int Id, string Device, string Code, string Detail);
 
 /// <summary>A Wi-Fi device waiting for the user to allow it. <c>Code</c>: pairing code, also shown on the device.</summary>
 public sealed record PendingDevice(int Id, string Name, string Model, string Address, string? Code = null);
@@ -40,7 +47,8 @@ public sealed record SessionInfo(
     int Id, string Name, string Model, string Transport, bool Streaming, string Mode, string Codec,
     int Width, int Height, int Fps, int BitrateKbps, string Encoder, string Gpu, string Monitor, bool Pen,
     double SentFps, double Mbps, double EncodeMs, double DecodeMs, int Dropped, MonitorRect Rect,
-    bool Udp = false, int UdpLostFrames = 0, string Position = "right");
+    bool Udp = false, int UdpLostFrames = 0, string Position = "right",
+    string AppVersion = "", bool AppOutdated = false);
 
 /// <summary>
 /// Talks to DisplayMasterHost.exe over \\.\pipe\DisplayMaster.Control (one JSON request,
@@ -101,12 +109,12 @@ public sealed class HostClient : IDisposable
     public Task SetPositionAsync(int sessionId, string position) =>
         RequestAsync($"{{\"cmd\":\"set_position\",\"id\":{sessionId},\"position\":\"{position}\"}}");
 
-    public Task SetStreamAsync(int bitrateKbps, int maxFps, double scale, string codec) =>
-        RequestAsync(FormattableString.Invariant(
+    public Task<bool> SetStreamAsync(int bitrateKbps, int maxFps, double scale, string codec) =>
+        SendAsync(FormattableString.Invariant(
             $"{{\"cmd\":\"set_stream\",\"bitrate_kbps\":{bitrateKbps},\"max_fps\":{maxFps},\"scale\":{scale:0.###},\"codec\":\"{codec}\"}}"));
 
-    public Task SetPenAsync(double min, double max, double gamma) =>
-        RequestAsync(string.Create(System.Globalization.CultureInfo.InvariantCulture,
+    public Task<bool> SetPenAsync(double min, double max, double gamma) =>
+        SendAsync(string.Create(System.Globalization.CultureInfo.InvariantCulture,
             $"{{\"cmd\":\"set_pen\",\"min\":{min:0.###},\"max\":{max:0.###},\"gamma\":{gamma:0.###}}}"));
 
     /// <summary>False if the engine didn't get the request (not running, still starting).</summary>
@@ -209,7 +217,11 @@ public sealed class HostClient : IDisposable
         if (Process.GetProcessesByName("DisplayMasterHost").Length > 0) return;
         if (HostExecutable.RunTask()) return;  // installed: elevated, no UAC prompt
         var exe = HostExecutable.Find();
-        if (exe is null) return;
+        if (exe is null)
+        {
+            AppLog.Handled("Engine launch", new FileNotFoundException("DisplayMasterHost.exe is missing"));
+            return;
+        }
         try
         {
             Process.Start(new ProcessStartInfo(exe)
@@ -221,7 +233,7 @@ public sealed class HostClient : IDisposable
         }
         catch (Exception e)
         {
-            Debug.WriteLine($"Host launch failed: {e.Message}");
+            AppLog.Handled("Engine launch", e);
         }
     }
 

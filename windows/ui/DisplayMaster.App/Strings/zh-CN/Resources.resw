@@ -32,10 +32,10 @@
     <value>设备</value>
   </data>
   <data name="DevicesPage_2.Title" xml:space="preserve">
-    <value>DisplayMaster 引擎未运行</value>
+    <value>DisplayMaster 尚未就绪</value>
   </data>
   <data name="DevicesPage_2.Message" xml:space="preserve">
-    <value>正在启动…如果问题仍然存在，请重新安装 DisplayMaster。</value>
+    <value>负责向设备发送画面的部分没有运行。DisplayMaster 正在启动它，需要几秒钟。</value>
   </data>
   <data name="DevicesPage_3.Title" xml:space="preserve">
     <value>在你的设备上允许 USB 调试</value>
@@ -458,7 +458,7 @@
     <value>此更新需要管理员权限。</value>
   </data>
   <data name="Update_Failed" xml:space="preserve">
-    <value>更新失败：{0}</value>
+    <value>更新未成功：{0} 请几分钟后重试。如果仍然失败，请点击“更新内容”，在那里下载安装程序。</value>
   </data>
   <data name="SettingsPage_23.Text" xml:space="preserve">
     <value>将窗口发送到你的设备</value>
@@ -483,12 +483,12 @@
     <comment>{0}：设备名称</comment>
   </data>
   <data name="VideoError_NoEncoder" xml:space="preserve">
-    <value>{0} 和 Windows 都无法编码视频。如果使用的是 Windows N 版本，请安装媒体功能包（设置 › 应用 › 可选功能）。详情：{1}</value>
-    <comment>{0}：显卡名称；{1}：英文技术详情</comment>
+    <value>{0} 和 Windows 都无法为设备生成视频。</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_DriverTooOld" xml:space="preserve">
-    <value>用于 {0} 的 NVIDIA 驱动太旧，无法编码视频。请安装 NVIDIA 驱动 471.41 或更新版本。如果这张显卡没有更新的驱动，就无法为 DisplayMaster 编码视频。详情：{1}</value>
-    <comment>{0}：显卡名称；{1}：英文技术详情</comment>
+    <value>{0} 的 NVIDIA 驱动过旧，无法为设备生成视频。</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_ThisGpu" xml:space="preserve">
     <value>这台电脑的显卡</value>
@@ -625,5 +625,110 @@
   <data name="Guide_Connected" xml:space="preserve">
     <value>{0} 已连接</value>
     <comment>{0}: device name</comment>
+  </data>
+  <data name="DevicesPage_Engine.Tips" xml:space="preserve">
+    <value>1. 等待约 10 秒，此消息会自动消失。
+2. 重启 DisplayMaster：右键点击时钟旁的图标，选择“退出”，然后重新打开。
+3. 检查杀毒软件是否阻止了 DisplayMasterHost.exe，并允许它运行。
+4. 重启电脑。如果仍然无效，请重新安装 DisplayMaster。</value>
+  </data>
+  <data name="ErrorHelp_1.Header" xml:space="preserve">
+    <value>可以尝试的方法</value>
+  </data>
+  <data name="ErrorHelp_2.Text" xml:space="preserve">
+    <value>仍然无法解决？</value>
+  </data>
+  <data name="ErrorHelp_3.Text" xml:space="preserve">
+    <value>将日志文件保存到桌面，并在浏览器中打开已填好的报告。请将该文件拖入报告中。需要 GitHub 账号。在你提交之前不会发送任何内容。</value>
+  </data>
+  <data name="ErrorHelp_4.Content" xml:space="preserve">
+    <value>在 GitHub 上报告</value>
+  </data>
+  <data name="SettingsPage_29.Content" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="Report_Working" xml:space="preserve">
+    <value>正在收集日志…</value>
+  </data>
+  <data name="Report_Done" xml:space="preserve">
+    <value>已将 {0} 保存到桌面。请将它拖到浏览器中报告的“Log file”框内。其中包含设备名称和网络地址，但不含密钥，也不含屏幕上的任何内容。</value>
+  </data>
+  <data name="Report_NoBrowser" xml:space="preserve">
+    <value>无法打开浏览器。你可以在这里报告：{0}</value>
+  </data>
+  <data name="VideoError_NoEncoderTips" xml:space="preserve">
+    <value>1. 重启电脑，然后重新连接设备。
+2. 更新显卡驱动：可从 NVIDIA、AMD 或 Intel 官网下载，或通过 Windows 更新获取。
+3. 仅限 Windows “N” 版本（见 Windows 设置 › 系统 › 系统信息）：在 Windows 设置 › 应用 › 可选功能 中安装媒体功能包。</value>
+  </data>
+  <data name="VideoError_DriverTooOldTips" xml:space="preserve">
+    <value>1. 从 nvidia.com/drivers 安装 NVIDIA 驱动 471.41 或更新版本，然后重启电脑。
+2. 这张显卡没有更新的驱动？如果是 Windows N 版本，请安装媒体功能包：Windows 设置 › 应用 › 可选功能。这样处理器就可以代为生成视频。
+3. 重新连接设备。</value>
+  </data>
+  <data name="VideoError_Details" xml:space="preserve">
+    <value>技术详情：{0}</value>
+  </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>{0} 上的应用需要更新</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>用该设备扫描“连接”页面上的二维码，从那里安装应用。你的设置会保留。之后有更新时，应用会自己提示你。</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>用该设备扫描“连接”页面上的二维码，从那里安装应用。你的设置会保留。之后有更新时，应用会自己提示你。</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>显示二维码</value>
+  </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>无法在 {0} 上安装或更新应用</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>设备阻止了安装。</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. 拔下设备再重新插上。如果设备询问此应用，请允许安装。如果 Google Play 保护机制询问，请让它扫描此应用。
+2. 小米、Redmi 和 POCO 设备：在开发者选项中打开“USB 安装”。
+3. 或者在“连接”页面打开 Wi-Fi，用设备扫描那里的二维码并安装应用。
+4. 这是工作或学校的设备吗？管理员可能不允许安装新应用。</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>没有及时在设备上确认安装。</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. 解锁设备，拔下再重新插上，并留意设备屏幕：如果设备询问此应用，请允许安装。如果 Google Play 保护机制询问，请让它扫描此应用。
+2. 或者在“连接”页面打开 Wi-Fi，用设备扫描那里的二维码并安装应用。</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>设备上的应用不是来自官方版本，因此无法更新。</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. 在设备上卸载 DisplayMaster。之后使用 Wi-Fi 时需要重新与这台电脑配对。
+2. 拔下设备再重新插上，这台电脑就会安装正确的应用。</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>设备的可用空间不足，无法安装应用。</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. 在设备上删除不需要的文件或应用。
+2. 拔下设备再重新插上。</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>此应用需要 Android 7 或更高版本。</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. 在设备的设置中查看是否有 Android 更新。
+2. 如果没有，请使用其他设备。</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>安装时出错。</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. 拔下设备再重新插上。
+2. 重启设备并解锁，然后插上。
+3. 或者在“连接”页面打开 Wi-Fi，用设备扫描那里的二维码并安装应用。</value>
   </data>
 </root>

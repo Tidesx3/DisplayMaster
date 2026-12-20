@@ -5,6 +5,7 @@
 #include <utility>
 
 #include "core/log.h"
+#include "core/version.h"
 #include "core/win.h"
 #include "session/video_pipeline.h"
 #include "transport/apk_server.h"
@@ -16,6 +17,14 @@ namespace {
 // Starts like the generic "Could not start video" Bye, which older device apps already show
 // (and don't retry); newer ones recognize the whole phrase.
 constexpr char kByeNoEncoder[] = "Could not start video: no video encoder on this PC";
+
+// Text from the device for one line of the log.
+std::string printable(std::string s) {
+    if (s.size() > 200) s.resize(200);
+    for (char& c : s)
+        if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) c = ' ';
+    return s;
+}
 }  // namespace
 
 Session::Session(uint32_t id, std::unique_ptr<Connection> conn, const HostOptions& opts, VirtualDisplayManager& vdm,
@@ -39,7 +48,13 @@ std::string Session::device_name() const {
     return hello_.device_name;
 }
 
+void Session::set_end_reason(const std::string& reason) {
+    std::lock_guard lock(mu_);
+    if (end_reason_.empty()) end_reason_ = reason;
+}
+
 void Session::kick(const std::string& reason) {
+    set_end_reason(reason);
     send(proto::Bye{reason});
     conn_->close();
 }
@@ -51,10 +66,12 @@ SessionStatus Session::status() const {
 
 void Session::start() {
     running_ = true;
+    start_us_ = summary_.start_us = now_us();
     recv_thread_ = std::thread([this] { receive_loop(); });
 }
 
 void Session::stop() {
+    set_end_reason("DisplayMaster on the PC is closing");
     running_ = false;
     conn_->close();
     // The receive thread owns (starts and joins) the video thread.
@@ -77,7 +94,7 @@ bool Session::handshake_step(const proto::RawMessage& m) {
     }
     std::vector<uint8_t> payload;
     if (m.header.type != proto::MsgType::Handshake || !handshake_->read_message(m.payload, payload)) {
-        DM_LOGW("Session %u: handshake failed", id_);
+        DM_LOGW("Session %u: the first message wasn't a DisplayMaster handshake (another program, or damaged data)", id_);
         return false;
     }
     if (!handshake_->complete()) {
@@ -110,7 +127,10 @@ void Session::receive_loop() {
     if (!usb_) begin_handshake();
     while (running_) {
         const int n = conn_->recv(buf.data(), static_cast<int>(buf.size()));
-        if (n <= 0) break;
+        if (n <= 0) {
+            set_end_reason("connection lost or app closed");
+            break;
+        }
         // A phone's browser fetching the Android app (QR code in the PC app), not a device.
         if (std::exchange(first, false) && looks_like_http(buf.data(), static_cast<size_t>(n))) {
             serve_http(*conn_, buf.data(), static_cast<size_t>(n));
@@ -124,6 +144,7 @@ void Session::receive_loop() {
                 begin_handshake();
             if (handshake_) {
                 if (!handshake_step(outer)) {
+                    set_end_reason("no secure connection");
                     running_ = false;
                     break;
                 }
@@ -132,6 +153,7 @@ void Session::receive_loop() {
             if (channel_ && (outer.header.type != proto::MsgType::Encrypted || !channel_->open(outer.payload, inner))) {
                 // Forged, corrupted or replayed: the stream can't be trusted any more.
                 DM_LOGW("Session %u: message failed authentication", id_);
+                set_end_reason("data from the device failed verification");
                 running_ = false;
                 break;
             }
@@ -140,6 +162,7 @@ void Session::receive_loop() {
                 auto hello = msg.header.type == proto::MsgType::Hello ? proto::decode<proto::Hello>(msg.payload)
                                                                       : std::nullopt;
                 if (!hello || !handle_hello(*hello)) {
+                    set_end_reason(hello ? "rejected" : "unexpected first message");
                     running_ = false;
                     break;
                 }
@@ -150,6 +173,7 @@ void Session::receive_loop() {
         }
         if (parser.error()) {
             DM_LOGW("Session %u: corrupt stream", id_);
+            set_end_reason("corrupt data from the device");
             break;
         }
     }
@@ -157,8 +181,32 @@ void Session::receive_loop() {
     if (video_thread_.joinable()) video_thread_.join();
     input_.release_all();
     if (have_monitor_) vdm_.release(id_);
-    DM_LOGI("Session %u (%s) ended", id_, hello_.device_name.c_str());
+    log_summary(now_us());
+    {
+        std::lock_guard lock(mu_);
+        const auto s = static_cast<unsigned>((now_us() - start_us_) / 1'000'000);
+        const std::string lasted = s < 60     ? strprintf("%u s", s)
+                                   : s < 3600 ? strprintf("%u min %u s", s / 60, s % 60)
+                                              : strprintf("%u h %u min", s / 3600, s / 60 % 60);
+        DM_LOGI("Session %u (%s) ended after %s: %s", id_,
+                hello_.device_name.empty() ? "unknown device" : hello_.device_name.c_str(), lasted.c_str(),
+                end_reason_.c_str());
+    }
     finished_ = true;
+}
+
+// What the stream did since the last summary, so a stutter can be found later. Says nothing about a
+// still screen: only changes are sent.
+void Session::log_summary(uint64_t now) {
+    const auto sent = summary_sent_.exchange(0);
+    const auto bytes = summary_bytes_.exchange(0), work_us = summary_work_us_.exchange(0);
+    const Summary s = std::exchange(summary_, Summary{.start_us = now});
+    if (!s.start_us || !sent) return;
+    const double secs = (now - s.start_us) / 1e6;
+    DM_LOGI("Session %u: last %.0f s: %u frames sent, %u shown, %u dropped by the device, %u lost on Wi-Fi (%u pieces "
+            "repaired), %.1f Mbit/s, encoding %.1f ms, decoding %.1f ms",
+            id_, secs, sent, s.shown, s.dropped, s.lost, s.rebuilt, bytes * 8 / 1e6 / secs, work_us / 1000.0 / sent,
+            s.shown ? s.decode_us / 1000.0 / s.shown : 0.0);
 }
 
 void Session::start_udp(uint16_t port) {
@@ -187,6 +235,8 @@ bool Session::handle_hello(const proto::Hello& h) {
     w.host_name = to_utf8(host);
     w.session_id = id_;
     if (opts_.windows) w.features |= proto::kFeatureWindows;
+    // Over Wi-Fi the app updates itself from this PC; over USB, adb does it (ensure_app_installed).
+    if (!usb_) w.app_version = bundled_app_version();
 
     if (h.version != proto::kVersion) {
         w.reason = "Protocol version mismatch - update the app on both devices";
@@ -227,12 +277,22 @@ bool Session::handle_hello(const proto::Hello& h) {
         settings_.mode = effective_mode(settings_.mode);
         if (opts_.placement_for) placement_ = opts_.placement_for(h.device_id);
     }
-    DM_LOGI("Session %u: \"%s\" (%s, Android API %u) %ux%u@%.0fHz via %s", id_, h.device_name.c_str(), h.model.c_str(),
-            h.sdk_int, h.geometry.width_px, h.geometry.height_px, h.geometry.refresh_mhz / 1000.0,
+    const std::string app = h.app_version.empty() ? "older than 0.7.1" : printable(h.app_version);
+    DM_LOGI("Session %u: \"%s\" (%s, Android API %u, app %s) %ux%u@%.0fHz via %s", id_, h.device_name.c_str(),
+            h.model.c_str(), h.sdk_int, app.c_str(), h.geometry.width_px, h.geometry.height_px,
+            h.geometry.refresh_mhz / 1000.0,
             usb_ ? "USB" : channel_ ? "Wi-Fi (encrypted)" : "Wi-Fi");
+    const bool older = !w.app_version.empty() && compare_versions(h.app_version, w.app_version) < 0;
+    const bool offers_updates = h.flags & proto::kHelloOffersUpdates;
+    if (older)
+        DM_LOGI("Session %u: the app on the device is older than this PC's (%s) - %s", id_, w.app_version.c_str(),
+                offers_updates ? "it offers the update to the user"
+                               : "update it with the QR code on the Connection page, or over USB");
     {
         std::lock_guard lock(status_mu_);
         status_.id = id_;
+        status_.app_version = printable(h.app_version);
+        status_.app_outdated = older && !offers_updates;
         status_.device_name = h.device_name;
         status_.model = h.model;
         status_.peer = conn_->peer();
@@ -297,6 +357,14 @@ void Session::handle(const proto::RawMessage& m) {
             if (auto s = proto::decode<proto::ClientStats>(m.payload)) {
                 DM_LOGD("Session %u: client decoded %u dropped %u avg decode %u us", id_, s->frames_decoded,
                         s->frames_dropped, s->avg_decode_us);
+                if (s->decoder_restarts)
+                    DM_LOGW("Session %u: the video decoder on the device broke - it started a new one", id_);
+                summary_.shown += s->frames_decoded;
+                summary_.dropped += s->frames_dropped;
+                summary_.lost += s->udp_lost_frames;
+                summary_.rebuilt += s->udp_recovered_shards;
+                summary_.decode_us += static_cast<uint64_t>(s->avg_decode_us) * s->frames_decoded;
+                if (const uint64_t now = now_us(); now - summary_.start_us >= kSummaryUs) log_summary(now);
                 std::lock_guard lock(status_mu_);
                 status_.client_decode_ms = s->avg_decode_us / 1000.0;
                 status_.client_dropped = s->frames_dropped;
@@ -332,7 +400,8 @@ void Session::handle(const proto::RawMessage& m) {
         case MsgType::UdpFallback:
             if (udp_active_.exchange(false)) {
                 // UDP doesn't get through (router, firewall): back to this connection.
-                DM_LOGW("Session %u: device receives no UDP video - using TCP", id_);
+                DM_LOGW("Session %u: video over UDP doesn't arrive (a firewall or the router may block it) - using TCP, "
+                        "which stutters more on weak Wi-Fi", id_);
                 send(proto::VideoTransport{});
                 force_keyframe_ = true;
                 std::lock_guard lock(status_mu_);
@@ -341,7 +410,11 @@ void Session::handle(const proto::RawMessage& m) {
             break;
         case MsgType::WindowListRequest:
         case MsgType::MoveWindow: handle_windows(m); break;
-        case MsgType::Bye: running_ = false; conn_->close(); break;
+        case MsgType::Bye:
+            if (auto b = proto::decode<proto::Bye>(m.payload)) set_end_reason(printable(b->reason));
+            running_ = false;
+            conn_->close();
+            break;
         default: break;
     }
 }
@@ -557,6 +630,7 @@ void Session::video_loop() {
                 const auto& problem = pipe.problem();
                 DM_LOGE("Session %u: no video encoder on %s - %s", id_, pipe.adapter_name().c_str(),
                         problem.detail.c_str());
+                set_end_reason("no video encoder");
                 if (opts_.on_no_encoder) opts_.on_no_encoder(device_name(), pipe.adapter_name(), pipe.adapter_luid(), problem);
                 send(proto::Bye{std::string(kByeNoEncoder) + " (" + problem.detail + ")"});
                 conn_->close();
@@ -564,6 +638,7 @@ void Session::video_loop() {
             }
             if (!ready) {
                 if (++failures > 20) {
+                    set_end_reason("video could not be started");
                     send(proto::Bye{"Could not start video on this PC - see host log"});
                     conn_->close();
                     break;
@@ -636,6 +711,9 @@ void Session::video_loop() {
                 status_.mbps = mbps;
                 status_.work_ms = work_ms;
             }
+            summary_sent_ += stats_frames;
+            summary_bytes_ += stats_bytes;
+            summary_work_us_ += stats_work_us;
             stats_start_us = now_us();
             stats_frames = 0;
             stats_bytes = stats_work_us = 0;

@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="MainWindow_1.Content" xml:space="preserve">
+    <value>Устройства</value>
+  </data>
+  <data name="MainWindow_2.Content" xml:space="preserve">
+    <value>Перо и касания</value>
+  </data>
+  <data name="MainWindow_3.Content" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="MainWindow_4.Title" xml:space="preserve">
+    <value>Доступно обновление</value>
+  </data>
+  <data name="MainWindow_5.Content" xml:space="preserve">
+    <value>Обновить сейчас</value>
+  </data>
+  <data name="MainWindow_6.Content" xml:space="preserve">
+    <value>Что нового</value>
+  </data>
+  <data name="MainWindow_7.Content" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="MainWindow_8.Content" xml:space="preserve">
+    <value>Начало работы</value>
+  </data>
+  <data name="DevicesPage_1.Text" xml:space="preserve">
+    <value>Устройства</value>
+  </data>
+  <data name="DevicesPage_2.Title" xml:space="preserve">
+    <value>DisplayMaster не готов</value>
+  </data>
+  <data name="DevicesPage_2.Message" xml:space="preserve">
+    <value>Часть программы, которая отправляет изображение на устройства, не запущена. DisplayMaster запускает её, это займёт несколько секунд.</value>
+  </data>
+  <data name="DevicesPage_3.Title" xml:space="preserve">
+    <value>Разрешите отладку по USB на устройстве</value>
+  </data>
+  <data name="DevicesPage_3.Message" xml:space="preserve">
+    <value>Разблокируйте планшет или телефон и нажмите «Разрешить» в запросе «Отладка по USB».</value>
+  </data>
+  <data name="DevicesPage_4.Title" xml:space="preserve">
+    <value>Для режима расширения нужен драйвер виртуального экрана</value>
+  </data>
+  <data name="DevicesPage_4.Message" xml:space="preserve">
+    <value>Пока он не установлен, устройства дублируют основной экран.</value>
+  </data>
+  <data name="DevicesPage_5.Content" xml:space="preserve">
+    <value>Как установить</value>
+  </data>
+  <data name="DevicesPage_6.Title" xml:space="preserve">
+    <value>Без прав администратора</value>
+  </data>
+  <data name="DevicesPage_6.Message" xml:space="preserve">
+    <value>Перо и касания не работают в программах, запущенных от имени администратора, а параметры экрана могут быть недоступны для изменения.</value>
+  </data>
+  <data name="DevicesPage_7.Content" xml:space="preserve">
+    <value>Перезапустить от имени администратора</value>
+  </data>
+  <data name="DevicesPage_8.Text" xml:space="preserve">
+    <value>Подключите планшет или телефон</value>
+  </data>
+  <data name="DevicesPage_9.Text" xml:space="preserve">
+    <value>Установите DisplayMaster на устройство Android и выберите способ подключения.</value>
+  </data>
+  <data name="DevicesPage_10.Text" xml:space="preserve">
+    <value>USB (быстрее всего)</value>
+  </data>
+  <data name="DevicesPage_11.Text" xml:space="preserve">
+    <value>1. Включите отладку по USB в параметрах разработчика.</value>
+  </data>
+  <data name="DevicesPage_12.Text" xml:space="preserve">
+    <value>2. Подключите устройство к этому ПК.</value>
+  </data>
+  <data name="DevicesPage_13.Text" xml:space="preserve">
+    <value>3. Готово: приложение само откроется и подключится.</value>
+  </data>
+  <data name="DevicesPage_14.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="DevicesPage_15.Text" xml:space="preserve">
+    <value>1. Разрешите подключения по Wi-Fi на странице «Подключение».</value>
+  </data>
+  <data name="DevicesPage_16.Text" xml:space="preserve">
+    <value>2. Введите в приложении адрес этого ПК:</value>
+  </data>
+  <data name="DevicesPage_17.Text" xml:space="preserve">
+    <value>Перо</value>
+  </data>
+  <data name="DevicesPage_18.Text" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="DevicesPage_19.Header" xml:space="preserve">
+    <value>Положение</value>
+  </data>
+  <data name="DevicesPage_20.Text" xml:space="preserve">
+    <value>кадров / с</value>
+  </data>
+  <data name="DevicesPage_21.Text" xml:space="preserve">
+    <value>Мбит / с</value>
+  </data>
+  <data name="DevicesPage_22.Text" xml:space="preserve">
+    <value>мс захват + кодирование</value>
+  </data>
+  <data name="DevicesPage_23.Text" xml:space="preserve">
+    <value>мс декодирование на устройстве</value>
+  </data>
+  <data name="PenPage_1.Text" xml:space="preserve">
+    <value>Перо и касания</value>
+  </data>
+  <data name="PenPage_2.Text" xml:space="preserve">
+    <value>Сразу действует на всех подключённых устройствах.</value>
+  </data>
+  <data name="PenPage_3.Text" xml:space="preserve">
+    <value>Нажим</value>
+  </data>
+  <data name="PenPage_4.Text" xml:space="preserve">
+    <value>Не учитывать нажим слабее</value>
+  </data>
+  <data name="PenPage_5.Text" xml:space="preserve">
+    <value>Предотвращает случайные штрихи, когда перо едва касается экрана.</value>
+  </data>
+  <data name="PenPage_6.Text" xml:space="preserve">
+    <value>Полный нажим при</value>
+  </data>
+  <data name="PenPage_7.Text" xml:space="preserve">
+    <value>Уменьшите, чтобы получать самую толстую линию без сильного нажима.</value>
+  </data>
+  <data name="PenPage_8.Text" xml:space="preserve">
+    <value>Ощущение</value>
+  </data>
+  <data name="PenPage_9.Text" xml:space="preserve">
+    <value>Мягче</value>
+  </data>
+  <data name="PenPage_10.Text" xml:space="preserve">
+    <value>Жёстче</value>
+  </data>
+  <data name="PenPage_11.Content" xml:space="preserve">
+    <value>Сбросить настройки</value>
+  </data>
+  <data name="PenPage_12.Text" xml:space="preserve">
+    <value>Слабый</value>
+  </data>
+  <data name="PenPage_13.Text" xml:space="preserve">
+    <value>Нажим пера</value>
+  </data>
+  <data name="PenPage_14.Text" xml:space="preserve">
+    <value>Сильный</value>
+  </data>
+  <data name="PenPage_15.Text" xml:space="preserve">
+    <value>Работает с</value>
+  </data>
+  <data name="PenPage_16.Text" xml:space="preserve">
+    <value>Нажим, наклон, наведение и боковая кнопка пера передаются в программы через Windows Ink: Photoshop, Krita, Clip Studio Paint, OneNote, Illustrator, Blender и другие. Боковая кнопка работает как правая кнопка мыши, а ластик на конце пера стирает в программах с такой поддержкой.</value>
+  </data>
+  <data name="PenPage_17.Text" xml:space="preserve">
+    <value>На устройстве выберите в быстрой панели (проведите от правого края), как работают пальцы: «Касание», «Мышь» или «Трекпад». Пока перо рядом с экраном, касания не учитываются, поэтому руку можно класть на экран.</value>
+  </data>
+  <data name="ConnectionPage_1.Text" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="ConnectionPage_2.Text" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="ConnectionPage_3.Text" xml:space="preserve">
+    <value>Самая низкая задержка, сеть настраивать не нужно. Подключите устройство с включённой отладкой по USB, и оно соединится автоматически.</value>
+  </data>
+  <data name="ConnectionPage_4.Text" xml:space="preserve">
+    <value>Готовы по USB: </value>
+  </data>
+  <data name="ConnectionPage_5.Message" xml:space="preserve">
+    <value>Инструменты Android platform-tools (adb) не найдены, поэтому подключения по USB выключены. Переустановите DisplayMaster или установите platform-tools.</value>
+  </data>
+  <data name="ConnectionPage_6.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="ConnectionPage_7.Text" xml:space="preserve">
+    <value>Подключайтесь без кабеля в одной сети. Лучше всего подходит Wi-Fi 5 ГГц. Включайте только в сетях, которым доверяете.</value>
+  </data>
+  <data name="ConnectionPage_8.Text" xml:space="preserve">
+    <value>Устройства поблизости находят этот ПК автоматически. Можно также ввести в приложении этот адрес:</value>
+  </data>
+  <data name="ConnectionPage_9.Text" xml:space="preserve">
+    <value>На телефоне ещё нет приложения?</value>
+  </data>
+  <data name="ConnectionPage_10.Text" xml:space="preserve">
+    <value>Отсканируйте код камерой телефона, чтобы скачать приложение с этого ПК, затем откройте файл для установки. Android может один раз попросить разрешить установку из браузера.</value>
+  </data>
+  <data name="ConnectionPage_11.Text" xml:space="preserve">
+    <value>Разрешённые устройства</value>
+  </data>
+  <data name="ConnectionPage_12.Content" xml:space="preserve">
+    <value>Забыть</value>
+  </data>
+  <data name="ConnectionPage_13.OffContent" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="ConnectionPage_13.OnContent" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="ConnectionPage_14.Text" xml:space="preserve">
+    <value>Модуль вывода изображения</value>
+  </data>
+  <data name="ConnectionPage_15.Text" xml:space="preserve">
+    <value>Драйвер виртуального экрана: </value>
+  </data>
+  <data name="ConnectionPage_16.Text" xml:space="preserve">
+    <value>Права администратора: </value>
+  </data>
+  <data name="ConnectionPage_17.Text" xml:space="preserve">
+    <value>Порт: </value>
+  </data>
+  <data name="ConnectionPage_18.Content" xml:space="preserve">
+    <value>Перезапустить от имени администратора</value>
+  </data>
+  <data name="Driver_Installed" xml:space="preserve">
+    <value>установлен</value>
+  </data>
+  <data name="Driver_NotInstalled" xml:space="preserve">
+    <value>не установлен</value>
+  </data>
+  <data name="Answer_Yes" xml:space="preserve">
+    <value>есть</value>
+  </data>
+  <data name="Answer_No" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="Usb_None" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="SettingsPage_1.Text" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="SettingsPage_2.Text" xml:space="preserve">
+    <value>Настройки изображения сразу действуют на всех устройствах.</value>
+  </data>
+  <data name="SettingsPage_3.Text" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="SettingsPage_4.Message" xml:space="preserve">
+    <value>Модуль запущен с параметрами изображения в командной строке, используются они.</value>
+  </data>
+  <data name="SettingsPage_5.Text" xml:space="preserve">
+    <value>Качество</value>
+  </data>
+  <data name="SettingsPage_6.Text" xml:space="preserve">
+    <value>Автоматически битрейт подбирается по разрешению, частоте кадров и типу подключения (по USB выше, чем по Wi-Fi).</value>
+  </data>
+  <data name="SettingsPage_7.OffContent" xml:space="preserve">
+    <value>Вручную</value>
+  </data>
+  <data name="SettingsPage_7.OnContent" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="SettingsPage_8.Text" xml:space="preserve">
+    <value>Битрейт</value>
+  </data>
+  <data name="SettingsPage_9.Text" xml:space="preserve">
+    <value>Чем выше, тем чётче изображение, особенно текст и быстрые движения. Для Wi-Fi обычно лучше всего 20-40 Мбит/с.</value>
+  </data>
+  <data name="SettingsPage_10.Text" xml:space="preserve">
+    <value>Частота кадров</value>
+  </data>
+  <data name="SettingsPage_11.Text" xml:space="preserve">
+    <value>Не больше, чем может показать экран устройства.</value>
+  </data>
+  <data name="SettingsPage_12.Text" xml:space="preserve">
+    <value>Разрешение</value>
+  </data>
+  <data name="SettingsPage_13.Text" xml:space="preserve">
+    <value>Размер расширенного экрана по сравнению с экраном устройства.</value>
+  </data>
+  <data name="SettingsPage_14.Text" xml:space="preserve">
+    <value>Формат видео</value>
+  </data>
+  <data name="SettingsPage_15.Text" xml:space="preserve">
+    <value>Используется, если его поддерживают и ПК, и устройство; иначе выбирается следующий по качеству.</value>
+  </data>
+  <data name="SettingsPage_16.Text" xml:space="preserve">
+    <value>Запускать при входе в систему</value>
+  </data>
+  <data name="SettingsPage_17.Text" xml:space="preserve">
+    <value>DisplayMaster ждёт в области уведомлений, чтобы устройства могли сразу подключиться. Выкл.: работает, только пока открыт.</value>
+  </data>
+  <data name="SettingsPage_18.Text" xml:space="preserve">
+    <value>Уведомления о подключении</value>
+  </data>
+  <data name="SettingsPage_19.Text" xml:space="preserve">
+    <value>Уведомление Windows, когда устройство подключается или отключается.</value>
+  </data>
+  <data name="SettingsPage_20.Content" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="SettingsPage_21.Content" xml:space="preserve">
+    <value>Открыть папку журналов</value>
+  </data>
+  <data name="SettingsPage_22.Content" xml:space="preserve">
+    <value>Страница проекта</value>
+  </data>
+  <data name="Notify_Connected" xml:space="preserve">
+    <value>Подключено: {0}</value>
+  </data>
+  <data name="Notify_DisconnectedText" xml:space="preserve">
+    <value>Дополнительный экран отключён, окна вернулись на место.</value>
+  </data>
+  <data name="Notify_Disconnected" xml:space="preserve">
+    <value>Отключено: {0}</value>
+  </data>
+  <data name="Tray_OneDevice" xml:space="preserve">
+    <value>DisplayMaster – подключено 1 устройство</value>
+  </data>
+  <data name="Tray_Devices" xml:space="preserve">
+    <value>DisplayMaster – подключено устройств: {0}</value>
+  </data>
+  <data name="Tray_NoDevices" xml:space="preserve">
+    <value>Нет подключённых устройств</value>
+  </data>
+  <data name="Tray_Disconnect" xml:space="preserve">
+    <value>Отключить {0}</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Открыть DisplayMaster</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Tray_Quit" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="Approve_Remember" xml:space="preserve">
+    <value>Запомнить это устройство</value>
+  </data>
+  <data name="Approve_Text" xml:space="preserve">
+    <value>{0} ({1}) хочет использовать этот ПК как экран по Wi-Fi с адреса {2}. Разрешённые устройства видят этот экран и могут управлять мышью и клавиатурой.</value>
+  </data>
+  <data name="Approve_Code" xml:space="preserve">
+    <value>Разрешайте, только если на устройстве показан тот же код:</value>
+  </data>
+  <data name="Approve_Title" xml:space="preserve">
+    <value>Разрешить это устройство?</value>
+  </data>
+  <data name="Approve_Allow" xml:space="preserve">
+    <value>Разрешить</value>
+  </data>
+  <data name="Approve_Deny" xml:space="preserve">
+    <value>Отклонить</value>
+  </data>
+  <data name="Tray_StillRunning" xml:space="preserve">
+    <value>DisplayMaster продолжает работать</value>
+  </data>
+  <data name="Tray_StillRunningText" xml:space="preserve">
+    <value>Подключённые устройства продолжают работать. Открыть DisplayMaster или выйти из него можно через значок в области уведомлений.</value>
+  </data>
+  <data name="Position_Right" xml:space="preserve">
+    <value>Справа от моих экранов</value>
+  </data>
+  <data name="Position_Left" xml:space="preserve">
+    <value>Слева от моих экранов</value>
+  </data>
+  <data name="Position_Above" xml:space="preserve">
+    <value>Над моими экранами</value>
+  </data>
+  <data name="Position_Below" xml:space="preserve">
+    <value>Под моими экранами</value>
+  </data>
+  <data name="Transport_Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Transport_WifiUdp" xml:space="preserve">
+    <value>Wi-Fi · UDP</value>
+  </data>
+  <data name="Mode_Extend" xml:space="preserve">
+    <value>Расширенный экран</value>
+  </data>
+  <data name="Mode_Mirror" xml:space="preserve">
+    <value>Дублирование экрана</value>
+  </data>
+  <data name="Mode_Tablet" xml:space="preserve">
+    <value>Графический планшет</value>
+  </data>
+  <data name="Video_Starting" xml:space="preserve">
+    <value>Запуск…</value>
+  </data>
+  <data name="Video_Encoder" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Video_EncoderCpu" xml:space="preserve">
+    <value>Кодирование на процессоре (CPU): у видеокарты нет видеокодера, подходящего для DisplayMaster, поэтому изображение ограничено примерно 1920 × 1200 при 60 Гц</value>
+  </data>
+  <data name="Devices_None" xml:space="preserve">
+    <value>Нет подключённых устройств</value>
+  </data>
+  <data name="Devices_One" xml:space="preserve">
+    <value>Подключено 1 устройство</value>
+  </data>
+  <data name="Devices_Many" xml:space="preserve">
+    <value>Подключено устройств: {0}</value>
+  </data>
+  <data name="Network_None" xml:space="preserve">
+    <value>Нет подключения к сети</value>
+  </data>
+  <data name="Feel_Linear" xml:space="preserve">
+    <value>Линейное</value>
+  </data>
+  <data name="Feel_Softer" xml:space="preserve">
+    <value>Мягче – больше чернил при лёгком касании</value>
+  </data>
+  <data name="Feel_Firmer" xml:space="preserve">
+    <value>Жёстче – для толстых линий нужен сильный нажим</value>
+  </data>
+  <data name="Fps_UpTo" xml:space="preserve">
+    <value>До {0} кадров/с</value>
+  </data>
+  <data name="Fps_30" xml:space="preserve">
+    <value>До 30 кадров/с (экономит энергию)</value>
+  </data>
+  <data name="Scale_Sharp" xml:space="preserve">
+    <value>Чёткое - полное разрешение устройства</value>
+  </data>
+  <data name="Scale_Balanced" xml:space="preserve">
+    <value>Среднее - 75 %</value>
+  </data>
+  <data name="Scale_Fast" xml:space="preserve">
+    <value>Быстрое - 50 % (слабый ПК или Wi-Fi)</value>
+  </data>
+  <data name="Codec_Auto" xml:space="preserve">
+    <value>Автоматически (рекомендуется)</value>
+  </data>
+  <data name="Codec_H264" xml:space="preserve">
+    <value>H.264 (самый совместимый)</value>
+  </data>
+  <data name="Codec_Av1" xml:space="preserve">
+    <value>AV1 (новейшие видеокарты)</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Проверка…</value>
+  </data>
+  <data name="Update_Latest" xml:space="preserve">
+    <value>У вас последняя версия.</value>
+  </data>
+  <data name="Update_Found" xml:space="preserve">
+    <value>Доступна версия {0} - см. сообщение выше.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>Не удалось связаться с GitHub. Проверьте подключение к интернету и повторите попытку.</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Доступен DisplayMaster {0} (у вас {1}).</value>
+  </data>
+  <data name="Update_NeedsAdmin" xml:space="preserve">
+    <value>Для обновления нужно разрешение администратора.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Обновить не удалось: {0} Повторите через несколько минут. Если снова не получится, нажмите «Что нового» и скачайте установщик там.</value>
+  </data>
+  <data name="SettingsPage_23.Text" xml:space="preserve">
+    <value>Отправка окон на устройство</value>
+  </data>
+  <data name="SettingsPage_24.Text" xml:space="preserve">
+    <value>Ctrl + Alt + Win + → переносит активное окно на подключённое устройство, затем на следующее, затем обратно. Устройства могут и сами забирать окна через панель быстрых клавиш.</value>
+  </data>
+  <data name="SettingsPage_25.Message" xml:space="preserve">
+    <value>Сочетание Ctrl + Alt + Win + → уже занято другой программой, поэтому оно выключено. Закройте эту программу, затем выключите и снова включите этот параметр.</value>
+  </data>
+  <data name="SettingsPage_27.Text" xml:space="preserve">
+    <value>Устанавливать приложение на USB-устройства</value>
+  </data>
+  <data name="SettingsPage_28.Text" xml:space="preserve">
+    <value>DisplayMaster поддерживает приложение Android на ваших устройствах в актуальном состоянии и устанавливает его при подключении устройства. Выключите, если хотите устанавливать и обновлять приложение сами; подключения по USB и Wi-Fi продолжат работать.</value>
+  </data>
+  <data name="SettingsPage_26.Content" xml:space="preserve">
+    <value>Экспорт журналов</value>
+  </data>
+  <data name="Export_Done" xml:space="preserve">
+    <value>Файл {0} сохранён на рабочем столе. Приложите его к сообщению об ошибке. В нём есть имена устройств и сетевые адреса, но нет ключей и ничего с вашего экрана.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Не удалось экспортировать журналы: {0}</value>
+  </data>
+  <data name="VideoError_Title" xml:space="preserve">
+    <value>Не удалось запустить видео на {0}</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="VideoError_NoEncoder" xml:space="preserve">
+    <value>Ни {0}, ни Windows не может создать видео для устройства.</value>
+    <comment>{0}: graphics card name</comment>
+  </data>
+  <data name="VideoError_DriverTooOld" xml:space="preserve">
+    <value>Драйвер NVIDIA для {0} слишком старый, чтобы создать видео для устройства.</value>
+    <comment>{0}: graphics card name</comment>
+  </data>
+  <data name="VideoError_ThisGpu" xml:space="preserve">
+    <value>видеокарта этого ПК</value>
+  </data>
+  <data name="GuideView_1.Text" xml:space="preserve">
+    <value>Добро пожаловать в DisplayMaster</value>
+  </data>
+  <data name="GuideView_2.Text" xml:space="preserve">
+    <value>Используйте планшет или телефон Android как второй экран для этого ПК. Как вы хотите его подключить?</value>
+  </data>
+  <data name="GuideView_3.Text" xml:space="preserve">
+    <value>USB-кабель</value>
+  </data>
+  <data name="GuideView_4.Text" xml:space="preserve">
+    <value>Быстрее и надёжнее всего. Приложение установится на устройство само.</value>
+  </data>
+  <data name="GuideView_5.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="GuideView_6.Text" xml:space="preserve">
+    <value>Без кабеля. Приложение скачивается по QR-коду.</value>
+  </data>
+  <data name="GuideView_7.Text" xml:space="preserve">
+    <value>Подключение по USB-кабелю</value>
+  </data>
+  <data name="GuideView_8.Text" xml:space="preserve">
+    <value>Включите на устройстве отладку по USB</value>
+  </data>
+  <data name="GuideView_9.Text" xml:space="preserve">
+    <value>Откройте «Настройки» › «О телефоне» (или «О планшете») и 7 раз нажмите «Номер сборки». На устройствах Samsung он находится в разделе «Сведения о ПО».</value>
+  </data>
+  <data name="GuideView_10.Text" xml:space="preserve">
+    <value>Затем откройте в настройках «Для разработчиков» или «Параметры разработчика» (на некоторых устройствах в разделе «Система») и включите отладку по USB.</value>
+  </data>
+  <data name="GuideView_11.Text" xml:space="preserve">
+    <value>На устройстве Samsung пункт неактивен? Сначала выключите «Автоблокировку» (Auto Blocker) в разделе «Настройки» › «Безопасность и конфиденциальность».</value>
+  </data>
+  <data name="GuideView_12.Text" xml:space="preserve">
+    <value>Подключите устройство к этому ПК</value>
+  </data>
+  <data name="GuideView_13.Text" xml:space="preserve">
+    <value>Если ничего не происходит, попробуйте другой кабель: некоторые только заряжают.</value>
+  </data>
+  <data name="GuideView_14.Text" xml:space="preserve">
+    <value>Нажмите «Разрешить» на устройстве</value>
+  </data>
+  <data name="GuideView_15.Text" xml:space="preserve">
+    <value>Устройство спросит, разрешить ли отладку по USB. После этого приложение установится и подключится само.</value>
+  </data>
+  <data name="GuideView_16.Text" xml:space="preserve">
+    <value>Подключение по Wi-Fi</value>
+  </data>
+  <data name="GuideView_17.Text" xml:space="preserve">
+    <value>Разрешите подключения по Wi-Fi на этом ПК</value>
+  </data>
+  <data name="GuideView_18.Text" xml:space="preserve">
+    <value>ПК и устройство должны быть в одной сети. Включайте только в сетях, которым доверяете.</value>
+  </data>
+  <data name="GuideView_19.OnContent" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="GuideView_19.OffContent" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="GuideView_20.Text" xml:space="preserve">
+    <value>Установите приложение на устройство</value>
+  </data>
+  <data name="GuideView_21.Text" xml:space="preserve">
+    <value>Отсканируйте QR-код камерой устройства, затем откройте скачанный файл, чтобы установить приложение. Android может один раз спросить, разрешить ли установку из браузера.</value>
+  </data>
+  <data name="GuideView_22.Text" xml:space="preserve">
+    <value>Выберите этот ПК в приложении</value>
+  </data>
+  <data name="GuideView_23.Text" xml:space="preserve">
+    <value>Он появится в разделе «В этой сети». Если нет, введите этот адрес:</value>
+  </data>
+  <data name="GuideView_24.Text" xml:space="preserve">
+    <value>На обоих экранах появится код. Если коды совпадают, нажмите «Разрешить» на ПК и «Коды совпадают» на устройстве.</value>
+  </data>
+  <data name="GuideView_25.Text" xml:space="preserve">
+    <value>Всё готово. Три полезные вещи:</value>
+  </data>
+  <data name="GuideView_26.Text" xml:space="preserve">
+    <value>Быстрая панель на устройстве</value>
+  </data>
+  <data name="GuideView_27.Text" xml:space="preserve">
+    <value>Проведите от правого края, чтобы переключиться между «Расширить» и «Дублировать», выбрать работу пальца или отключиться.</value>
+  </data>
+  <data name="GuideView_28.Text" xml:space="preserve">
+    <value>Перемещение окон</value>
+  </data>
+  <data name="GuideView_29.Text" xml:space="preserve">
+    <value>Перетащите окно на устройство, как на обычный второй монитор, или нажмите Ctrl + Alt + Win + →, чтобы отправить активное окно.</value>
+  </data>
+  <data name="GuideView_30.Text" xml:space="preserve">
+    <value>Продолжает работать в фоне</value>
+  </data>
+  <data name="GuideView_31.Text" xml:space="preserve">
+    <value>Закрытие окна не отключает устройство. Чтобы остановить DisplayMaster, щёлкните правой кнопкой его значок в области уведомлений и выберите «Выйти».</value>
+  </data>
+  <data name="GuideView_32.Content" xml:space="preserve">
+    <value>Пропустить</value>
+  </data>
+  <data name="GuideView_33.Content" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="GuideView_34.Content" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="GuideView_35.Content" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Guide_Starting" xml:space="preserve">
+    <value>Запуск DisplayMaster…</value>
+  </data>
+  <data name="Guide_Waiting" xml:space="preserve">
+    <value>Ожидание устройства…</value>
+  </data>
+  <data name="Guide_WifiOff" xml:space="preserve">
+    <value>Включите подключения по Wi-Fi, чтобы продолжить.</value>
+  </data>
+  <data name="Guide_UsbAllow" xml:space="preserve">
+    <value>Устройство найдено. Разблокируйте его и нажмите «Разрешить».</value>
+  </data>
+  <data name="Guide_UsbFound" xml:space="preserve">
+    <value>Устройство найдено. Если приложение не откроется через пару секунд, откройте его сами.</value>
+  </data>
+  <data name="Guide_Connected" xml:space="preserve">
+    <value>Подключено: {0}</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="DevicesPage_Engine.Tips" xml:space="preserve">
+    <value>1. Подождите около 10 секунд. Сообщение исчезнет само.
+2. Перезапустите DisplayMaster: щёлкните правой кнопкой его значок рядом с часами, выберите «Выйти» и откройте снова.
+3. Проверьте, не заблокировал ли антивирус файл DisplayMasterHost.exe, и разрешите его.
+4. Перезагрузите ПК. Если не поможет, установите DisplayMaster заново.</value>
+  </data>
+  <data name="ErrorHelp_1.Header" xml:space="preserve">
+    <value>Что можно попробовать</value>
+  </data>
+  <data name="ErrorHelp_2.Text" xml:space="preserve">
+    <value>Всё ещё не работает?</value>
+  </data>
+  <data name="ErrorHelp_3.Text" xml:space="preserve">
+    <value>Сохраняет файл журнала на рабочем столе и открывает в браузере заполненное сообщение. Перетащите файл в сообщение. Нужна учётная запись GitHub. Ничего не отправляется, пока вы сами не отправите сообщение.</value>
+  </data>
+  <data name="ErrorHelp_4.Content" xml:space="preserve">
+    <value>Сообщить на GitHub</value>
+  </data>
+  <data name="SettingsPage_29.Content" xml:space="preserve">
+    <value>Сообщить о проблеме</value>
+  </data>
+  <data name="Report_Working" xml:space="preserve">
+    <value>Сбор журналов…</value>
+  </data>
+  <data name="Report_Done" xml:space="preserve">
+    <value>Файл {0} сохранён на рабочем столе. Перетащите его в поле «Log file» сообщения в браузере. В нём есть имена устройств и сетевые адреса, но нет ключей и ничего с вашего экрана.</value>
+  </data>
+  <data name="Report_NoBrowser" xml:space="preserve">
+    <value>Браузер не открылся. Сообщить о проблеме можно здесь: {0}</value>
+  </data>
+  <data name="VideoError_NoEncoderTips" xml:space="preserve">
+    <value>1. Перезагрузите ПК и снова подключите устройство.
+2. Обновите драйвер видеокарты: с сайта NVIDIA, AMD или Intel либо через Центр обновления Windows.
+3. Только в выпуске Windows «N» (см. Параметры Windows › Система › О системе): установите Media Feature Pack в разделе Параметры Windows › Приложения › Дополнительные компоненты.</value>
+  </data>
+  <data name="VideoError_DriverTooOldTips" xml:space="preserve">
+    <value>1. Установите драйвер NVIDIA 471.41 или новее с nvidia.com/drivers и перезагрузите ПК.
+2. Для этой видеокарты нет более нового драйвера? В выпуске Windows N установите Media Feature Pack: Параметры Windows › Приложения › Дополнительные компоненты. Тогда видео сможет создавать процессор.
+3. Снова подключите устройство.</value>
+  </data>
+  <data name="VideoError_Details" xml:space="preserve">
+    <value>Технические сведения: {0}</value>
+  </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>Приложению на {0} нужно обновление</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>Отсканируйте устройством QR-код на странице «Подключение» и установите приложение оттуда. Ваши настройки сохранятся. После этого приложение само сообщит, когда появится обновление.</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>Отсканируйте устройством QR-код на странице «Подключение» и установите приложение оттуда. Ваши настройки сохранятся. После этого приложение само сообщит, когда появится обновление.</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>Показать QR-код</value>
+  </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>Не удалось установить или обновить приложение на {0}</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>Устройство заблокировало установку.</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. Отключите устройство и подключите снова. Если оно спросит о приложении, разрешите установку. Если спросит Google Play Защита, позвольте ей проверить приложение.
+2. На устройствах Xiaomi, Redmi и POCO включите «Установка через USB» в параметрах разработчика.
+3. Или включите Wi-Fi на странице «Подключение», отсканируйте там QR-код устройством и установите приложение оттуда.
+4. Это рабочее или школьное устройство? Возможно, администратор не разрешает новые приложения.</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>Установку не подтвердили на устройстве вовремя.</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. Разблокируйте устройство, отключите его и подключите снова. Смотрите на его экран: если оно спросит о приложении, разрешите установку. Если спросит Google Play Защита, позвольте ей проверить приложение.
+2. Или включите Wi-Fi на странице «Подключение», отсканируйте там QR-код устройством и установите приложение оттуда.</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>На устройстве стоит копия приложения не из официального выпуска, поэтому обновить её нельзя.</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. Удалите DisplayMaster на устройстве. Для Wi-Fi потом придётся снова связать его с этим ПК.
+2. Отключите устройство и подключите снова. Этот ПК установит подходящее приложение.</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>На устройстве не хватает места для приложения.</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. Удалите с устройства ненужные файлы или приложения.
+2. Отключите устройство и подключите снова.</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>Приложению нужен Android 7 или новее.</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. Проверьте в настройках устройства, нет ли обновления Android.
+2. Если нет, используйте другое устройство.</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>Во время установки что-то пошло не так.</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. Отключите устройство и подключите снова.
+2. Перезагрузите устройство, разблокируйте его и подключите.
+3. Или включите Wi-Fi на странице «Подключение», отсканируйте там QR-код устройством и установите приложение оттуда.</value>
+  </data>
+</root>

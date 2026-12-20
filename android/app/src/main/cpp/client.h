@@ -43,6 +43,8 @@ public:
     virtual void on_pairing(const std::string& code, const std::string& pc_key) = 0;
     // From the Welcome, before kConnected: what the PC offers (proto::HostFeatures).
     virtual void on_host_features(uint32_t features) = 0;
+    // Also from the Welcome: the version of this app that the PC hands out (proto::Welcome).
+    virtual void on_app_offer(const std::string& version) = 0;
     // Replies to WindowListRequest / MoveWindow.
     virtual void on_window_list(const proto::WindowList& list) = 0;
     virtual void on_move_result(const proto::MoveWindowResult& result) = 0;
@@ -78,6 +80,7 @@ private:
     void on_frame(const proto::VideoFrame& f);
     void reconfigure_decoder_locked();
     void decoder_failed_locked();
+    void say_bye_locked(int fd, const std::string& reason);  // state_mu_ held
     void send_raw(const std::vector<uint8_t>& data);
     void tick_stats();
     void request_keyframe();  // rate-limited, any thread
@@ -91,6 +94,7 @@ private:
     std::thread udp_thread_;
     std::atomic<bool> udp_on_{false};
     std::atomic<uint32_t> udp_lost_{0}, udp_recovered_{0};  // since the last stats message
+    std::atomic<uint32_t> decoder_restarts_{0};              // likewise
     std::atomic<uint64_t> video_config_us_{0};  // when the latest VideoConfig arrived
 
     ClientListener* listener_;
@@ -112,6 +116,8 @@ private:
     proto::VideoConfig config_;
     bool have_config_ = false;
     bool decoder_failed_ = false;  // reported once by run(), after cleanup
+    uint64_t decoder_restart_us_ = 0;  // when a broken decoder was last replaced (0: never)
+    static constexpr uint64_t kDecoderRestartUs = 10000000;  // breaking again within this: give up
     uint16_t sdk_int_ = 0;
 
     // Stats (receive thread only).

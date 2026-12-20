@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DisplayMaster</string>
 
     <!-- Home -->
     <string name="tagline">将此设备用作电脑的第二块屏幕</string>
@@ -38,7 +37,12 @@
     <string name="pen_detected">检测到笔：压感、倾斜、悬停和侧键均可在 Windows Ink 应用中使用。</string>
 
     <!-- Errors and dialogs -->
-    <string name="connection_lost">连接已断开</string>
+    <string name="connection_lost">与电脑的连接已断开。</string>
+    <string name="help_title">可以尝试的方法</string>
+    <string name="report_title">仍然无法解决？</string>
+    <string name="report_button">在 GitHub 上报告</string>
+    <string name="report_hint">在浏览器中打开已填好的报告。需要 GitHub 账号。在你提交之前不会发送任何内容。</string>
+    <string name="report_no_browser">未找到浏览器。你可以在这里报告：%1$s</string>
     <string name="dismiss">关闭</string>
     <string name="retry">重试</string>
     <string name="cancel">取消</string>
@@ -57,21 +61,97 @@
     <string name="reaching">正在连接 %1$s…</string>
 
     <!-- Messages from the connection (native client / PC) -->
-    <string name="err_cant_reach">无法连接 %1$s，电脑上是否正在运行 DisplayMaster？</string>
-    <string name="err_cant_resolve">找不到 %1$s</string>
-    <string name="err_pc_closed">电脑关闭了连接</string>
-    <string name="err_pc_outdated">电脑上的 DisplayMaster 版本过旧，无法支持加密 Wi-Fi：请更新电脑上的 DisplayMaster</string>
-    <string name="err_secure_failed">与电脑建立安全连接失败</string>
-    <string name="err_verification">来自电脑的数据验证失败</string>
-    <string name="err_corrupt">来自电脑的数据已损坏</string>
-    <string name="err_unexpected">收到来自电脑的意外回复</string>
-    <string name="err_decode">此设备无法解码该视频格式</string>
-    <string name="err_pairing_cancelled">配对已取消</string>
-    <string name="err_not_approved">电脑端未批准</string>
-    <string name="err_kicked">与电脑的连接已断开</string>
-    <string name="err_app_outdated">请更新此设备上的 DisplayMaster 应用，以便通过 Wi-Fi 连接</string>
-    <string name="err_version">DisplayMaster 版本不匹配：请更新两台设备上的应用</string>
-    <string name="err_no_video">电脑无法启动视频流：请查看电脑上的日志</string>
+    <string name="err_cant_reach_usb">此设备无法通过 USB 连接到电脑。</string>
+    <string name="err_cant_reach">此设备无法连接到位于 %1$s 的电脑。</string>
+    <string name="err_cant_resolve">此网络中没有名为“%1$s”的电脑。</string>
+    <string name="err_pc_closed">电脑结束了连接。</string>
+    <string name="err_pc_outdated">电脑没有按预期响应，电脑上的 DisplayMaster 可能版本过旧。</string>
+    <string name="err_secure_failed">未能与电脑建立安全连接。</string>
+    <string name="err_bad_data">应用无法读取来自电脑的数据，因此断开了连接。</string>
+    <string name="err_decode">此设备无法播放来自电脑的视频。</string>
+    <string name="err_pairing_cancelled">配对已取消。</string>
+    <string name="err_not_approved">电脑没有允许此设备。</string>
+    <string name="err_kicked">此设备已在电脑上被断开。</string>
+    <string name="err_app_outdated">此应用的版本对电脑上的 DisplayMaster 来说过旧。</string>
+    <string name="err_version">此应用与电脑上的 DisplayMaster 版本不同，无法一起使用。</string>
+    <string name="err_no_video">电脑无法启动视频。</string>
+    <string name="err_no_encoder">电脑无法为此设备生成视频。</string>
+    <string name="err_unknown">出了点问题。</string>
+
+    <!-- What to try, shown as a numbered list under the error -->
+    <string-array name="tips_connection">
+        <item>请确认电脑已开机且未休眠，并且 DisplayMaster 已打开，然后点按“重试”。</item>
+        <item>使用 Wi-Fi 时：靠近路由器，或改用 USB 数据线。</item>
+        <item>使用 USB 时：拔下数据线后重新插入。</item>
+        <item>重启电脑上的 DisplayMaster：右键点击时钟旁的图标，选择“退出”，然后重新打开。</item>
+    </string-array>
+    <string-array name="tips_usb">
+        <item>在电脑上打开 DisplayMaster 并保持运行。</item>
+        <item>拔下数据线后重新插入。有些数据线只能充电，也可以换一根试试。</item>
+        <item>解锁此设备。如果询问“允许 USB 调试吗？”，请点按“允许”。</item>
+        <item>必须开启 USB 调试。可在此设备设置的“开发者选项”中找到。</item>
+    </string-array>
+    <string-array name="tips_wifi">
+        <item>在电脑上打开 DisplayMaster，在“连接”页面开启 Wi-Fi。</item>
+        <item>让两台设备连接到同一个 Wi-Fi。访客网络通常会隔离设备。</item>
+        <item>核对地址是否与电脑“连接”页面上的一致。</item>
+        <item>在电脑上将网络设为“专用”：Windows 设置 › 网络和 Internet › 当前网络的属性。</item>
+        <item>改用 USB 数据线。</item>
+    </string-array>
+    <string-array name="tips_name">
+        <item>检查拼写是否正确。</item>
+        <item>改为输入数字地址。电脑上的 DisplayMaster 会在“连接”页面显示该地址。</item>
+        <item>让两台设备连接到同一个 Wi-Fi。</item>
+    </string-array>
+    <string-array name="tips_pc_outdated">
+        <item>点按“重试”。如果电脑刚刚启动 DisplayMaster，现在应该可以连接。</item>
+        <item>在电脑上打开 DisplayMaster › 设置 › 检查更新。</item>
+        <item>重启电脑上的 DisplayMaster：右键点击时钟旁的图标，选择“退出”，然后重新打开。</item>
+    </string-array>
+    <string-array name="tips_data">
+        <item>点按“重试”。这种情况通常只会发生一次。</item>
+        <item>更新电脑上的 DisplayMaster：设置 › 检查更新。</item>
+        <item>用 USB 数据线连接此设备，DisplayMaster 也会更新此应用。</item>
+    </string-array>
+    <string-array name="tips_decode">
+        <item>关闭其他正在使用视频或相机的应用，然后点按“重试”。</item>
+        <item>在电脑上打开 DisplayMaster › 设置，将“视频格式”设为 H.264。</item>
+        <item>在同一页面选择较低的帧率。</item>
+        <item>重启此设备。</item>
+    </string-array>
+    <string-array name="tips_not_approved">
+        <item>点按“重试”，然后在一分钟内在电脑上点击“允许”。</item>
+        <item>电脑上没有出现询问？点击时钟旁的图标打开 DisplayMaster，然后点按“重试”。</item>
+    </string-array>
+    <string-array name="tips_app_outdated">
+        <item>用 USB 数据线连接此设备，电脑上的 DisplayMaster 会更新此应用。</item>
+        <item>也可以扫描电脑“连接”页面上的二维码，从那里安装应用。</item>
+    </string-array>
+    <string-array name="tips_version">
+        <item>在电脑上打开 DisplayMaster › 设置 › 检查更新。</item>
+        <item>然后重新连接。如果此应用的版本较旧，它会在这里提供更新。</item>
+    </string-array>
+    <string-array name="tips_no_encoder">
+        <item>查看电脑上的 DisplayMaster，其中会说明缺少什么。</item>
+        <item>更新电脑的显卡驱动，然后重启电脑。</item>
+        <item>如果是 Windows N，请安装媒体功能包：Windows 设置 › 应用 › 可选功能。</item>
+    </string-array>
+    <string-array name="tips_no_video">
+        <item>解锁电脑并确认屏幕已亮起，然后点按“重试”。</item>
+        <item>重启电脑上的 DisplayMaster：右键点击时钟旁的图标，选择“退出”，然后重新打开。</item>
+        <item>更新电脑的显卡驱动，然后重启电脑。</item>
+    </string-array>
+
+    <!-- New version of this app from the PC -->
+    <string name="update_available">此应用有新版本 %1$s</string>
+    <string name="update_browser">浏览器会从电脑下载它。下载后请打开文件并确认更新。</string>
+    <string name="update_button">更新</string>
+    <string name="update_later">稍后</string>
+    <string name="update_err_download">无法从电脑下载更新。</string>
+    <string-array name="tips_update_download">
+        <item>检查电脑是否已开机、DisplayMaster 是否已打开，以及两台设备是否在同一 Wi-Fi 中。然后点按“重试”。</item>
+        <item>或者用 USB 数据线将此设备连接到电脑，电脑会更新此应用。</item>
+    </string-array>
 
     <!-- Stream quick panel -->
     <string name="connected">已连接</string>
@@ -116,5 +196,4 @@
     <string name="move_not_responding">“%1$s”无响应</string>
     <string name="move_not_extended">移动窗口需要扩展模式</string>
     <string name="move_failed">无法移动窗口</string>
-    <string name="err_no_encoder">这台电脑的显卡无法编码视频。PC 上的 DisplayMaster 应用会显示具体原因。</string>
 </resources>

@@ -24,6 +24,8 @@ public sealed partial class DevicesPage : Page
         DeviceList.ItemsSource = null;
     }
 
+    private void ShowQrCode_Click(object sender, RoutedEventArgs e) => App.ShowPage("connection");
+
     private void Disconnect_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.Tag is DeviceViewModel device)

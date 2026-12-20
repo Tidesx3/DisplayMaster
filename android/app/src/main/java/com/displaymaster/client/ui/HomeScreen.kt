@@ -1,17 +1,28 @@
 package com.displaymaster.client.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
 import com.displaymaster.client.R
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,6 +35,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
@@ -31,12 +43,15 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Gesture
 import androidx.compose.material.icons.rounded.Mouse
 import androidx.compose.material.icons.rounded.OpenInFull
 import androidx.compose.material.icons.automirrored.rounded.ScreenShare
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Usb
@@ -51,6 +66,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -72,13 +88,20 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.displaymaster.client.AppUpdate
 import com.displaymaster.client.DiscoveredPc
 import com.displaymaster.client.DisplayMode
+import com.displaymaster.client.DeviceInfo
+import com.displaymaster.client.IssueReport
+import com.displaymaster.client.NativeClient
 import com.displaymaster.client.Phase
+import com.displaymaster.client.Problem
 import com.displaymaster.client.RecentHost
 import com.displaymaster.client.Settings
 import com.displaymaster.client.TouchMode
 import com.displaymaster.client.UiState
+import com.displaymaster.client.addressIn
+import com.displaymaster.client.problemOf
 import com.displaymaster.client.ui.theme.LocalStatusColors
 
 @Composable
@@ -88,6 +111,8 @@ fun HomeScreen(
     recents: List<RecentHost>,
     nearby: List<DiscoveredPc>,
     hasPen: Boolean,
+    update: AppUpdate?,
+    onUpdate: () -> Unit,
     onConnectUsb: () -> Unit,
     onConnectWifi: (String) -> Unit,
     onConnectNearby: (DiscoveredPc) -> Unit,
@@ -116,8 +141,9 @@ fun HomeScreen(
                         enter = expandVertically() + fadeIn(),
                         exit = shrinkVertically() + fadeOut(),
                     ) {
-                        ErrorBanner(state.message, onDismissError, onRetry, Modifier.padding(bottom = 16.dp))
+                        ErrorBanner(state.message, state.usb, onDismissError, onRetry, Modifier.padding(bottom = 16.dp))
                     }
+                    if (update != null) UpdateCard(update, onUpdate, Modifier.padding(bottom = 16.dp))
                     if (wide) {
                         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                             Column(Modifier.weight(1.15f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -176,7 +202,13 @@ private fun UsbCard(onConnect: () -> Unit) {
                 )
                 Spacer(Modifier.height(8.dp))
                 Button(onClick = onConnect) {
-                    Text(stringResource(R.string.usb_connect))
+                    // Keeps room for the arrow on narrow screens.
+                    Text(
+                        stringResource(R.string.usb_connect),
+                        Modifier.weight(1f, fill = false),
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(11.sp, 14.sp, 0.5.sp),
+                    )
                     Spacer(Modifier.size(8.dp))
                     Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp))
                 }
@@ -272,6 +304,7 @@ private fun SwitchRow(
             Text(title, style = MaterialTheme.typography.bodyLarge)
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        Spacer(Modifier.size(12.dp))
         Switch(checked = checked, onCheckedChange = onChange)
     }
 }
@@ -341,23 +374,119 @@ private fun SettingsCard(settings: Settings, hasPen: Boolean, onSettings: ((Sett
     }
 }
 
+/** What went wrong in one sentence; unfolds to steps to try and a filled-in bug report. */
 @Composable
-private fun ErrorBanner(message: String, onDismiss: () -> Unit, onRetry: (() -> Unit)?, modifier: Modifier = Modifier) {
+private fun ErrorBanner(message: String, usb: Boolean, onDismiss: () -> Unit, onRetry: (() -> Unit)?, modifier: Modifier = Modifier) {
+    val problem = problemOf(message, usb)
+    var open by rememberSaveable(message) { mutableStateOf(false) }
+    val color = MaterialTheme.colorScheme.onErrorContainer
     Surface(color = MaterialTheme.colorScheme.errorContainer, shape = MaterialTheme.shapes.medium, modifier = modifier.fillMaxWidth()) {
-        Row(Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.ErrorOutline, null, tint = MaterialTheme.colorScheme.onErrorContainer)
-            Spacer(Modifier.size(12.dp))
-            Text(
-                localizedMessage(message),
-                color = MaterialTheme.colorScheme.onErrorContainer,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.weight(1f),
-            )
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.dismiss), color = MaterialTheme.colorScheme.onErrorContainer) }
-            if (onRetry != null) {
-                TextButton(onClick = onRetry) { Text(stringResource(R.string.retry), color = MaterialTheme.colorScheme.onErrorContainer) }
+        Column(Modifier.padding(start = 16.dp, top = 4.dp, bottom = 8.dp, end = 4.dp).animateContentSize()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.ErrorOutline, null, tint = color)
+                Spacer(Modifier.size(12.dp))
+                Text(
+                    if (problem == Problem.Unknown) message else stringResource(problem.text, addressIn(message)),
+                    color = color,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+                )
+                IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, stringResource(R.string.dismiss), tint = color) }
+            }
+            FlowRow(
+                Modifier.padding(start = 36.dp, end = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (onRetry != null) {
+                    Button(
+                        onClick = onRetry,
+                        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = MaterialTheme.colorScheme.errorContainer),
+                    ) { Text(stringResource(R.string.retry)) }
+                }
+                if (problem.tips != 0) {
+                    TextButton(onClick = { open = !open }) {
+                        Text(stringResource(R.string.help_title), color = color)
+                        Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = color)
+                    }
+                }
+            }
+            if (open && problem.tips != 0) ErrorHelp(problem.tips, message, usb, Modifier.padding(start = 36.dp, top = 4.dp, end = 12.dp, bottom = 8.dp))
+        }
+    }
+}
+
+/** A newer version of this app from the PC. */
+@Composable
+private fun UpdateCard(update: AppUpdate, onUpdate: () -> Unit, modifier: Modifier = Modifier) {
+    val failed = update.problem != null
+    var hidden by rememberSaveable(update.version, failed) { mutableStateOf(false) }
+    var open by rememberSaveable(update.version, failed) { mutableStateOf(false) }
+    if (hidden) return
+    val background = if (failed) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer
+    val color = if (failed) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
+    Surface(color = background, shape = MaterialTheme.shapes.medium, modifier = modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp, end = 16.dp).animateContentSize()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(if (failed) Icons.Rounded.ErrorOutline else Icons.Rounded.SystemUpdate, null, tint = color)
+                Spacer(Modifier.size(12.dp))
+                Text(
+                    if (failed) stringResource(R.string.update_err_download) else stringResource(R.string.update_available, update.version),
+                    color = color,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+            Column(Modifier.padding(start = 36.dp, top = 4.dp)) {
+                if (!failed) Text(stringResource(R.string.update_browser), color = color, style = MaterialTheme.typography.bodyMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                    Button(
+                        onClick = onUpdate,
+                        enabled = !update.checking,
+                        colors = if (failed) ButtonDefaults.buttonColors(containerColor = color, contentColor = background) else ButtonDefaults.buttonColors(),
+                    ) { Text(stringResource(if (failed) R.string.retry else R.string.update_button)) }
+                    if (failed) {
+                        TextButton(onClick = { open = !open }) {
+                            Text(stringResource(R.string.help_title), color = color)
+                            Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = color)
+                        }
+                    }
+                    TextButton(onClick = { hidden = true }) { Text(stringResource(R.string.update_later), color = color) }
+                }
+                if (failed && open) {
+                    ErrorHelp(R.array.tips_update_download, "Update to ${update.version} failed: ${update.problem}", usb = false, Modifier.padding(top = 4.dp, bottom = 8.dp))
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun ErrorHelp(tips: Int, message: String, usb: Boolean, modifier: Modifier) {
+    val color = MaterialTheme.colorScheme.onErrorContainer
+    val context = LocalContext.current
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        stringArrayResource(tips).forEachIndexed { i, tip ->
+            Row {
+                Text("${i + 1}.", Modifier.widthIn(min = 24.dp), color = color, style = MaterialTheme.typography.bodyMedium)
+                Text(tip, color = color, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        HorizontalDivider(Modifier.padding(vertical = 4.dp), color = color.copy(alpha = 0.3f))
+        Text(stringResource(R.string.report_title), color = color, style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.report_hint), color = color, style = MaterialTheme.typography.bodySmall)
+        OutlinedButton(onClick = { openReport(context, message, usb) }, border = BorderStroke(1.dp, color)) {
+            Text(stringResource(R.string.report_button), color = color)
+        }
+    }
+}
+
+private fun openReport(context: Context, message: String, usb: Boolean) {
+    val version = DeviceInfo.appVersion(context)
+    val device = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}"
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, IssueReport.url(message, usb, version, device, NativeClient.nativeRecentLog()).toUri()))
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(context, context.getString(R.string.report_no_browser, IssueReport.ISSUES.removePrefix("https://")), Toast.LENGTH_LONG).show()
     }
 }
 

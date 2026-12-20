@@ -53,6 +53,8 @@ struct Options {
     bool rfi = true;  // announce recovery-frame support (like the app); --no-rfi: keyframes only
     bool windows = false;
     std::string device_id;  // --device-id: the same for every client (default: one per client)
+    std::string app_version;    // --app-version: the version the app claims to be
+    bool offers_updates = false;  // --offers-updates: an app that tells the user about the PC's version
 };
 
 struct Result {
@@ -64,6 +66,7 @@ struct Result {
     bool first_is_key = false, annexb_ok = true, keyframe_on_request = false;
     // --windows
     bool windows_feature = false;
+    std::string offered_app;  // the app version the PC has for us
     int window_count = -1, window_icons = 0, windows_here = 0;
     std::vector<std::string> window_apps;  // program names only: titles can be private
     int move_result = -1;
@@ -173,6 +176,8 @@ Result run_client(const Options& o, int index) {
     hello.settings.max_fps = 60;
     hello.settings.preferred_codec = o.codec;
     if (us != INVALID_SOCKET && o.rfi) hello.flags |= proto::kHelloRecoveryFrames;
+    hello.app_version = o.app_version;
+    if (o.offers_updates) hello.flags |= proto::kHelloOffersUpdates;
     if (us != INVALID_SOCKET) {
         sockaddr_in a{};
         int len = sizeof a;
@@ -333,6 +338,7 @@ Result run_client(const Options& o, int index) {
                     }
                     welcomed = true;
                     r.windows_feature = (w->features & proto::kFeatureWindows) != 0;
+                    r.offered_app = w->app_version;
                     break;
                 }
                 case proto::MsgType::VideoConfig:
@@ -445,6 +451,10 @@ int main(int argc, char** argv) {
             o.windows = true;
         } else if (a == "--device-id") {
             o.device_id = next();
+        } else if (a == "--app-version") {
+            o.app_version = next();
+        } else if (a == "--offers-updates") {
+            o.offers_updates = true;
         }
     }
     WSADATA wsa;
@@ -479,6 +489,7 @@ int main(int argc, char** argv) {
         if (!r.pairing_code.empty())
             printf("client %zu: encrypted, pairing code %s%s\n", i + 1, r.pairing_code.c_str(),
                    r.approval_requested ? "" : ", already paired");
+        if (!r.offered_app.empty()) printf("client %zu: the PC has app version %s\n", i + 1, r.offered_app.c_str());
         failed += !r.ok;
     }
     WSACleanup();

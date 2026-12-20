@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="MainWindow_1.Content" xml:space="preserve">
+    <value>Dispositivos</value>
+  </data>
+  <data name="MainWindow_2.Content" xml:space="preserve">
+    <value>Lápiz y táctil</value>
+  </data>
+  <data name="MainWindow_3.Content" xml:space="preserve">
+    <value>Conexión</value>
+  </data>
+  <data name="MainWindow_4.Title" xml:space="preserve">
+    <value>Actualización disponible</value>
+  </data>
+  <data name="MainWindow_5.Content" xml:space="preserve">
+    <value>Actualizar ahora</value>
+  </data>
+  <data name="MainWindow_6.Content" xml:space="preserve">
+    <value>Novedades</value>
+  </data>
+  <data name="MainWindow_7.Content" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="MainWindow_8.Content" xml:space="preserve">
+    <value>Primeros pasos</value>
+  </data>
+  <data name="DevicesPage_1.Text" xml:space="preserve">
+    <value>Dispositivos</value>
+  </data>
+  <data name="DevicesPage_2.Title" xml:space="preserve">
+    <value>DisplayMaster no está listo</value>
+  </data>
+  <data name="DevicesPage_2.Message" xml:space="preserve">
+    <value>La parte que envía la imagen a tus dispositivos no está en marcha. DisplayMaster la está iniciando; tardará unos segundos.</value>
+  </data>
+  <data name="DevicesPage_3.Title" xml:space="preserve">
+    <value>Acepta la depuración por USB en tu dispositivo</value>
+  </data>
+  <data name="DevicesPage_3.Message" xml:space="preserve">
+    <value>Desbloquea la tableta o el teléfono y toca Permitir en el aviso “¿Permitir depuración por USB?”.</value>
+  </data>
+  <data name="DevicesPage_4.Title" xml:space="preserve">
+    <value>El modo extendido necesita el controlador de pantalla virtual</value>
+  </data>
+  <data name="DevicesPage_4.Message" xml:space="preserve">
+    <value>Hasta que se instale, los dispositivos duplican tu pantalla principal.</value>
+  </data>
+  <data name="DevicesPage_5.Content" xml:space="preserve">
+    <value>Cómo instalarlo</value>
+  </data>
+  <data name="DevicesPage_6.Title" xml:space="preserve">
+    <value>Sin derechos de administrador</value>
+  </data>
+  <data name="DevicesPage_6.Message" xml:space="preserve">
+    <value>El lápiz y el tacto no llegan a las aplicaciones que se ejecutan como administrador, y puede que no se pueda cambiar la configuración de pantalla.</value>
+  </data>
+  <data name="DevicesPage_7.Content" xml:space="preserve">
+    <value>Reiniciar como administrador</value>
+  </data>
+  <data name="DevicesPage_8.Text" xml:space="preserve">
+    <value>Conecta una tableta o un teléfono</value>
+  </data>
+  <data name="DevicesPage_9.Text" xml:space="preserve">
+    <value>Instala DisplayMaster en el dispositivo Android y elige cómo conectarlo.</value>
+  </data>
+  <data name="DevicesPage_10.Text" xml:space="preserve">
+    <value>USB (lo más rápido)</value>
+  </data>
+  <data name="DevicesPage_11.Text" xml:space="preserve">
+    <value>1. Activa la depuración por USB en las opciones para desarrolladores.</value>
+  </data>
+  <data name="DevicesPage_12.Text" xml:space="preserve">
+    <value>2. Conecta el dispositivo a este PC.</value>
+  </data>
+  <data name="DevicesPage_13.Text" xml:space="preserve">
+    <value>3. Ya está: la aplicación se abre y se conecta sola.</value>
+  </data>
+  <data name="DevicesPage_14.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="DevicesPage_15.Text" xml:space="preserve">
+    <value>1. Permite las conexiones Wi-Fi en la página Conexión.</value>
+  </data>
+  <data name="DevicesPage_16.Text" xml:space="preserve">
+    <value>2. En la aplicación, escribe la dirección de este PC:</value>
+  </data>
+  <data name="DevicesPage_17.Text" xml:space="preserve">
+    <value>Lápiz</value>
+  </data>
+  <data name="DevicesPage_18.Text" xml:space="preserve">
+    <value>Desconectar</value>
+  </data>
+  <data name="DevicesPage_19.Header" xml:space="preserve">
+    <value>Posición</value>
+  </data>
+  <data name="DevicesPage_20.Text" xml:space="preserve">
+    <value>fotogramas / s</value>
+  </data>
+  <data name="DevicesPage_21.Text" xml:space="preserve">
+    <value>Mbit / s</value>
+  </data>
+  <data name="DevicesPage_22.Text" xml:space="preserve">
+    <value>ms captura + codificación</value>
+  </data>
+  <data name="DevicesPage_23.Text" xml:space="preserve">
+    <value>ms decodificación en el dispositivo</value>
+  </data>
+  <data name="PenPage_1.Text" xml:space="preserve">
+    <value>Lápiz y táctil</value>
+  </data>
+  <data name="PenPage_2.Text" xml:space="preserve">
+    <value>Se aplica de inmediato a todos los dispositivos conectados.</value>
+  </data>
+  <data name="PenPage_3.Text" xml:space="preserve">
+    <value>Presión</value>
+  </data>
+  <data name="PenPage_4.Text" xml:space="preserve">
+    <value>Ignorar la presión ligera por debajo de</value>
+  </data>
+  <data name="PenPage_5.Text" xml:space="preserve">
+    <value>Evita trazos accidentales cuando el lápiz apenas roza la pantalla.</value>
+  </data>
+  <data name="PenPage_6.Text" xml:space="preserve">
+    <value>Presión máxima a partir de</value>
+  </data>
+  <data name="PenPage_7.Text" xml:space="preserve">
+    <value>Bájalo para lograr el trazo más grueso sin apretar mucho.</value>
+  </data>
+  <data name="PenPage_8.Text" xml:space="preserve">
+    <value>Sensación</value>
+  </data>
+  <data name="PenPage_9.Text" xml:space="preserve">
+    <value>Más suave</value>
+  </data>
+  <data name="PenPage_10.Text" xml:space="preserve">
+    <value>Más firme</value>
+  </data>
+  <data name="PenPage_11.Content" xml:space="preserve">
+    <value>Restablecer valores</value>
+  </data>
+  <data name="PenPage_12.Text" xml:space="preserve">
+    <value>Suave</value>
+  </data>
+  <data name="PenPage_13.Text" xml:space="preserve">
+    <value>Presión del lápiz</value>
+  </data>
+  <data name="PenPage_14.Text" xml:space="preserve">
+    <value>Fuerte</value>
+  </data>
+  <data name="PenPage_15.Text" xml:space="preserve">
+    <value>Funciona con</value>
+  </data>
+  <data name="PenPage_16.Text" xml:space="preserve">
+    <value>La presión, la inclinación, la proximidad y el botón lateral del lápiz llegan a las aplicaciones a través de Windows Ink: Photoshop, Krita, Clip Studio Paint, OneNote, Illustrator, Blender y más. El botón lateral hace clic derecho; el extremo borrador borra en las aplicaciones compatibles.</value>
+  </data>
+  <data name="PenPage_17.Text" xml:space="preserve">
+    <value>En el dispositivo, elige cómo funcionan los dedos en el panel rápido (desliza desde el borde derecho): Táctil, Ratón o Trackpad. Mientras el lápiz está cerca de la pantalla, se ignoran los toques para que puedas apoyar la mano.</value>
+  </data>
+  <data name="ConnectionPage_1.Text" xml:space="preserve">
+    <value>Conexión</value>
+  </data>
+  <data name="ConnectionPage_2.Text" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="ConnectionPage_3.Text" xml:space="preserve">
+    <value>La menor latencia y sin configurar la red. Conecta un dispositivo con la depuración por USB activada y se conectará solo.</value>
+  </data>
+  <data name="ConnectionPage_4.Text" xml:space="preserve">
+    <value>Listos por USB: </value>
+  </data>
+  <data name="ConnectionPage_5.Message" xml:space="preserve">
+    <value>No se encontraron las platform-tools de Android (adb), así que las conexiones USB están desactivadas. Reinstala DisplayMaster o instala las platform-tools.</value>
+  </data>
+  <data name="ConnectionPage_6.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="ConnectionPage_7.Text" xml:space="preserve">
+    <value>Conéctate sin cable en la misma red. Para la mejor experiencia, usa Wi-Fi de 5 GHz. Actívalo solo en redes de confianza.</value>
+  </data>
+  <data name="ConnectionPage_8.Text" xml:space="preserve">
+    <value>Los dispositivos cercanos encuentran este PC automáticamente. También puedes escribir esta dirección en la aplicación:</value>
+  </data>
+  <data name="ConnectionPage_9.Text" xml:space="preserve">
+    <value>¿El teléfono aún no tiene la aplicación?</value>
+  </data>
+  <data name="ConnectionPage_10.Text" xml:space="preserve">
+    <value>Escanea esto con la cámara del teléfono para descargarla de este PC y abre el archivo para instalarla. Puede que Android te pida una vez que permitas instalaciones desde el navegador.</value>
+  </data>
+  <data name="ConnectionPage_11.Text" xml:space="preserve">
+    <value>Dispositivos permitidos</value>
+  </data>
+  <data name="ConnectionPage_12.Content" xml:space="preserve">
+    <value>Olvidar</value>
+  </data>
+  <data name="ConnectionPage_13.OffContent" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="ConnectionPage_13.OnContent" xml:space="preserve">
+    <value>Activado</value>
+  </data>
+  <data name="ConnectionPage_14.Text" xml:space="preserve">
+    <value>Motor de pantalla</value>
+  </data>
+  <data name="ConnectionPage_15.Text" xml:space="preserve">
+    <value>Controlador de pantalla virtual: </value>
+  </data>
+  <data name="ConnectionPage_16.Text" xml:space="preserve">
+    <value>Derechos de administrador: </value>
+  </data>
+  <data name="ConnectionPage_17.Text" xml:space="preserve">
+    <value>Puerto: </value>
+  </data>
+  <data name="ConnectionPage_18.Content" xml:space="preserve">
+    <value>Reiniciar como administrador</value>
+  </data>
+  <data name="Driver_Installed" xml:space="preserve">
+    <value>instalado</value>
+  </data>
+  <data name="Driver_NotInstalled" xml:space="preserve">
+    <value>no instalado</value>
+  </data>
+  <data name="Answer_Yes" xml:space="preserve">
+    <value>sí</value>
+  </data>
+  <data name="Answer_No" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="Usb_None" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="SettingsPage_1.Text" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="SettingsPage_2.Text" xml:space="preserve">
+    <value>Los ajustes de imagen se aplican de inmediato a todos los dispositivos.</value>
+  </data>
+  <data name="SettingsPage_3.Text" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="SettingsPage_4.Message" xml:space="preserve">
+    <value>El motor se inició con opciones de imagen en la línea de comandos; se usan esas en su lugar.</value>
+  </data>
+  <data name="SettingsPage_5.Text" xml:space="preserve">
+    <value>Calidad</value>
+  </data>
+  <data name="SettingsPage_6.Text" xml:space="preserve">
+    <value>En automático, la tasa de bits se elige según la resolución, los fotogramas por segundo y la conexión (más por USB que por Wi-Fi).</value>
+  </data>
+  <data name="SettingsPage_7.OffContent" xml:space="preserve">
+    <value>Fija</value>
+  </data>
+  <data name="SettingsPage_7.OnContent" xml:space="preserve">
+    <value>Automática</value>
+  </data>
+  <data name="SettingsPage_8.Text" xml:space="preserve">
+    <value>Tasa de bits</value>
+  </data>
+  <data name="SettingsPage_9.Text" xml:space="preserve">
+    <value>Cuanto más alta, más nítida la imagen, sobre todo el texto y el movimiento rápido. Por Wi-Fi, lo ideal suele ser 20-40 Mbit/s.</value>
+  </data>
+  <data name="SettingsPage_10.Text" xml:space="preserve">
+    <value>Fotogramas por segundo</value>
+  </data>
+  <data name="SettingsPage_11.Text" xml:space="preserve">
+    <value>Nunca más de lo que puede mostrar la pantalla del dispositivo.</value>
+  </data>
+  <data name="SettingsPage_12.Text" xml:space="preserve">
+    <value>Resolución</value>
+  </data>
+  <data name="SettingsPage_13.Text" xml:space="preserve">
+    <value>Tamaño de la pantalla extendida en comparación con la pantalla del dispositivo.</value>
+  </data>
+  <data name="SettingsPage_14.Text" xml:space="preserve">
+    <value>Formato de vídeo</value>
+  </data>
+  <data name="SettingsPage_15.Text" xml:space="preserve">
+    <value>Se usa si tanto el PC como el dispositivo son compatibles; si no, el siguiente mejor.</value>
+  </data>
+  <data name="SettingsPage_16.Text" xml:space="preserve">
+    <value>Iniciar al iniciar sesión</value>
+  </data>
+  <data name="SettingsPage_17.Text" xml:space="preserve">
+    <value>DisplayMaster espera en el área de notificación para que los dispositivos puedan conectarse al momento. Desactivado: solo funciona mientras lo tienes abierto.</value>
+  </data>
+  <data name="SettingsPage_18.Text" xml:space="preserve">
+    <value>Avisos de conexión</value>
+  </data>
+  <data name="SettingsPage_19.Text" xml:space="preserve">
+    <value>Un aviso de Windows cuando un dispositivo se conecta o se desconecta.</value>
+  </data>
+  <data name="SettingsPage_20.Content" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="SettingsPage_21.Content" xml:space="preserve">
+    <value>Abrir carpeta de registros</value>
+  </data>
+  <data name="SettingsPage_22.Content" xml:space="preserve">
+    <value>Página del proyecto</value>
+  </data>
+  <data name="Notify_Connected" xml:space="preserve">
+    <value>{0} se ha conectado</value>
+  </data>
+  <data name="Notify_DisconnectedText" xml:space="preserve">
+    <value>La pantalla adicional ya no está; las ventanas han vuelto a su sitio.</value>
+  </data>
+  <data name="Notify_Disconnected" xml:space="preserve">
+    <value>{0} se ha desconectado</value>
+  </data>
+  <data name="Tray_OneDevice" xml:space="preserve">
+    <value>DisplayMaster – 1 dispositivo conectado</value>
+  </data>
+  <data name="Tray_Devices" xml:space="preserve">
+    <value>DisplayMaster – {0} dispositivos conectados</value>
+  </data>
+  <data name="Tray_NoDevices" xml:space="preserve">
+    <value>No hay dispositivos conectados</value>
+  </data>
+  <data name="Tray_Disconnect" xml:space="preserve">
+    <value>Desconectar {0}</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Abrir DisplayMaster</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="Tray_Quit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="Approve_Remember" xml:space="preserve">
+    <value>Recordar este dispositivo</value>
+  </data>
+  <data name="Approve_Text" xml:space="preserve">
+    <value>{0} ({1}) quiere usar este PC como pantalla por Wi-Fi desde {2}. Los dispositivos permitidos pueden ver esta pantalla y controlar el ratón y el teclado.</value>
+  </data>
+  <data name="Approve_Code" xml:space="preserve">
+    <value>Permítelo solo si el dispositivo muestra el mismo código:</value>
+  </data>
+  <data name="Approve_Title" xml:space="preserve">
+    <value>¿Permitir este dispositivo?</value>
+  </data>
+  <data name="Approve_Allow" xml:space="preserve">
+    <value>Permitir</value>
+  </data>
+  <data name="Approve_Deny" xml:space="preserve">
+    <value>Rechazar</value>
+  </data>
+  <data name="Tray_StillRunning" xml:space="preserve">
+    <value>DisplayMaster sigue en marcha</value>
+  </data>
+  <data name="Tray_StillRunningText" xml:space="preserve">
+    <value>Los dispositivos conectados siguen funcionando. Abre DisplayMaster o sal de él desde su icono en el área de notificación.</value>
+  </data>
+  <data name="Position_Right" xml:space="preserve">
+    <value>A la derecha de mis pantallas</value>
+  </data>
+  <data name="Position_Left" xml:space="preserve">
+    <value>A la izquierda de mis pantallas</value>
+  </data>
+  <data name="Position_Above" xml:space="preserve">
+    <value>Encima de mis pantallas</value>
+  </data>
+  <data name="Position_Below" xml:space="preserve">
+    <value>Debajo de mis pantallas</value>
+  </data>
+  <data name="Transport_Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Transport_WifiUdp" xml:space="preserve">
+    <value>Wi-Fi · UDP</value>
+  </data>
+  <data name="Mode_Extend" xml:space="preserve">
+    <value>Pantalla extendida</value>
+  </data>
+  <data name="Mode_Mirror" xml:space="preserve">
+    <value>Pantalla duplicada</value>
+  </data>
+  <data name="Mode_Tablet" xml:space="preserve">
+    <value>Tableta gráfica</value>
+  </data>
+  <data name="Video_Starting" xml:space="preserve">
+    <value>Iniciando…</value>
+  </data>
+  <data name="Video_Encoder" xml:space="preserve">
+    <value>{0} en {1}</value>
+  </data>
+  <data name="Video_EncoderCpu" xml:space="preserve">
+    <value>Codificado en el procesador (CPU): la tarjeta gráfica no tiene un codificador de vídeo que DisplayMaster pueda usar, así que la imagen se limita a unos 1920 × 1200 a 60 Hz</value>
+  </data>
+  <data name="Devices_None" xml:space="preserve">
+    <value>No hay dispositivos conectados</value>
+  </data>
+  <data name="Devices_One" xml:space="preserve">
+    <value>1 dispositivo conectado</value>
+  </data>
+  <data name="Devices_Many" xml:space="preserve">
+    <value>{0} dispositivos conectados</value>
+  </data>
+  <data name="Network_None" xml:space="preserve">
+    <value>Sin conexión de red</value>
+  </data>
+  <data name="Feel_Linear" xml:space="preserve">
+    <value>Lineal</value>
+  </data>
+  <data name="Feel_Softer" xml:space="preserve">
+    <value>Más suave – más trazo con poca presión</value>
+  </data>
+  <data name="Feel_Firmer" xml:space="preserve">
+    <value>Más firme – aprieta más para líneas gruesas</value>
+  </data>
+  <data name="Fps_UpTo" xml:space="preserve">
+    <value>Hasta {0} fps</value>
+  </data>
+  <data name="Fps_30" xml:space="preserve">
+    <value>Hasta 30 fps (ahorra energía)</value>
+  </data>
+  <data name="Scale_Sharp" xml:space="preserve">
+    <value>Nítida - la resolución completa del dispositivo</value>
+  </data>
+  <data name="Scale_Balanced" xml:space="preserve">
+    <value>Equilibrada - 75 %</value>
+  </data>
+  <data name="Scale_Fast" xml:space="preserve">
+    <value>Rápida - 50 % (PC lentos, Wi-Fi saturado)</value>
+  </data>
+  <data name="Codec_Auto" xml:space="preserve">
+    <value>Automático (recomendado)</value>
+  </data>
+  <data name="Codec_H264" xml:space="preserve">
+    <value>H.264 (el más compatible)</value>
+  </data>
+  <data name="Codec_Av1" xml:space="preserve">
+    <value>AV1 (tarjetas gráficas más nuevas)</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Versión {0}</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Buscando…</value>
+  </data>
+  <data name="Update_Latest" xml:space="preserve">
+    <value>Tienes la versión más reciente.</value>
+  </data>
+  <data name="Update_Found" xml:space="preserve">
+    <value>La versión {0} está disponible: mira el aviso de arriba.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>No se pudo conectar con GitHub. Comprueba la conexión a Internet e inténtalo de nuevo.</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>DisplayMaster {0} está disponible (tienes la {1}).</value>
+  </data>
+  <data name="Update_NeedsAdmin" xml:space="preserve">
+    <value>La actualización necesita permiso de administrador.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>La actualización no funcionó: {0} Inténtalo de nuevo en unos minutos. Si vuelve a fallar, haz clic en Novedades y descarga allí el instalador.</value>
+  </data>
+  <data name="SettingsPage_23.Text" xml:space="preserve">
+    <value>Enviar ventanas a tu dispositivo</value>
+  </data>
+  <data name="SettingsPage_24.Text" xml:space="preserve">
+    <value>Ctrl + Alt + Win + → mueve la ventana activa a un dispositivo conectado, luego al siguiente y después de vuelta. Los dispositivos también pueden traer ventanas desde su barra de atajos.</value>
+  </data>
+  <data name="SettingsPage_25.Message" xml:space="preserve">
+    <value>Otra aplicación ya usa Ctrl + Alt + Win + →, así que el atajo está desactivado. Cierra esa aplicación y desactiva y vuelve a activar esta opción.</value>
+  </data>
+  <data name="SettingsPage_27.Text" xml:space="preserve">
+    <value>Instalar la aplicación en dispositivos USB</value>
+  </data>
+  <data name="SettingsPage_28.Text" xml:space="preserve">
+    <value>DisplayMaster mantiene al día la aplicación de Android en tus dispositivos: la instala cuando conectas uno. Desactívalo si prefieres instalar o actualizar la aplicación tú mismo; las conexiones USB y Wi-Fi siguen funcionando igual.</value>
+  </data>
+  <data name="SettingsPage_26.Content" xml:space="preserve">
+    <value>Exportar registros</value>
+  </data>
+  <data name="Export_Done" xml:space="preserve">
+    <value>{0} se ha guardado en el escritorio. Adjúntalo al informe de error. Contiene nombres de dispositivos y direcciones de red, pero ninguna clave ni nada de tu pantalla.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>No se pudieron exportar los registros: {0}</value>
+  </data>
+  <data name="VideoError_Title" xml:space="preserve">
+    <value>No se pudo iniciar el vídeo en {0}</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="VideoError_NoEncoder" xml:space="preserve">
+    <value>Ni {0} ni Windows pudieron crear el vídeo para el dispositivo.</value>
+    <comment>{0}: graphics card name</comment>
+  </data>
+  <data name="VideoError_DriverTooOld" xml:space="preserve">
+    <value>El controlador de NVIDIA para {0} es demasiado antiguo para crear el vídeo para el dispositivo.</value>
+    <comment>{0}: graphics card name</comment>
+  </data>
+  <data name="VideoError_ThisGpu" xml:space="preserve">
+    <value>la tarjeta gráfica de este PC</value>
+  </data>
+  <data name="GuideView_1.Text" xml:space="preserve">
+    <value>Bienvenido a DisplayMaster</value>
+  </data>
+  <data name="GuideView_2.Text" xml:space="preserve">
+    <value>Usa tu tableta o teléfono Android como segunda pantalla para este PC. ¿Cómo quieres conectarlo?</value>
+  </data>
+  <data name="GuideView_3.Text" xml:space="preserve">
+    <value>Cable USB</value>
+  </data>
+  <data name="GuideView_4.Text" xml:space="preserve">
+    <value>Lo más rápido y fiable. La aplicación se instala sola en el dispositivo.</value>
+  </data>
+  <data name="GuideView_5.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="GuideView_6.Text" xml:space="preserve">
+    <value>Sin cable. Obtienes la aplicación escaneando un código QR.</value>
+  </data>
+  <data name="GuideView_7.Text" xml:space="preserve">
+    <value>Conectar con un cable USB</value>
+  </data>
+  <data name="GuideView_8.Text" xml:space="preserve">
+    <value>Activa la depuración por USB en el dispositivo</value>
+  </data>
+  <data name="GuideView_9.Text" xml:space="preserve">
+    <value>Abre Ajustes › Información del teléfono (o de la tableta) y toca Número de compilación 7 veces. En los dispositivos Samsung está en Información de software.</value>
+  </data>
+  <data name="GuideView_10.Text" xml:space="preserve">
+    <value>Después abre Opciones para desarrolladores en Ajustes (en algunos dispositivos, dentro de Sistema) y activa la depuración por USB.</value>
+  </data>
+  <data name="GuideView_11.Text" xml:space="preserve">
+    <value>¿Aparece en gris en un dispositivo Samsung? Desactiva primero el Bloqueador automático (Auto Blocker) en Ajustes › Seguridad y privacidad.</value>
+  </data>
+  <data name="GuideView_12.Text" xml:space="preserve">
+    <value>Conecta el dispositivo a este PC</value>
+  </data>
+  <data name="GuideView_13.Text" xml:space="preserve">
+    <value>Si no pasa nada, prueba otro cable: algunos solo cargan.</value>
+  </data>
+  <data name="GuideView_14.Text" xml:space="preserve">
+    <value>Toca Permitir en el dispositivo</value>
+  </data>
+  <data name="GuideView_15.Text" xml:space="preserve">
+    <value>El dispositivo pregunta si quieres permitir la depuración por USB. Después, la aplicación se instala y se conecta sola.</value>
+  </data>
+  <data name="GuideView_16.Text" xml:space="preserve">
+    <value>Conectar por Wi-Fi</value>
+  </data>
+  <data name="GuideView_17.Text" xml:space="preserve">
+    <value>Permite las conexiones Wi-Fi en este PC</value>
+  </data>
+  <data name="GuideView_18.Text" xml:space="preserve">
+    <value>El PC y el dispositivo deben estar en la misma red. Actívalo solo en redes de confianza.</value>
+  </data>
+  <data name="GuideView_19.OnContent" xml:space="preserve">
+    <value>Activado</value>
+  </data>
+  <data name="GuideView_19.OffContent" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="GuideView_20.Text" xml:space="preserve">
+    <value>Instala la aplicación en el dispositivo</value>
+  </data>
+  <data name="GuideView_21.Text" xml:space="preserve">
+    <value>Escanea el código QR con la cámara del dispositivo y abre el archivo descargado para instalar la aplicación. Puede que Android pregunte una vez si permites instalaciones desde el navegador.</value>
+  </data>
+  <data name="GuideView_22.Text" xml:space="preserve">
+    <value>Elige este PC en la aplicación</value>
+  </data>
+  <data name="GuideView_23.Text" xml:space="preserve">
+    <value>Aparece en “En esta red”. Si no, escribe esta dirección:</value>
+  </data>
+  <data name="GuideView_24.Text" xml:space="preserve">
+    <value>Ambas pantallas muestran entonces un código. Si coinciden, haz clic en Permitir en el PC y toca “Coinciden” en el dispositivo.</value>
+  </data>
+  <data name="GuideView_25.Text" xml:space="preserve">
+    <value>Todo listo. Tres cosas que conviene saber:</value>
+  </data>
+  <data name="GuideView_26.Text" xml:space="preserve">
+    <value>Panel rápido en el dispositivo</value>
+  </data>
+  <data name="GuideView_27.Text" xml:space="preserve">
+    <value>Desliza desde el borde derecho para cambiar entre Extender y Duplicar, elegir cómo funciona el dedo o desconectar.</value>
+  </data>
+  <data name="GuideView_28.Text" xml:space="preserve">
+    <value>Mover ventanas</value>
+  </data>
+  <data name="GuideView_29.Text" xml:space="preserve">
+    <value>Arrastra una ventana al dispositivo como a cualquier segundo monitor, o pulsa Ctrl + Alt + Win + → para enviar la ventana activa.</value>
+  </data>
+  <data name="GuideView_30.Text" xml:space="preserve">
+    <value>Sigue funcionando en segundo plano</value>
+  </data>
+  <data name="GuideView_31.Text" xml:space="preserve">
+    <value>Cerrar la ventana no desconecta el dispositivo. Para detener DisplayMaster, haz clic derecho en su icono del área de notificación y elige Salir.</value>
+  </data>
+  <data name="GuideView_32.Content" xml:space="preserve">
+    <value>Omitir</value>
+  </data>
+  <data name="GuideView_33.Content" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="GuideView_34.Content" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="GuideView_35.Content" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Guide_Starting" xml:space="preserve">
+    <value>Iniciando DisplayMaster…</value>
+  </data>
+  <data name="Guide_Waiting" xml:space="preserve">
+    <value>Esperando a tu dispositivo…</value>
+  </data>
+  <data name="Guide_WifiOff" xml:space="preserve">
+    <value>Activa las conexiones Wi-Fi para continuar.</value>
+  </data>
+  <data name="Guide_UsbAllow" xml:space="preserve">
+    <value>Dispositivo encontrado. Desbloquéalo y toca Permitir.</value>
+  </data>
+  <data name="Guide_UsbFound" xml:space="preserve">
+    <value>Dispositivo encontrado. Si la aplicación no se abre en un momento, ábrela tú.</value>
+  </data>
+  <data name="Guide_Connected" xml:space="preserve">
+    <value>{0} está conectado</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="DevicesPage_Engine.Tips" xml:space="preserve">
+    <value>1. Espera unos 10 segundos. Este mensaje desaparece solo.
+2. Reinicia DisplayMaster: haz clic derecho en su icono junto al reloj, elige Salir y vuelve a abrirlo.
+3. Comprueba si tu antivirus bloqueó DisplayMasterHost.exe y permítelo.
+4. Reinicia el PC. Si no ayuda, vuelve a instalar DisplayMaster.</value>
+  </data>
+  <data name="ErrorHelp_1.Header" xml:space="preserve">
+    <value>Qué puedes probar</value>
+  </data>
+  <data name="ErrorHelp_2.Text" xml:space="preserve">
+    <value>¿Sigue sin funcionar?</value>
+  </data>
+  <data name="ErrorHelp_3.Text" xml:space="preserve">
+    <value>Guarda el archivo de registro en el escritorio y abre un informe ya rellenado en el navegador. Arrastra el archivo al informe. Necesitas una cuenta de GitHub. No se envía nada hasta que tú lo envíes.</value>
+  </data>
+  <data name="ErrorHelp_4.Content" xml:space="preserve">
+    <value>Informar en GitHub</value>
+  </data>
+  <data name="SettingsPage_29.Content" xml:space="preserve">
+    <value>Informar de un problema</value>
+  </data>
+  <data name="Report_Working" xml:space="preserve">
+    <value>Reuniendo los registros…</value>
+  </data>
+  <data name="Report_Done" xml:space="preserve">
+    <value>{0} se ha guardado en el escritorio. Arrástralo al campo “Log file” del informe en el navegador. Contiene nombres de dispositivos y direcciones de red, pero ninguna clave ni nada de tu pantalla.</value>
+  </data>
+  <data name="Report_NoBrowser" xml:space="preserve">
+    <value>El navegador no se abrió. Puedes informar aquí: {0}</value>
+  </data>
+  <data name="VideoError_NoEncoderTips" xml:space="preserve">
+    <value>1. Reinicia el PC y vuelve a conectar el dispositivo.
+2. Actualiza el controlador de la tarjeta gráfica: desde NVIDIA, AMD o Intel, o con Windows Update.
+3. Solo en una edición “N” de Windows (consulta Configuración de Windows › Sistema › Información): instala el Media Feature Pack en Configuración de Windows › Aplicaciones › Características opcionales.</value>
+  </data>
+  <data name="VideoError_DriverTooOldTips" xml:space="preserve">
+    <value>1. Instala el controlador de NVIDIA 471.41 o posterior desde nvidia.com/drivers y reinicia el PC.
+2. ¿No hay un controlador más nuevo para esta tarjeta gráfica? En una edición N de Windows, instala el Media Feature Pack: Configuración de Windows › Aplicaciones › Características opcionales. Así el procesador puede crear el vídeo.
+3. Vuelve a conectar el dispositivo.</value>
+  </data>
+  <data name="VideoError_Details" xml:space="preserve">
+    <value>Detalles técnicos: {0}</value>
+  </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>La aplicación de {0} necesita una actualización</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>Escanea con el dispositivo el código QR de la página Conexión e instala la aplicación desde ahí. Tus ajustes se conservan. Después, la propia aplicación te avisa cuando hay una actualización.</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>Escanea con el dispositivo el código QR de la página Conexión e instala la aplicación desde ahí. Tus ajustes se conservan. Después, la propia aplicación te avisa cuando hay una actualización.</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>Mostrar código QR</value>
+  </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>No se pudo instalar o actualizar la aplicación en {0}</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>El dispositivo bloqueó la instalación.</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. Desconecta el dispositivo y vuelve a conectarlo. Si pregunta por la aplicación, permite la instalación. Si pregunta Google Play Protect, deja que analice la aplicación.
+2. En dispositivos Xiaomi, Redmi y POCO, activa “Instalar vía USB” en las opciones de desarrollador.
+3. O activa el Wi-Fi en la página Conexión, escanea allí el código QR con el dispositivo e instala la aplicación desde ahí.
+4. ¿Es un dispositivo del trabajo o de la escuela? Puede que su administrador no permita aplicaciones nuevas.</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>La instalación no se confirmó a tiempo en el dispositivo.</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. Desbloquea el dispositivo, desconéctalo y vuelve a conectarlo. Mira su pantalla: si pregunta por la aplicación, permite la instalación. Si pregunta Google Play Protect, deja que analice la aplicación.
+2. O activa el Wi-Fi en la página Conexión, escanea allí el código QR con el dispositivo e instala la aplicación desde ahí.</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>El dispositivo tiene una copia de la aplicación que no es de una versión oficial, así que no se puede actualizar.</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. Desinstala DisplayMaster en el dispositivo. Para usar Wi-Fi, después tendrás que volver a vincularlo con este PC.
+2. Desconecta el dispositivo y vuelve a conectarlo. Este PC instalará entonces la aplicación correcta.</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>El dispositivo no tiene suficiente espacio libre para la aplicación.</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. Borra en el dispositivo archivos o aplicaciones que no necesites.
+2. Desconecta el dispositivo y vuelve a conectarlo.</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>La aplicación necesita Android 7 o posterior.</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. Mira en los ajustes del dispositivo si hay una actualización de Android.
+2. Si no la hay, usa otro dispositivo.</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>Algo salió mal durante la instalación.</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. Desconecta el dispositivo y vuelve a conectarlo.
+2. Reinicia el dispositivo, desbloquéalo y conéctalo.
+3. O activa el Wi-Fi en la página Conexión, escanea allí el código QR con el dispositivo e instala la aplicación desde ahí.</value>
+  </data>
+</root>

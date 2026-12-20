@@ -14,7 +14,7 @@ bool ControlServer::start(Handler handler, std::wstring pipe_name) {
     // elevated, the UI doesn't.
     if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(L"D:(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)",
                                                               SDDL_REVISION_1, &sd_, nullptr)) {
-        DM_LOGE("Control pipe: security descriptor failed (%lu)", GetLastError());
+        DM_LOGE("Control pipe: security descriptor %s", win_error(GetLastError()).c_str());
         return false;
     }
     running_ = true;
@@ -47,7 +47,8 @@ void ControlServer::accept_loop() {
         HANDLE pipe = CreateNamedPipeW(pipe_name_.c_str(), PIPE_ACCESS_DUPLEX, PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_WAIT,
                                        PIPE_UNLIMITED_INSTANCES, 64 * 1024, 64 * 1024, 0, &sa);
         if (pipe == INVALID_HANDLE_VALUE) {
-            DM_LOGE("Control pipe: CreateNamedPipe failed (%lu)", GetLastError());
+            DM_LOGE("The DisplayMaster app can't talk to this engine (is another one running?): CreateNamedPipe %s",
+                    win_error(GetLastError()).c_str());
             return;
         }
         const bool connected = ConnectNamedPipe(pipe, nullptr) || GetLastError() == ERROR_PIPE_CONNECTED;

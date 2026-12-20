@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
 namespace DisplayMaster.Services;
@@ -15,6 +16,7 @@ public static class LogExport
     // Enough for the last few sessions while staying small enough to paste or attach.
     private const int EngineLogLines = 5000;
     private const int CrashLogLines = 300;
+    private const int ProblemLines = 60;
 
     /// <summary>Writes the report and returns its path.</summary>
     public static Task<string> CreateAsync() => Task.Run(() =>
@@ -22,18 +24,23 @@ public static class LogExport
         var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DisplayMaster");
         var sb = new StringBuilder();
         Section(sb, "System", SystemInfo());
-        Section(sb, "Display driver events, last 14 days", DriverEvents());
-        Section(sb, "Settings (host.ini)", ReadLines(Path.Combine(dir, "host.ini")).DefaultIfEmpty("(none)"));
         // host.old.log holds what came before host.log (the engine rotates it at 4 MB).
-        var engine = ReadLines(Path.Combine(dir, "host.old.log")).Concat(ReadLines(Path.Combine(dir, "host.log")));
+        var engine = ReadLines(Path.Combine(dir, "host.old.log")).Concat(ReadLines(Path.Combine(dir, "host.log"))).ToList();
+        Section(sb, $"Start here: the last {ProblemLines} warnings, errors and ended connections (all from the engine log below)",
+            engine.Where(IsProblem).TakeLast(ProblemLines).DefaultIfEmpty("(none)"));
+        Section(sb, "Settings (host.ini)", ReadLines(Path.Combine(dir, "host.ini")).DefaultIfEmpty("(none)"));
         Section(sb, $"Engine log (last {EngineLogLines} lines)", engine.TakeLast(EngineLogLines).DefaultIfEmpty("(empty)"));
         Section(sb, "App crashes and handled errors", ReadLines(Path.Combine(dir, "app-crash.log")).TakeLast(CrashLogLines).DefaultIfEmpty("(none)"));
+        Section(sb, "Display driver events, last 14 days", DriverEvents());
 
         var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
             $"DisplayMaster-logs-{DateTime.Now:yyyyMMdd-HHmmss}.txt");
         File.WriteAllText(path, sb.ToString(), new UTF8Encoding(false));
         return path;
     });
+
+    private static bool IsProblem(string line) =>
+        line.Contains("[W]") || line.Contains("[E]") || (line.Contains("Session ") && line.Contains(" ended"));
 
     private static void Section(StringBuilder sb, string title, IEnumerable<string> lines)
     {
@@ -82,6 +89,22 @@ public static class LogExport
         yield return engine is not null ? Run(engine, "--list-monitors", Encoding.UTF8).TrimEnd() : "(engine not found)";
     }
 
+    /// <summary>Names only, one each: "NVIDIA GeForce RTX 3080, AMD Radeon(TM) Graphics".</summary>
+    public static string GraphicsCards()
+    {
+        try
+        {
+            return string.Join(", ", DisplayAdapters().Select(a => a.Split(": driver ")[0]).Where(n => n.Length > 0)
+                .Where(n => !n.Contains("Virtual", StringComparison.OrdinalIgnoreCase) && !n.StartsWith("Microsoft "))
+                .Distinct());
+        }
+        catch (Exception e)
+        {
+            AppLog.Handled("Graphics cards", e);
+            return "";
+        }
+    }
+
     private static List<string> DisplayAdapters()
     {
         var result = new List<string>();
@@ -110,16 +133,22 @@ public static class LogExport
         yield return "-- Display driver stopped responding and recovered (System, Display 4101) --";
         yield return Events("System", $"*[System[Provider[@Name='Display'] and EventID=4101 and {LastTwoWeeks}]]");
         yield return "-- GPU hangs and other live kernel reports (Application, LiveKernelEvent) --";
+        // Windows reports the same incident again and again, in 45 lines each: one line per incident, newest first.
         var reports = Events("Application",
                 $"*[System[Provider[@Name='Windows Error Reporting'] and EventID=1001 and {LastTwoWeeks}]]", 100)
             .Split("Event[", StringSplitOptions.RemoveEmptyEntries)
             .Where(e => e.Contains("LiveKernelEvent"))
-            .Select(e => "Event[" + e.TrimEnd())
+            .GroupBy(e => (Code: Match(e, @"\bP1: *(\w+)"), Dump: Match(e, @"([^\\\s]+\.dmp)")))
+            .Select(g => $"LiveKernelEvent {g.Key.Code}, {g.Key.Dump}, last reported {Match(g.First(), @"Date: *(\S+?)(?:\.\d+)?Z?\s")} UTC"
+                         + (g.Count() > 1 ? $" ({g.Count()} times)" : ""))
             .ToList();
         yield return reports.Count > 0 ? string.Join(Environment.NewLine, reports) : "(none)";
         yield return "-- Hardware errors (System, WHEA-Logger) --";
         yield return Events("System", $"*[System[Provider[@Name='Microsoft-Windows-WHEA-Logger'] and {LastTwoWeeks}]]");
     }
+
+    private static string Match(string text, string pattern) =>
+        Regex.Match(text, pattern) is { Success: true } m ? m.Groups[1].Value : "?";
 
     private static string Events(string log, string query, int count = 30) =>
         Run("wevtutil.exe", $"qe {log} \"/q:{query}\" /f:text /rd:true /c:{count}", AnsiEncoding()).TrimEnd() is { Length: > 0 } s

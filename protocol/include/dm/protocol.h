@@ -121,6 +121,8 @@ enum HelloFlags : uint8_t {
     kHelloConfirmPairing = 1u << 0,
     // The device handles recovery frames (kFrameRecovery) and sends InvalidateFrames on loss.
     kHelloRecoveryFrames = 1u << 1,
+    // The app tells the user about the PC's newer version of it (Welcome.app_version).
+    kHelloOffersUpdates = 1u << 2,
 };
 
 struct Hello {
@@ -139,6 +141,7 @@ struct Hello {
     ClientSettings settings;  // initial preferences, so the first stream is already right
     uint8_t flags = 0;        // HelloFlags; optional trailing field (older apps omit it)
     uint16_t udp_port = 0;    // Wi-Fi: the device's UDP port for video (0: none); trailing too
+    std::string app_version;  // "0.7.1", for the log; trailing too
 
     void write(ByteWriter& w) const;
     bool read(ByteReader& r);
@@ -157,6 +160,9 @@ struct Welcome {
     std::string host_name;
     uint32_t session_id = 0;
     uint32_t features = 0;  // HostFeatures; optional trailing field (older engines omit it)
+    // Wi-Fi: version of the Android app this PC hands out over HTTP on the same port
+    // (/DisplayMaster.apk). Empty: none, or USB, where adb updates the app. Trailing too.
+    std::string app_version;
 
     void write(ByteWriter& w) const;
     bool read(ByteReader& r);
@@ -354,6 +360,8 @@ struct ClientStats {
     // UDP video (trailing, optional): frames lost for good, data shards rebuilt from parity.
     uint32_t udp_lost_frames = 0;
     uint32_t udp_recovered_shards = 0;
+    // Trailing, optional: times the video decoder broke and was replaced.
+    uint32_t decoder_restarts = 0;
 
     void write(ByteWriter& w) const;
     bool read(ByteReader& r);

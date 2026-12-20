@@ -1,3 +1,4 @@
+using DisplayMaster.Services;
 using DisplayMaster.Views;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -29,12 +30,14 @@ public sealed partial class MainWindow : Window
                                               area.Y + (area.Height - size.Height) / 2, size.Width, size.Height));
         if (AppWindow.Presenter is OverlappedPresenter p)
         {
-            p.PreferredMinimumWidth = 720;
-            p.PreferredMinimumHeight = 520;
+            p.PreferredMinimumWidth = Math.Min((int)(720 * scale), area.Width);
+            p.PreferredMinimumHeight = Math.Min((int)(520 * scale), area.Height);
         }
 
         Nav.Loaded += (_, _) =>
         {
+            // Windows' own word for "Settings" differs from the page's in some languages (Russian).
+            if (Nav.SettingsItem is NavigationViewItem settings) settings.Content = Loc.S("SettingsPage_1/Text");
             if (ContentFrame.Content is SettingsPage) Nav.SelectedItem = Nav.SettingsItem;
         };
         Guide.PropertyChanged += (_, e) =>

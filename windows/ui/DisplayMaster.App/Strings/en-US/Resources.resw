@@ -32,10 +32,10 @@
     <value>Devices</value>
   </data>
   <data name="DevicesPage_2.Title" xml:space="preserve">
-    <value>DisplayMaster engine isn't running</value>
+    <value>DisplayMaster isn't ready</value>
   </data>
   <data name="DevicesPage_2.Message" xml:space="preserve">
-    <value>Starting it now… If this persists, reinstall DisplayMaster.</value>
+    <value>The part that sends the picture to your devices isn't running. DisplayMaster is starting it now, which takes a few seconds.</value>
   </data>
   <data name="DevicesPage_3.Title" xml:space="preserve">
     <value>Accept USB debugging on your device</value>
@@ -458,7 +458,7 @@
     <value>The update needs administrator permission.</value>
   </data>
   <data name="Update_Failed" xml:space="preserve">
-    <value>Update failed: {0}</value>
+    <value>The update didn't work: {0} Try again in a few minutes. If it fails again, click What's new and download the installer there.</value>
   </data>
   <data name="SettingsPage_23.Text" xml:space="preserve">
     <value>Send windows to your device</value>
@@ -489,12 +489,12 @@
     <comment>{0}: device name</comment>
   </data>
   <data name="VideoError_NoEncoder" xml:space="preserve">
-    <value>Neither {0} nor Windows could encode the video. On a Windows N edition, install the Media Feature Pack (Settings › Apps › Optional features). Details: {1}</value>
-    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+    <value>Neither {0} nor Windows could create the video for the device.</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_DriverTooOld" xml:space="preserve">
-    <value>The NVIDIA driver for {0} is too old to encode video. Install NVIDIA driver 471.41 or newer. If there is no newer driver for this graphics card, it can't encode video for DisplayMaster. Details: {1}</value>
-    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+    <value>The NVIDIA driver for {0} is too old to create the video for the device.</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_ThisGpu" xml:space="preserve">
     <value>this PC's graphics card</value>
@@ -625,5 +625,110 @@
   <data name="Guide_Connected" xml:space="preserve">
     <value>{0} is connected</value>
     <comment>{0}: device name</comment>
+  </data>
+  <data name="DevicesPage_Engine.Tips" xml:space="preserve">
+    <value>1. Wait about 10 seconds. This message goes away by itself.
+2. Restart DisplayMaster: right-click its icon next to the clock, choose Quit, then open it again.
+3. Check whether your antivirus blocked DisplayMasterHost.exe, and allow it.
+4. Restart the PC. If that doesn't help, install DisplayMaster again.</value>
+  </data>
+  <data name="ErrorHelp_1.Header" xml:space="preserve">
+    <value>What you can try</value>
+  </data>
+  <data name="ErrorHelp_2.Text" xml:space="preserve">
+    <value>Still not working?</value>
+  </data>
+  <data name="ErrorHelp_3.Text" xml:space="preserve">
+    <value>Saves the log file on your desktop and opens a filled-in report in your browser. Drag the file into the report. You need a GitHub account. Nothing is sent until you submit it.</value>
+  </data>
+  <data name="ErrorHelp_4.Content" xml:space="preserve">
+    <value>Report on GitHub</value>
+  </data>
+  <data name="SettingsPage_29.Content" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="Report_Working" xml:space="preserve">
+    <value>Collecting the logs…</value>
+  </data>
+  <data name="Report_Done" xml:space="preserve">
+    <value>Saved {0} on your desktop. Drag it into the “Log file” box of the report in your browser. It contains device names and network addresses, but no keys and nothing from your screen.</value>
+  </data>
+  <data name="Report_NoBrowser" xml:space="preserve">
+    <value>The browser didn't open. You can report it here: {0}</value>
+  </data>
+  <data name="VideoError_NoEncoderTips" xml:space="preserve">
+    <value>1. Restart the PC, then connect the device again.
+2. Update the graphics driver: get it from NVIDIA, AMD or Intel, or through Windows Update.
+3. Only on a Windows “N” edition (see Windows Settings › System › About): install the Media Feature Pack under Windows Settings › Apps › Optional features.</value>
+  </data>
+  <data name="VideoError_DriverTooOldTips" xml:space="preserve">
+    <value>1. Install NVIDIA driver 471.41 or newer from nvidia.com/drivers, then restart the PC.
+2. No newer driver for this graphics card? On a Windows N edition, install the Media Feature Pack: Windows Settings › Apps › Optional features. The processor can then create the video instead.
+3. Connect the device again.</value>
+  </data>
+  <data name="VideoError_Details" xml:space="preserve">
+    <value>Technical details: {0}</value>
+  </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>The app on {0} needs an update</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>Scan the QR code on the Connection page with the device and install the app from there. Your settings stay. After that, the app tells you itself when there's an update.</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>Scan the QR code on the Connection page with the device and install the app from there. Your settings stay. After that, the app tells you itself when there's an update.</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>Show QR code</value>
+  </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>The app on {0} couldn't be installed or updated</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>The device blocked the installation.</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. Unplug the device and plug it in again. If it asks about the app, allow the installation. If Google Play Protect asks, let it scan the app.
+2. On Xiaomi, Redmi and POCO devices, turn on “Install via USB” in the developer options.
+3. Or turn on Wi-Fi on the Connection page, scan the QR code there with the device and install the app from there.
+4. Is it a work or school device? Its administrator may not allow new apps.</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>The installation wasn't confirmed on the device in time.</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. Unlock the device, unplug it and plug it in again. Watch its screen: if it asks about the app, allow the installation. If Google Play Protect asks, let it scan the app.
+2. Or turn on Wi-Fi on the Connection page, scan the QR code there with the device and install the app from there.</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>The device has a copy of the app that isn't from an official release, so it can't be updated.</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. Uninstall DisplayMaster on the device. For Wi-Fi, you'll have to pair it with this PC again afterwards.
+2. Unplug the device and plug it in again. This PC then installs the right app.</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>The device doesn't have enough free space for the app.</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. Delete files or apps you don't need on the device.
+2. Unplug the device and plug it in again.</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>The app needs Android 7 or newer.</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. Check in the device's settings if there's an Android update.
+2. If not, use another device.</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>Something went wrong during the installation.</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. Unplug the device and plug it in again.
+2. Restart the device and unlock it, then plug it in.
+3. Or turn on Wi-Fi on the Connection page, scan the QR code there with the device and install the app from there.</value>
   </data>
 </root>

@@ -32,10 +32,10 @@
     <value>Geräte</value>
   </data>
   <data name="DevicesPage_2.Title" xml:space="preserve">
-    <value>DisplayMaster-Engine läuft nicht</value>
+    <value>DisplayMaster ist nicht bereit</value>
   </data>
   <data name="DevicesPage_2.Message" xml:space="preserve">
-    <value>Sie wird gerade gestartet… Bleibt diese Meldung, installiere DisplayMaster neu.</value>
+    <value>Der Teil, der das Bild an deine Geräte sendet, läuft nicht. DisplayMaster startet ihn gerade, das dauert ein paar Sekunden.</value>
   </data>
   <data name="DevicesPage_3.Title" xml:space="preserve">
     <value>USB-Debugging auf dem Gerät erlauben</value>
@@ -458,7 +458,7 @@
     <value>Das Update braucht Administratorrechte.</value>
   </data>
   <data name="Update_Failed" xml:space="preserve">
-    <value>Update fehlgeschlagen: {0}</value>
+    <value>Das Update hat nicht geklappt: {0} Versuche es in ein paar Minuten noch einmal. Klappt es wieder nicht, klicke auf „Neuerungen“ und lade das Installationsprogramm dort herunter.</value>
   </data>
   <data name="SettingsPage_23.Text" xml:space="preserve">
     <value>Fenster auf dein Gerät schicken</value>
@@ -489,12 +489,12 @@
     <comment>{0}: device name</comment>
   </data>
   <data name="VideoError_NoEncoder" xml:space="preserve">
-    <value>Weder {0} noch Windows konnte das Video kodieren. Unter einer Windows-N-Edition installiere das Media Feature Pack (Einstellungen › Apps › Optionale Features). Details: {1}</value>
-    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+    <value>Weder {0} noch Windows konnte das Video für das Gerät erzeugen.</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_DriverTooOld" xml:space="preserve">
-    <value>Der NVIDIA-Treiber für {0} ist zu alt, um Video zu kodieren. Installiere den NVIDIA-Treiber 471.41 oder neuer. Gibt es für diese Grafikkarte keinen neueren Treiber, kann sie für DisplayMaster kein Video kodieren. Details: {1}</value>
-    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+    <value>Der NVIDIA-Treiber für {0} ist zu alt, um das Video für das Gerät zu erzeugen.</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_ThisGpu" xml:space="preserve">
     <value>die Grafikkarte dieses PCs</value>
@@ -625,5 +625,110 @@
   <data name="Guide_Connected" xml:space="preserve">
     <value>{0} ist verbunden</value>
     <comment>{0}: device name</comment>
+  </data>
+  <data name="DevicesPage_Engine.Tips" xml:space="preserve">
+    <value>1. Warte etwa 10 Sekunden. Die Meldung verschwindet dann von selbst.
+2. Starte DisplayMaster neu: Rechtsklick auf das Symbol neben der Uhr, „Beenden“ wählen, dann wieder öffnen.
+3. Prüfe, ob dein Virenschutz DisplayMasterHost.exe blockiert hat, und lass die Datei zu.
+4. Starte den PC neu. Hilft das nicht, installiere DisplayMaster noch einmal.</value>
+  </data>
+  <data name="ErrorHelp_1.Header" xml:space="preserve">
+    <value>Das kannst du versuchen</value>
+  </data>
+  <data name="ErrorHelp_2.Text" xml:space="preserve">
+    <value>Klappt es immer noch nicht?</value>
+  </data>
+  <data name="ErrorHelp_3.Text" xml:space="preserve">
+    <value>Speichert die Protokolldatei auf deinem Desktop und öffnet einen ausgefüllten Bericht im Browser. Zieh die Datei in den Bericht. Du brauchst ein GitHub-Konto. Gesendet wird erst etwas, wenn du ihn abschickst.</value>
+  </data>
+  <data name="ErrorHelp_4.Content" xml:space="preserve">
+    <value>Auf GitHub melden</value>
+  </data>
+  <data name="SettingsPage_29.Content" xml:space="preserve">
+    <value>Problem melden</value>
+  </data>
+  <data name="Report_Working" xml:space="preserve">
+    <value>Protokolle werden gesammelt…</value>
+  </data>
+  <data name="Report_Done" xml:space="preserve">
+    <value>{0} liegt auf deinem Desktop. Zieh die Datei im Browser in das Feld „Log file“ des Berichts. Sie enthält Gerätenamen und Netzwerkadressen, aber keine Schlüssel und nichts von deinem Bildschirm.</value>
+  </data>
+  <data name="Report_NoBrowser" xml:space="preserve">
+    <value>Der Browser ließ sich nicht öffnen. Melden kannst du es hier: {0}</value>
+  </data>
+  <data name="VideoError_NoEncoderTips" xml:space="preserve">
+    <value>1. Starte den PC neu und verbinde das Gerät noch einmal.
+2. Aktualisiere den Grafiktreiber: von NVIDIA, AMD oder Intel oder über Windows Update.
+3. Nur bei einer Windows-„N“-Edition (siehe Windows-Einstellungen › System › Info): Installiere das Media Feature Pack unter Windows-Einstellungen › Apps › Optionale Features.</value>
+  </data>
+  <data name="VideoError_DriverTooOldTips" xml:space="preserve">
+    <value>1. Installiere den NVIDIA-Treiber 471.41 oder neuer von nvidia.com/drivers und starte den PC neu.
+2. Kein neuerer Treiber für diese Grafikkarte? Unter einer Windows-N-Edition installiere das Media Feature Pack: Windows-Einstellungen › Apps › Optionale Features. Dann kann der Prozessor das Video erzeugen.
+3. Verbinde das Gerät noch einmal.</value>
+  </data>
+  <data name="VideoError_Details" xml:space="preserve">
+    <value>Technische Details: {0}</value>
+  </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>Die App auf {0} braucht ein Update</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>Scanne mit dem Gerät den QR-Code auf der Seite „Verbindung“ und installiere die App von dort. Deine Einstellungen bleiben erhalten. Danach meldet sich die App selbst, wenn es ein Update gibt.</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>Scanne mit dem Gerät den QR-Code auf der Seite „Verbindung“ und installiere die App von dort. Deine Einstellungen bleiben erhalten. Danach meldet sich die App selbst, wenn es ein Update gibt.</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>QR-Code anzeigen</value>
+  </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>Die App auf {0} konnte nicht installiert oder aktualisiert werden</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>Das Gerät hat die Installation blockiert.</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. Zieh das Kabel ab und steck es wieder ein. Fragt das Gerät nach der App, erlaube die Installation. Fragt Google Play Protect, lass die App scannen.
+2. Auf Geräten von Xiaomi, Redmi und POCO: Schalte in den Entwickleroptionen „Über USB installieren“ ein.
+3. Oder schalte auf der Seite „Verbindung“ WLAN ein, scanne dort mit dem Gerät den QR-Code und installiere die App von dort.
+4. Ist das ein Arbeits- oder Schulgerät? Dann lässt die Verwaltung vielleicht keine neuen Apps zu.</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>Die Installation wurde auf dem Gerät nicht rechtzeitig bestätigt.</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. Entsperre das Gerät, zieh das Kabel ab und steck es wieder ein. Achte auf den Bildschirm: Fragt das Gerät nach der App, erlaube die Installation. Fragt Google Play Protect, lass die App scannen.
+2. Oder schalte auf der Seite „Verbindung“ WLAN ein, scanne dort mit dem Gerät den QR-Code und installiere die App von dort.</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>Auf dem Gerät ist eine Kopie der App, die nicht aus einer offiziellen Version stammt. Sie lässt sich nicht aktualisieren.</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. Deinstalliere DisplayMaster auf dem Gerät. Für WLAN musst du es danach neu mit diesem PC koppeln.
+2. Zieh das Kabel ab und steck es wieder ein. Dieser PC installiert dann die richtige App.</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>Auf dem Gerät ist nicht genug Speicherplatz für die App frei.</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. Lösche auf dem Gerät Dateien oder Apps, die du nicht brauchst.
+2. Zieh das Kabel ab und steck es wieder ein.</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>Die App braucht Android 7 oder neuer.</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. Sieh in den Einstellungen des Geräts nach, ob es ein Android-Update gibt.
+2. Wenn nicht, nimm ein anderes Gerät.</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>Bei der Installation ist etwas schiefgegangen.</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. Zieh das Kabel ab und steck es wieder ein.
+2. Starte das Gerät neu, entsperre es und steck das Kabel ein.
+3. Oder schalte auf der Seite „Verbindung“ WLAN ein, scanne dort mit dem Gerät den QR-Code und installiere die App von dort.</value>
   </data>
 </root>

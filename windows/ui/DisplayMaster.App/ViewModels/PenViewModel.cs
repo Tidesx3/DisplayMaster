@@ -15,8 +15,8 @@ public sealed partial class PenViewModel : ObservableObject
     public const double GraphSize = 220;
     private const double MaxFeel = 100;  // slider range -100..100 -> gamma 2.5^(-1..1)
 
-    private readonly HostClient _host;
     private readonly DispatcherQueueTimer _debounce;
+    private readonly EngineSetting<(double Min, double Max, double Gamma)> _curve;
     private bool _loaded;
 
     /// <summary>Ignore pressure below this (0..0.5).</summary>
@@ -32,24 +32,29 @@ public sealed partial class PenViewModel : ObservableObject
     /// </summary>
     [ObservableProperty] public partial Point[] CurvePoints { get; set; } = [];
 
+    /// <summary>Not before the engine reported its saved curve: a change would overwrite it.</summary>
+    public bool CanEdit => _loaded;
+
     public double Gamma => Math.Pow(2.5, Feel / MaxFeel);
     public string FeelText => Math.Abs(Feel) < 5 ? Loc.S("Feel_Linear") : Feel < 0 ? Loc.S("Feel_Softer") : Loc.S("Feel_Firmer");
 
     public PenViewModel(HostClient host, DispatcherQueue dispatcher)
     {
-        _host = host;
+        _curve = new(c => host.SetPenAsync(c.Min, c.Max, c.Gamma));
         _debounce = dispatcher.CreateTimer();
         _debounce.Interval = TimeSpan.FromMilliseconds(300);
         _debounce.IsRepeating = false;
-        _debounce.Tick += async (_, _) => await _host.SetPenAsync(MinPercent / 100, MaxPercent / 100, Gamma);
+        _debounce.Tick += (_, _) => _curve.Set((MinPercent / 100, MaxPercent / 100, Gamma));
         UpdateCurve();
     }
 
     /// <summary>Takes the engine's saved curve once; afterwards the sliders are the source of truth.</summary>
     public void Load(PenCurve curve)
     {
+        _curve.OnStatus();  // sends a change again that the engine didn't get
         if (_loaded) return;
         _loaded = true;
+        OnPropertyChanged(nameof(CanEdit));
         _suppressSend = true;
         MinPercent = Math.Round(curve.Min * 100);
         MaxPercent = Math.Round(curve.Max * 100);

@@ -33,6 +33,25 @@ static_assert(dm::nvenc_api(NVENCAPI_MAJOR_VERSION, NVENCAPI_MINOR_VERSION) == d
 namespace dm {
 namespace {
 
+// The driver's status as its name in nvEncodeAPI.h, for the log.
+std::string status_name(NVENCSTATUS st) {
+    const char* name = nullptr;
+    switch (st) {
+        case NV_ENC_ERR_NO_ENCODE_DEVICE: name = "NO_ENCODE_DEVICE"; break;
+        case NV_ENC_ERR_UNSUPPORTED_DEVICE: name = "UNSUPPORTED_DEVICE"; break;
+        case NV_ENC_ERR_DEVICE_NOT_EXIST: name = "DEVICE_NOT_EXIST, the graphics driver restarted"; break;
+        case NV_ENC_ERR_OUT_OF_MEMORY: name = "OUT_OF_MEMORY, too little video memory or too many recordings/streams"; break;
+        case NV_ENC_ERR_INCOMPATIBLE_CLIENT_KEY: name = "INCOMPATIBLE_CLIENT_KEY, too many recordings/streams at once"; break;
+        case NV_ENC_ERR_INVALID_PARAM: name = "INVALID_PARAM"; break;
+        case NV_ENC_ERR_INVALID_VERSION: name = "INVALID_VERSION, the driver is too old"; break;
+        case NV_ENC_ERR_UNSUPPORTED_PARAM: name = "UNSUPPORTED_PARAM"; break;
+        case NV_ENC_ERR_ENCODER_BUSY: name = "ENCODER_BUSY"; break;
+        case NV_ENC_ERR_GENERIC: name = "GENERIC"; break;
+        default: break;
+    }
+    return std::to_string(st) + (name ? std::string(" (") + name + ")" : "");
+}
+
 #if NVENCAPI_MAJOR_VERSION < 12
 // SDK 11 takes plain ITU-T H.273 numbers here; later SDKs name them.
 constexpr uint32_t NV_ENC_VUI_VIDEO_FORMAT_UNSPECIFIED = 5;
@@ -85,7 +104,7 @@ public:
             enc_ = nullptr;  // e.g. not an NVIDIA device, or every encoder session in use
             if (st == NV_ENC_ERR_NO_ENCODE_DEVICE || st == NV_ENC_ERR_UNSUPPORTED_DEVICE)
                 return unsupported("no_encoder", strprintf("this GPU has no NVENC (error %d)", st));
-            DM_LOGD("NVENC: opening an encode session failed %d", st);
+            DM_LOGD("NVENC: opening an encode session failed: %s", status_name(st).c_str());
             return InitResult::Failed;
         }
 
@@ -171,8 +190,8 @@ public:
         init_params_.encodeConfig = &config_;
         NVENCSTATUS st = nv_.nvEncInitializeEncoder(enc_, &init_params_);
         if (st != NV_ENC_SUCCESS) {
-            DM_LOGW("NVENC: nvEncInitializeEncoder(%s %ux%u) failed %d", codec_name(cfg.codec), cfg.width,
-                    cfg.height, st);
+            DM_LOGW("NVENC: nvEncInitializeEncoder(%s %ux%u) failed: %s", codec_name(cfg.codec), cfg.width,
+                    cfg.height, status_name(st).c_str());
             return InitResult::Failed;
         }
 
@@ -219,7 +238,7 @@ public:
                 nv_.nvEncUnlockBitstream(enc_, bitstream_);
             }
         } else {
-            DM_LOGE("NVENC: encode failed %d", st);
+            DM_LOGE("NVENC: encoding a frame failed: %s", status_name(st).c_str());
         }
         nv_.nvEncUnmapInputResource(enc_, map.mappedResource);
         return ok;

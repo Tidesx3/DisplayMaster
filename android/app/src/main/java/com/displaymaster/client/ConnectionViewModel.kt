@@ -73,6 +73,7 @@ class ConnectionViewModel(app: Application) : AndroidViewModel(app), NativeClien
     val client = NativeClient(this)
     val discovery = PcDiscovery(app)
     private val pairing = Pairing(app)
+    val updater = AppUpdater(app, viewModelScope)
     @Volatile private var pendingPcKey: String? = null
 
     /** Address, port and transport of the last attempt, for "Retry". */
@@ -227,6 +228,11 @@ class ConnectionViewModel(app: Application) : AndroidViewModel(app), NativeClien
     override fun onVideoConfig(config: VideoConfig) = _state.update { it.copy(video = config) }
 
     override fun onHostFeatures(features: Int) = _state.update { it.copy(hostFeatures = features) }
+
+    override fun onAppOffer(version: String) {
+        val (address, port) = lastTarget ?: return
+        updater.offer(version, address, port)
+    }
 
     override fun onWindowList(windows: List<PcWindow>) =
         _windowSheet.update { it?.copy(loading = false, windows = windows) }

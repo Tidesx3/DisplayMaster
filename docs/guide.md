@@ -102,8 +102,18 @@ To stop it completely, right-click the tray icon and choose **Quit**.
 ## Updates
 
 DisplayMaster checks for new versions twice a day. When one is available, click **Update now**.
-It downloads, checks and installs the update for you (one admin prompt). Devices connected over
-USB get the matching Android app automatically.
+It downloads, checks and installs the update for you (one admin prompt).
+
+The Android app comes from your PC, always in the matching version:
+
+- **Over USB**, the PC updates it when you plug the device in.
+- **Over Wi-Fi**, the app hears about the new version when you connect. When you disconnect, its home
+  screen shows **Update**: your browser downloads the app from your PC, then you open the file and
+  confirm. Chrome says about every app file that it might be harmful. If *Google Play Protect* asks
+  about the app, let it scan it.
+
+Apps older than 0.7.1 can't do this yet. Scan the **QR code** on the Connection page once, or plug
+the device in.
 
 ## Tips for specific devices
 
@@ -115,9 +125,18 @@ USB get the matching Android app automatically.
 
 ## Troubleshooting
 
+**The Android app doesn't update over Wi-Fi**
+- On Samsung devices, **Auto Blocker** stops installs like this. You find it in *Settings → Security
+  and privacy*. It's on by default on newer ones.
+- Work and school devices may not allow it at all. Plug the device in instead, or ask its administrator.
+
 **My device isn't detected over USB**
 - Make sure **USB debugging** is on and you tapped **Allow** on the device.
 - Try a different cable. Some cables only charge and can't transfer data.
+
+**The app doesn't install over USB**
+- The PC app's Devices page says why, with the steps that fit, for example when the device blocked
+  it or has no free space.
 
 **My PC doesn't show up over Wi-Fi**
 - Both devices must be on the **same network**.
@@ -125,9 +144,13 @@ USB get the matching Android app automatically.
   Wi-Fi connections on private networks for your safety.
 - Try typing the address shown on the PC's Connection page.
 
+**An error message shows up**
+Open **What you can try** right below it: the steps there fit that error.
+
 **Something else is wrong**
-Go to **Settings → Export logs**. This saves `DisplayMaster-logs-<date>.txt` to your desktop.
-Attach it when you [open an issue](https://github.com/Tidesx3/DisplayMaster/issues/new/choose).
+In the PC app, go to **Settings → Report a problem**. This saves `DisplayMaster-logs-<date>.txt` to your
+desktop and opens a filled-in report on GitHub. Drag the file into it and submit it.
+The Android app has the same under **What you can try → Report on GitHub**, but the log is on the PC.
 The file contains device names and IP addresses, but **no keys and nothing from your screen**.
 If the app won't open at all, run `DisplayMaster.exe --export-logs` instead.
 

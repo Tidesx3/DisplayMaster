@@ -70,7 +70,7 @@ It's free and open source, with no account and no ads.
 - 🪟 **Move windows easily:** tap once on the device, or press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Win</kbd> + <kbd>→</kbd> on the PC.
 - 🔒 **Private:** Wi-Fi is encrypted, off by default, and every new device needs your OK.
 - 👥 **Several devices at once**, if one extra screen isn't enough.
-- 🌍 **English, German, Simplified Chinese and Japanese.**
+- 🌍 **12 languages:** English, German, Spanish, Portuguese (Brazil), French, Italian, Polish, Russian, Turkish, Japanese, Korean and Simplified Chinese.
 
 ## Get started
 
@@ -142,7 +142,7 @@ No, only with Android devices and Windows PCs.
 <summary><b>My device doesn't show up, or something else is wrong</b></summary>
 <br>
 
-The guide has a [troubleshooting section](docs/guide.md#troubleshooting). If that doesn't help, [open an issue](https://github.com/Tidesx3/DisplayMaster/issues/new/choose) and attach your logs (**Settings → Export logs**).
+The guide has a [troubleshooting section](docs/guide.md#troubleshooting). If that doesn't help, [open an issue](https://github.com/Tidesx3/DisplayMaster/issues/new/choose) and attach your logs. **Settings → Report a problem** in the PC app does both for you.
 </details>
 
 ## Coming soon

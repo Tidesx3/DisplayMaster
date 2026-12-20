@@ -96,7 +96,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
     private readonly HostClient _host = new();
     private readonly DispatcherQueueTimer _timer;
-    private readonly EngineSwitch _wifiSwitch;
+    private readonly EngineSetting<bool> _wifiSwitch;
     private bool _polling;
 
     public ObservableCollection<DeviceViewModel> Devices { get; } = new();
@@ -153,7 +153,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             OnPropertyChanged(nameof(NoDevices));
             OnPropertyChanged(nameof(DeviceCountText));
         };
-        _wifiSwitch = new EngineSwitch(_host.SetWifiAsync);
+        _wifiSwitch = new EngineSetting<bool>(_host.SetWifiAsync);
         Pen = new PenViewModel(_host, dispatcher);
         Update = new UpdateViewModel(dispatcher);
         Settings = new SettingsViewModel(_host, dispatcher);
@@ -198,7 +198,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             _applyingHostState = false;
             SyncDevices(status?.Sessions ?? new List<SessionInfo>());
             SyncTrusted(status?.Trusted ?? new List<TrustedDevice>());
-            SyncVideoError(status?.VideoError);
+            SyncVideoError(status);
+            SyncInstallError(status);
+            SyncOutdatedApp(status?.Sessions ?? new List<SessionInfo>());
             var pending = status?.Pending ?? new List<PendingDevice>();
             foreach (var p in pending)
                 if (_announcedApprovals.Add(p.Id)) ApprovalRequested?.Invoke(p);
@@ -245,48 +247,67 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         DevicesChanged?.Invoke(Devices.Count);
     }
 
-    // ---- Video that couldn't start (no usable encoder on this PC)
+    // ---- Errors from the engine, as banners on the Devices page
 
-    [ObservableProperty] public partial string VideoErrorTitle { get; set; } = "";
-    [ObservableProperty] public partial string VideoErrorText { get; set; } = "";
-    /// <summary>Shown on the Devices page; closing the banner hides that error (a new one shows again).</summary>
-    [ObservableProperty] public partial bool HasVideoError { get; set; }
+    /// <summary>Video couldn't start: no usable encoder on this PC.</summary>
+    public ErrorBanner VideoProblem { get; } = new();
+    /// <summary>The app couldn't be installed or updated over USB.</summary>
+    public ErrorBanner InstallProblem { get; } = new();
 
-    /// <summary>A new video error (title, text), for a notification.</summary>
-    public event Action<string, string>? VideoErrorRaised;
-    private int _videoErrorId, _dismissedVideoErrorId;
-    private bool _syncingVideoError;
-
-    private void SyncVideoError(VideoError? error)
+    private void SyncVideoError(StatusResponse? status)
     {
-        _syncingVideoError = true;
-        try
+        if (status?.VideoError is not { } error)
         {
-            if (error is null)
-            {
-                HasVideoError = false;
-                return;
-            }
-            var gpu = string.IsNullOrEmpty(error.Gpu) ? Loc.S("VideoError_ThisGpu") : error.Gpu;
-            VideoErrorTitle = Loc.F("VideoError_Title", error.Device);
-            VideoErrorText = Loc.F(error.Code == "driver_too_old" ? "VideoError_DriverTooOld" : "VideoError_NoEncoder",
-                                   gpu, error.Detail);
-            HasVideoError = error.Id != _dismissedVideoErrorId;
-            if (error.Id != _videoErrorId)
-            {
-                _videoErrorId = error.Id;
-                VideoErrorRaised?.Invoke(VideoErrorTitle, VideoErrorText);
-            }
+            VideoProblem.Hide(solved: status is not null);
+            return;
         }
-        finally
-        {
-            _syncingVideoError = false;
-        }
+        var kind = error.Code == "driver_too_old" ? "VideoError_DriverTooOld" : "VideoError_NoEncoder";
+        VideoProblem.Show(error.Id, Loc.F("VideoError_Title", error.Device),
+            Loc.F(kind, string.IsNullOrEmpty(error.Gpu) ? Loc.S("VideoError_ThisGpu") : error.Gpu), Loc.S(kind + "Tips"),
+            error.Detail, $"Video couldn't start: {error.Code}\n{error.Gpu}: {error.Detail}");
     }
 
-    partial void OnHasVideoErrorChanged(bool value)
+    private void SyncInstallError(StatusResponse? status)
     {
-        if (!value && !_syncingVideoError) _dismissedVideoErrorId = _videoErrorId;  // the user closed it
+        if (status?.AppInstallError is not { } error)
+        {
+            InstallProblem.Hide(solved: status is not null);
+            return;
+        }
+        var kind = error.Code switch
+        {
+            "blocked" => "InstallError_Blocked",
+            "no_answer" => "InstallError_NoAnswer",
+            "other_key" => "InstallError_OtherKey",
+            "storage" => "InstallError_Storage",
+            "old_android" => "InstallError_OldAndroid",
+            _ => "InstallError_Failed",
+        };
+        InstallProblem.Show(error.Id, Loc.F("InstallError_Title", error.Device), Loc.S(kind), Loc.S(kind + "Tips"),
+            error.Detail, $"The Android app couldn't be installed over USB: {error.Code}\n{error.Detail}");
+    }
+
+    // ---- A Wi-Fi device whose app is older than this PC's and doesn't offer updates yet (0.7.0 and older)
+
+    /// <summary>Stays after the device disconnects, so the user can follow it while installing.</summary>
+    [ObservableProperty] public partial bool HasOutdatedApp { get; set; }
+    [ObservableProperty] public partial string OutdatedAppTitle { get; set; } = "";
+    /// <summary>A device with an outdated app (title, text), once per device, for a notification.</summary>
+    public event Action<string, string>? OutdatedAppFound;
+    private readonly HashSet<string> _announcedOutdated = new();
+    private string _outdatedDevice = "";
+
+    private void SyncOutdatedApp(List<SessionInfo> sessions)
+    {
+        if (HasOutdatedApp && sessions.Any(s => s.Name == _outdatedDevice && !s.AppOutdated)) HasOutdatedApp = false;  // done
+        foreach (var s in sessions.Where(s => s.AppOutdated))
+        {
+            if (!_announcedOutdated.Add(s.Name)) continue;
+            _outdatedDevice = s.Name;
+            OutdatedAppTitle = Loc.F("OutdatedApp_Title", s.Name);
+            HasOutdatedApp = true;
+            OutdatedAppFound?.Invoke(OutdatedAppTitle, Loc.S("OutdatedApp_Text"));
+        }
     }
 
     private void SyncTrusted(List<TrustedDevice> trusted)

@@ -62,7 +62,13 @@ bool DdaCapture::duplicate() {
     HRESULT hr = output_->DuplicateOutput1(device_.Get(), 0, ARRAYSIZE(formats), formats, &dup_);
     if (FAILED(hr)) {
         // E_ACCESSDENIED: secure desktop (UAC / lock screen) is showing.
-        if (hr != last_dup_error_) DM_LOGW("DDA: DuplicateOutput1 failed %s", hr_string(hr).c_str());
+        if (hr != last_dup_error_) {
+            const char* why = hr == E_ACCESSDENIED ? "the lock screen or an admin prompt is showing; it goes on afterwards"
+                              : hr == DXGI_ERROR_NOT_CURRENTLY_AVAILABLE ? "too many apps are capturing the screen"
+                              : hr == DXGI_ERROR_UNSUPPORTED ? "this screen can't be captured on this graphics card"
+                                                             : "trying again";
+            DM_LOGW("Screen capture can't start: %s. DuplicateOutput1 %s", why, hr_string(hr).c_str());
+        }
         last_dup_error_ = hr;
         return false;
     }

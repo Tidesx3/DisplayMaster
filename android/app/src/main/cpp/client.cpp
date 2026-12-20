@@ -1,5 +1,7 @@
 #include "client.h"
 
+#include "app_log.h"
+
 #include <algorithm>
 #include <android/log.h>
 #include <arpa/inet.h>
@@ -13,7 +15,7 @@
 #include <unistd.h>
 
 #define LOG_TAG "DMClient"
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+#define LOGI(...) app_log(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 
 namespace dm {
 namespace {
@@ -25,11 +27,13 @@ uint64_t mono_us() {
 }
 
 int connect_tcp(const std::string& host, uint16_t port, std::string& error) {
+    int why = ETIMEDOUT;
     addrinfo hints{};
     hints.ai_family = AF_UNSPEC;
     hints.ai_socktype = SOCK_STREAM;
     addrinfo* res = nullptr;
     if (getaddrinfo(host.c_str(), std::to_string(port).c_str(), &hints, &res) != 0 || !res) {
+        LOGI("can't find the PC by its name");
         error = "Can't resolve " + host;
         return -1;
     }
@@ -40,11 +44,14 @@ int connect_tcp(const std::string& host, uint16_t port, std::string& error) {
         timeval tv{5, 0};
         setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof tv);
         if (::connect(fd, a->ai_addr, a->ai_addrlen) == 0) break;
+        why = errno == EINPROGRESS ? ETIMEDOUT : errno;  // how Linux reports a connect() that ran out of time
         close(fd);
         fd = -1;
     }
     freeaddrinfo(res);
     if (fd < 0) {
+        // Refused: the PC is there but nothing listens. Timed out: wrong network, PC asleep or a firewall.
+        LOGI("can't reach the PC on port %u: %s", port, strerror(why));
         error = "Can't reach " + host + ":" + std::to_string(port) + " - is DisplayMaster running on the PC?";
         return -1;
     }
@@ -90,13 +97,7 @@ void Client::disconnect() {
         running_ = false;
         const int fd = sock_.exchange(-1);  // mark user cancellation before waking run()
         if (fd >= 0) {
-            // Goodbye is best-effort. Never wait behind an input send to a stalled PC.
-            std::unique_lock writer(send_mu_, std::try_to_lock);
-            if (writer) {
-                auto bye = proto::encode(proto::Bye{"disconnected on the device"});
-                if (channel_) bye = channel_->seal(bye);
-                ::send(fd, bye.data(), bye.size(), MSG_NOSIGNAL | MSG_DONTWAIT);
-            }
+            say_bye_locked(fd, "disconnected on the device");
             shutdown(fd, SHUT_RDWR);
         }
     }
@@ -106,6 +107,7 @@ void Client::disconnect() {
     decoder_.release();
     have_config_ = false;
     decoder_failed_ = false;
+    decoder_restart_us_ = 0;
 }
 
 void Client::confirm_pairing(bool codes_match) {
@@ -132,6 +134,15 @@ void Client::set_surface(ANativeWindow* window) {
     reconfigure_decoder_locked();
 }
 
+void Client::say_bye_locked(int fd, const std::string& reason) {
+    // Best-effort, for the PC's log. Never wait behind an input send to a stalled PC.
+    std::unique_lock writer(send_mu_, std::try_to_lock);
+    if (!writer) return;
+    auto bye = proto::encode(proto::Bye{reason});
+    if (channel_) bye = channel_->seal(bye);
+    ::send(fd, bye.data(), bye.size(), MSG_NOSIGNAL | MSG_DONTWAIT);
+}
+
 void Client::decoder_failed_locked() {
     // Called on the UI, TCP or UDP thread. Never join a worker or notify the UI
     // under dec_mu_. The receive loop owns teardown and the final state change.
@@ -139,7 +150,11 @@ void Client::decoder_failed_locked() {
     running_ = false;
     std::lock_guard lock(state_mu_);
     const int fd = sock_;
-    if (fd >= 0) shutdown(fd, SHUT_RDWR);
+    if (fd < 0) return;
+    const char* codec = config_.codec == proto::Codec::H264 ? "H.264" : config_.codec == proto::Codec::AV1 ? "AV1" : "HEVC";
+    say_bye_locked(fd, std::string("the device can't play the video (") + codec + " " + std::to_string(config_.width) +
+                           "x" + std::to_string(config_.height) + ", " + decoder_.error() + ")");
+    shutdown(fd, SHUT_RDWR);
 }
 
 void Client::reconfigure_decoder_locked() {
@@ -220,6 +235,7 @@ bool Client::handshake(int fd, const noise::Key& identity, proto::FrameParser& p
 void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optional<noise::Key> identity) {
     sdk_int_ = hello.sdk_int;
     pairing_code_.clear();  // USB has none; don't show a previous Wi-Fi connection's code
+    LOGI("connecting over %s, app %s", hello.transport == proto::Transport::UsbAdb ? "USB" : "Wi-Fi", hello.app_version.c_str());
     listener_->on_state(ClientListener::kConnecting, host);
     std::string error;
     const int fd = connect_tcp(host, port, error);
@@ -238,12 +254,14 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
     std::vector<uint8_t> buf(256 * 1024);
     bool welcomed = false;
     std::string end_reason = "The PC closed the connection";
+    bool tell_pc = false;  // we end it: the PC's log should say why
 
     if (running_ && identity && !handshake(fd, *identity, parser, end_reason)) running_ = false;
     {
         std::lock_guard lock(state_mu_);
         if (need_confirmation_) hello.flags |= proto::kHelloConfirmPairing;  // the PC shows its code too
         hello.flags |= proto::kHelloRecoveryFrames;  // UDP losses are repaired without keyframes
+        hello.flags |= proto::kHelloOffersUpdates;   // AppUpdater.kt
         // Declined before Hello (auto-connect to an unknown PC): leave without the PC asking anyone.
         if (need_confirmation_ && pair_decision_ == 0) {
             end_reason = "Pairing cancelled";
@@ -270,6 +288,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
             if (channel_) {
                 if (outer.header.type != proto::MsgType::Encrypted || !channel_->open(outer.payload, msg)) {
                     end_reason = "Data from the PC failed verification";
+                    tell_pc = true;
                     running_ = false;
                     break;
                 }
@@ -284,6 +303,9 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
                 auto w = msg.header.type == proto::MsgType::Welcome ? proto::decode<proto::Welcome>(msg.payload)
                                                                     : std::nullopt;
                 if (!w || !w->accepted) {
+                    // Too old (or new) to talk to this PC: its version of the app still helps.
+                    if (w && w->version != proto::kVersion && !w->app_version.empty())
+                        listener_->on_app_offer(w->app_version);
                     end_reason = w ? w->reason : "Unexpected reply from the PC";
                     running_ = false;
                     break;
@@ -291,12 +313,14 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
                 // New PC: no streaming (or input) until the user confirmed the code here too.
                 if (!wait_for_pairing_confirmation()) {
                     if (running_) end_reason = "Pairing cancelled";
+                    tell_pc = true;
                     running_ = false;
                     break;
                 }
                 welcomed = true;
-                LOGI("connected to %s", w->host_name.c_str());
+                LOGI("connected, waiting for video");
                 listener_->on_host_features(w->features);
+                if (!w->app_version.empty()) listener_->on_app_offer(w->app_version);
                 listener_->on_state(ClientListener::kConnected, w->host_name);
                 continue;
             }
@@ -309,6 +333,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
         }
         if (parser.error()) {
             end_reason = "Corrupt data from the PC";
+            tell_pc = true;
             break;
         }
         if (running_) tick_stats();
@@ -319,7 +344,10 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
         std::lock_guard lock(state_mu_);
         running_ = false;
         user_initiated = sock_.exchange(-1) < 0;
-        if (!user_initiated) shutdown(fd, SHUT_RDWR);
+        if (!user_initiated) {
+            if (tell_pc) say_bye_locked(fd, end_reason);
+            shutdown(fd, SHUT_RDWR);
+        }
     }
     stop_udp();
     if (udp_fd_ >= 0) {
@@ -338,6 +366,7 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
         have_config_ = false;
         if (decoder_failed_) end_reason = "This device can't decode the video format";
     }
+    LOGI("session ended: %s", user_initiated ? "disconnected on the device" : end_reason.c_str());
     listener_->on_state(user_initiated ? ClientListener::kDisconnected : ClientListener::kError,
                         user_initiated ? std::string() : end_reason);
 }
@@ -391,7 +420,19 @@ void Client::on_frame(const proto::VideoFrame& f) {
         std::lock_guard lock(dec_mu_);
         if (!running_ || !decoder_.ready()) return;  // no surface yet; a keyframe is requested once it exists
         r = decoder_.feed(f);
-        if (r == Decoder::Feed::Error) decoder_failed_locked();
+        if (r == Decoder::Feed::Error) {
+            // A codec can break mid-stream (e.g. Android takes it back for another app): start a
+            // new one, which asks for a keyframe. Give up if that one breaks right away too.
+            const uint64_t now = mono_us();
+            if (decoder_restart_us_ && now - decoder_restart_us_ < kDecoderRestartUs) {
+                decoder_failed_locked();
+            } else {
+                LOGI("starting a new decoder");
+                ++decoder_restarts_;
+                decoder_restart_us_ = now;
+                reconfigure_decoder_locked();
+            }
+        }
     }
     if (r == Decoder::Feed::NeedKeyframe) request_keyframe();
 }
@@ -506,7 +547,7 @@ void Client::tick_stats() {
     s.lost_frames = lost;
     listener_->on_stats(s);
     send(proto::ClientStats{ds.decoded, ds.dropped, ds.avg_decode_us, static_cast<uint32_t>(elapsed / 1000), lost,
-                            udp_recovered_.exchange(0)});
+                            udp_recovered_.exchange(0), decoder_restarts_.exchange(0)});
     stats_start_us_ = now;
     bytes_ = 0;
 }

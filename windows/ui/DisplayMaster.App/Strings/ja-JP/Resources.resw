@@ -32,10 +32,10 @@
     <value>デバイス</value>
   </data>
   <data name="DevicesPage_2.Title" xml:space="preserve">
-    <value>DisplayMaster エンジンが実行されていません</value>
+    <value>DisplayMaster の準備ができていません</value>
   </data>
   <data name="DevicesPage_2.Message" xml:space="preserve">
-    <value>起動しています… この状態が続く場合は DisplayMaster を再インストールしてください。</value>
+    <value>デバイスに映像を送る部分が動作していません。DisplayMaster が起動しています。数秒かかります。</value>
   </data>
   <data name="DevicesPage_3.Title" xml:space="preserve">
     <value>デバイスで USB デバッグを許可してください</value>
@@ -195,7 +195,7 @@ USB デバッグを有効にしたデバイスをつなぐと自動で接続し�
   </data>
   <data name="ConnectionPage_10.Text" xml:space="preserve">
     <value>スマートフォンのカメラでこれを読み取ってこの PC からダウンロードし、ファイルを開いてインストールしてください。
-初回はブラウザーからのインストールを許可するよう、 Android に求められる場合があります。</value>
+初回はブラウザーからのインストールを許可するよう、Android に求められる場合があります。</value>
   </data>
   <data name="ConnectionPage_11.Text" xml:space="preserve">
     <value>許可済みのデバイス</value>
@@ -400,8 +400,7 @@ DisplayMaster を開く・終了するには、
     <value>{0}（{1}）</value>
   </data>
   <data name="Video_EncoderCpu" xml:space="preserve">
-    <value>CPUでエンコード中: DisplayMaster が使えるビデオ エンコーダーがグラフィックス カードにないため、
-画面は約 1920 × 1200、60 Hz に制限されます</value>
+    <value>CPU でエンコード中: DisplayMaster が使えるビデオ エンコーダーがグラフィックス カードにないため、画面は約 1920 × 1200、60 Hz に制限されます</value>
   </data>
   <data name="Devices_None" xml:space="preserve">
     <value>接続中のデバイスはありません</value>
@@ -470,7 +469,7 @@ DisplayMaster を開く・終了するには、
     <value>アップデートには管理者の許可が必要です。</value>
   </data>
   <data name="Update_Failed" xml:space="preserve">
-    <value>アップデートに失敗しました: {0}</value>
+    <value>アップデートできませんでした: {0} 数分後にもう一度お試しください。それでも失敗する場合は［新機能］をクリックし、そこからインストーラーをダウンロードしてください。</value>
   </data>
   <data name="SettingsPage_23.Text" xml:space="preserve">
     <value>ウィンドウをデバイスに送る</value>
@@ -504,13 +503,12 @@ DisplayMaster を開く・終了するには、
     <comment>{0}: device name</comment>
   </data>
   <data name="VideoError_NoEncoder" xml:space="preserve">
-    <value>{0} でも Windows でも映像をエンコードできませんでした。Windows の N エディションの場合は、Media Feature Pack をインストールしてください（設定 › アプリ › オプション機能）。
-詳細: {1}</value>
-    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+    <value>{0} でも Windows でも、デバイス用の映像を作成できませんでした。</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_DriverTooOld" xml:space="preserve">
-    <value>{0} の NVIDIA ドライバーが古いため、映像をエンコードできません。NVIDIA ドライバー 471.41 以降をインストールしてください。このグラフィックス カード用の新しいドライバーがない場合、DisplayMaster 用に映像をエンコードすることはできません。詳細: {1}</value>
-    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+    <value>{0} の NVIDIA ドライバーが古いため、デバイス用の映像を作成できません。</value>
+    <comment>{0}: graphics card name</comment>
   </data>
   <data name="VideoError_ThisGpu" xml:space="preserve">
     <value>この PC のグラフィックス カード</value>
@@ -545,8 +543,7 @@ QR コードを読み取ってアプリを入手します。</value>
     <value>［設定］›［デバイス情報］（または［タブレット情報］）を開き、［ビルド番号］を 7 回タップします。Samsung のデバイスでは［ソフトウェア情報］の中にあります。</value>
   </data>
   <data name="GuideView_10.Text" xml:space="preserve">
-    <value>次に［設定］で［開発者向けオプション］を開き、（機種によっては［システム］の中）
-［USB デバッグ］をオンにします。</value>
+    <value>次に［設定］で［開発者向けオプション］（機種によっては［システム］の中）を開き、［USB デバッグ］をオンにします。</value>
   </data>
   <data name="GuideView_11.Text" xml:space="preserve">
     <value>Samsung のデバイスでグレー表示になっている場合は、先に［設定］›［セキュリティとプライバシー］で［自動ブロッカー］をオフにしてください。</value>
@@ -591,7 +588,7 @@ QR コードを読み取ってアプリを入手します。</value>
     <value>「このネットワーク上」に表示されます。表示されない場合は、このアドレスを入力してください:</value>
   </data>
   <data name="GuideView_24.Text" xml:space="preserve">
-    <value>両方の画面にコードが表示されます。コードが一致したら、PC で［許可］をクリックし、デバイスで「コードが一致」をタップします。</value>
+    <value>両方の画面にコードが表示されます。コードが一致したら、PC で［許可］をクリックし、デバイスで「コード一致」をタップします。</value>
   </data>
   <data name="GuideView_25.Text" xml:space="preserve">
     <value>準備が整いました。知っておくと便利なことが 3 つあります:</value>
@@ -644,5 +641,110 @@ QR コードを読み取ってアプリを入手します。</value>
   <data name="Guide_Connected" xml:space="preserve">
     <value>{0} が接続されました</value>
     <comment>{0}: device name</comment>
+  </data>
+  <data name="DevicesPage_Engine.Tips" xml:space="preserve">
+    <value>1. 10 秒ほど待ってください。このメッセージは自動で消えます。
+2. DisplayMaster を再起動してください。時計の横のアイコンを右クリックして［終了］を選び、もう一度開きます。
+3. ウイルス対策ソフトが DisplayMasterHost.exe をブロックしていないか確認し、許可してください。
+4. PC を再起動してください。それでも直らない場合は、DisplayMaster をもう一度インストールしてください。</value>
+  </data>
+  <data name="ErrorHelp_1.Header" xml:space="preserve">
+    <value>お試しいただけること</value>
+  </data>
+  <data name="ErrorHelp_2.Text" xml:space="preserve">
+    <value>まだ解決しませんか？</value>
+  </data>
+  <data name="ErrorHelp_3.Text" xml:space="preserve">
+    <value>ログ ファイルをデスクトップに保存し、記入済みの報告をブラウザーで開きます。ファイルを報告にドラッグしてください。GitHub アカウントが必要です。送信するまで何も送られません。</value>
+  </data>
+  <data name="ErrorHelp_4.Content" xml:space="preserve">
+    <value>GitHub で報告</value>
+  </data>
+  <data name="SettingsPage_29.Content" xml:space="preserve">
+    <value>問題を報告</value>
+  </data>
+  <data name="Report_Working" xml:space="preserve">
+    <value>ログを収集しています…</value>
+  </data>
+  <data name="Report_Done" xml:space="preserve">
+    <value>{0} をデスクトップに保存しました。ブラウザーの報告の「Log file」欄にドラッグしてください。デバイス名とネットワーク アドレスは含まれますが、鍵や画面の内容は含まれません。</value>
+  </data>
+  <data name="Report_NoBrowser" xml:space="preserve">
+    <value>ブラウザーを開けませんでした。こちらから報告できます: {0}</value>
+  </data>
+  <data name="VideoError_NoEncoderTips" xml:space="preserve">
+    <value>1. PC を再起動し、デバイスをもう一度接続してください。
+2. グラフィックス ドライバーを更新してください。NVIDIA、AMD、Intel のサイト、または Windows Update から入手できます。
+3. Windows の「N」エディションの場合のみ（Windows の設定 › システム › バージョン情報で確認）: Windows の設定 › アプリ › オプション機能で Media Feature Pack をインストールしてください。</value>
+  </data>
+  <data name="VideoError_DriverTooOldTips" xml:space="preserve">
+    <value>1. nvidia.com/drivers から NVIDIA ドライバー 471.41 以降をインストールし、PC を再起動してください。
+2. このグラフィックス カード用の新しいドライバーがない場合、Windows の N エディションでは Media Feature Pack をインストールしてください: Windows の設定 › アプリ › オプション機能。プロセッサが代わりに映像を作成できるようになります。
+3. デバイスをもう一度接続してください。</value>
+  </data>
+  <data name="VideoError_Details" xml:space="preserve">
+    <value>技術的な詳細: {0}</value>
+  </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>{0} のアプリを更新する必要があります</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>デバイスで［接続］ページの QR コードを読み取り、そこからアプリをインストールしてください。設定はそのまま残ります。以後は、アップデートがあるとアプリがお知らせします。</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>デバイスで［接続］ページの QR コードを読み取り、そこからアプリをインストールしてください。設定はそのまま残ります。以後は、アップデートがあるとアプリがお知らせします。</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>QR コードを表示</value>
+  </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>{0} のアプリをインストールまたは更新できませんでした</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>デバイスがインストールをブロックしました。</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. デバイスを取り外し、もう一度接続してください。アプリについて確認されたら、インストールを許可してください。Google Play プロテクトに確認されたら、アプリをスキャンさせてください。
+2. Xiaomi、Redmi、POCO のデバイスでは、開発者向けオプションで「USB経由でインストール」をオンにしてください。
+3. または、［接続］ページで Wi-Fi をオンにし、デバイスで QR コードを読み取って、そこからアプリをインストールしてください。
+4. 会社や学校のデバイスですか？管理者が新しいアプリを許可していない可能性があります。</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>デバイスでインストールが時間内に確認されませんでした。</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. デバイスのロックを解除し、取り外してもう一度接続してください。デバイスの画面を確認し、アプリについて確認されたら、インストールを許可してください。Google Play プロテクトに確認されたら、アプリをスキャンさせてください。
+2. または、［接続］ページで Wi-Fi をオンにし、デバイスで QR コードを読み取って、そこからアプリをインストールしてください。</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>デバイスにあるアプリは公式リリースのものではないため、更新できません。</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. デバイスの DisplayMaster をアンインストールしてください。Wi-Fi を使うには、その後この PC ともう一度ペアリングする必要があります。
+2. デバイスを取り外し、もう一度接続してください。この PC が正しいアプリをインストールします。</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>デバイスの空き容量が足りません。</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. デバイスから不要なファイルやアプリを削除してください。
+2. デバイスを取り外し、もう一度接続してください。</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>アプリには Android 7 以降が必要です。</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. デバイスの設定で Android のアップデートがあるか確認してください。
+2. ない場合は、別のデバイスをお使いください。</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>インストール中に問題が発生しました。</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. デバイスを取り外し、もう一度接続してください。
+2. デバイスを再起動してロックを解除し、接続してください。
+3. または、［接続］ページで Wi-Fi をオンにし、デバイスで QR コードを読み取って、そこからアプリをインストールしてください。</value>
   </data>
 </root>

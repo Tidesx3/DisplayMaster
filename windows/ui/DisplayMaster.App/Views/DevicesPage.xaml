@@ -21,14 +21,48 @@
                     Visibility="{x:Bind local:Bind.CollapsedIf(ViewModel.HostReachable), Mode=OneWay}"
                     IsClosable="False"
                     IsOpen="{x:Bind local:Bind.Not(ViewModel.HostReachable), Mode=OneWay}"
-                    Severity="Error" />
-                <!-- Video couldn't start: no usable encoder on this PC (text from the view model) -->
-                <InfoBar Title="{x:Bind ViewModel.VideoErrorTitle, Mode=OneWay}"
-                    Message="{x:Bind ViewModel.VideoErrorText, Mode=OneWay}"
-                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasVideoError), Mode=OneWay}"
+                    Severity="Error">
+                    <InfoBar.Content>
+                        <local:ErrorHelp x:Uid="DevicesPage_Engine" Margin="0,0,16,0" Problem="The DisplayMaster engine isn't running" />
+                    </InfoBar.Content>
+                </InfoBar>
+                <!-- Video couldn't start: no usable encoder on this PC (texts from the view model) -->
+                <InfoBar Title="{x:Bind ViewModel.VideoProblem.Title, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.VideoProblem.Text, Mode=OneWay}"
+                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.VideoProblem.IsOpen), Mode=OneWay}"
                     IsClosable="True"
-                    IsOpen="{x:Bind ViewModel.HasVideoError, Mode=TwoWay}"
-                    Severity="Error" />
+                    IsOpen="{x:Bind ViewModel.VideoProblem.IsOpen, Mode=TwoWay}"
+                    Severity="Error">
+                    <InfoBar.Content>
+                        <local:ErrorHelp Details="{x:Bind ViewModel.VideoProblem.Details, Mode=OneWay}"
+                            Problem="{x:Bind ViewModel.VideoProblem.Report, Mode=OneWay}"
+                            Tips="{x:Bind ViewModel.VideoProblem.Tips, Mode=OneWay}" />
+                    </InfoBar.Content>
+                </InfoBar>
+                <!-- The app couldn't be installed or updated over USB (texts from the view model) -->
+                <InfoBar Title="{x:Bind ViewModel.InstallProblem.Title, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.InstallProblem.Text, Mode=OneWay}"
+                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.InstallProblem.IsOpen), Mode=OneWay}"
+                    IsClosable="True"
+                    IsOpen="{x:Bind ViewModel.InstallProblem.IsOpen, Mode=TwoWay}"
+                    Severity="Error">
+                    <InfoBar.Content>
+                        <local:ErrorHelp Details="{x:Bind ViewModel.InstallProblem.Details, Mode=OneWay}"
+                            Problem="{x:Bind ViewModel.InstallProblem.Report, Mode=OneWay}"
+                            Tips="{x:Bind ViewModel.InstallProblem.Tips, Mode=OneWay}" />
+                    </InfoBar.Content>
+                </InfoBar>
+                <!-- A Wi-Fi device with an app that doesn't offer updates yet (title from the view model) -->
+                <InfoBar x:Uid="DevicesPage_Outdated"
+                    Title="{x:Bind ViewModel.OutdatedAppTitle, Mode=OneWay}"
+                    Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.HasOutdatedApp), Mode=OneWay}"
+                    IsClosable="True"
+                    IsOpen="{x:Bind ViewModel.HasOutdatedApp, Mode=TwoWay}"
+                    Severity="Informational">
+                    <InfoBar.ActionButton>
+                        <Button x:Uid="DevicesPage_OutdatedQr" Click="ShowQrCode_Click" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
                 <InfoBar x:Uid="DevicesPage_3"
                     Visibility="{x:Bind local:Bind.VisibleIf(ViewModel.UsbPromptPending), Mode=OneWay}"
                     IsClosable="False"
@@ -65,13 +99,17 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="20">
+                        <Grid Grid.ColumnSpan="2" ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Image Width="64" Height="64" Source="ms-appx:///Assets/Logo.png" />
-                            <StackPanel VerticalAlignment="Center" Spacing="4">
-                                <TextBlock x:Uid="DevicesPage_8" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                <TextBlock x:Uid="DevicesPage_8" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
                                 <TextBlock x:Uid="DevicesPage_9" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
-                        </StackPanel>
+                        </Grid>
 
                         <StackPanel Grid.Row="1" Spacing="8">
                             <StackPanel Orientation="Horizontal" Spacing="10">
@@ -128,7 +166,7 @@
 
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
                                         <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <local:WrapRow Spacing="8">
                                             <Border Style="{StaticResource PillStyle}">
                                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                                     <Ellipse Width="8" Height="8" Fill="{StaticResource ConnectedBrush}" VerticalAlignment="Center" />
@@ -145,7 +183,7 @@
                                                     <TextBlock x:Uid="DevicesPage_17" Style="{StaticResource CaptionTextBlockStyle}" />
                                                 </StackPanel>
                                             </Border>
-                                        </StackPanel>
+                                        </local:WrapRow>
                                         <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}">
                                             <Run Text="{x:Bind Model, Mode=OneWay}" />
                                             <Run Text="  ·  " />

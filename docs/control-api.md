@@ -43,7 +43,8 @@ Unknown commands return `{"ok":false,"error":"unknown command"}`.
     "width": 2800, "height": 1752, "fps": 120, "bitrate_kbps": 70000,
     "encoder": "AMF", "gpu": "AMD Radeon 780M Graphics", "monitor": "\\\\.\\DISPLAY3", "pen": true,
     "sent_fps": 119.6, "mbps": 41.2, "encode_ms": 3.1, "decode_ms": 4.4, "dropped": 0,
-    "rect": {"x": 2880, "y": 0, "w": 2800, "h": 1752}
+    "rect": {"x": 2880, "y": 0, "w": 2800, "h": 1752},
+    "app_version": "0.7.1", "app_outdated": false
   } ]
 }
 ```
@@ -64,3 +65,15 @@ When a device couldn't get video because no encoder works on this PC's GPU, the 
 `code` is `driver_too_old` (NVIDIA driver older than NVENC API 11.1) or `no_encoder`; `detail` is
 English and technical. Since the CPU encoder can take over, this only happens when Windows can't
 encode either (Windows N without the Media Feature Pack).
+
+When the app couldn't be installed or updated on a USB device (until it worked on that device; a new
+error gets a new `id`):
+
+```json
+"app_install_error": {"id": 1, "device": "Galaxy Tab S7+", "code": "blocked",
+                      "detail": "Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]"}
+```
+
+`code` is `blocked`, `no_answer` (nobody answered the question on the device), `other_key` (a copy of
+the app that was signed with another key), `storage`, `old_android` or `failed`; `detail` is English
+and technical, without serial numbers or paths.

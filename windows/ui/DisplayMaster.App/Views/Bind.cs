@@ -10,6 +10,7 @@ public static class Bind
 {
     public static bool Not(bool value) => !value;
     public static Visibility VisibleIf(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
+    public static Visibility VisibleIfText(string text) => VisibleIf(!string.IsNullOrEmpty(text));
     public static Visibility CollapsedIf(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
 
     /// <summary>QR code image for `text` (a fresh image per call: each page owns its own).</summary>
