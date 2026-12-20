@@ -36,7 +36,9 @@
             IsPaneToggleButtonVisible="False"
             IsSettingsVisible="True"
             OpenPaneLength="220"
-            PaneDisplayMode="Left"
+            CompactModeThresholdWidth="0"
+            ExpandedModeThresholdWidth="900"
+            PaneDisplayMode="Auto"
             SelectionChanged="Nav_SelectionChanged">
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Uid="MainWindow_1" Tag="devices">

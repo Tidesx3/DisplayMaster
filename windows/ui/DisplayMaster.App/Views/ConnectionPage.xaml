@@ -43,11 +43,17 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
                         <FontIcon VerticalAlignment="Top" FontSize="24" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Glyph="&#xE701;" />
                         <StackPanel Grid.Column="1" Spacing="6">
                             <TextBlock x:Uid="ConnectionPage_6" Style="{StaticResource SubtitleTextBlockStyle}" />
                             <TextBlock x:Uid="ConnectionPage_7" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                            <StackPanel Margin="0,6,0,0" Spacing="4" Visibility="{x:Bind ViewModel.WifiEnabled, Mode=OneWay}">
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,-6,0,0" Spacing="6">
+                            <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.WifiEnabled, Mode=OneWay}">
                                 <TextBlock x:Uid="ConnectionPage_8" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                                 <TextBlock FontFamily="Cascadia Mono, Consolas" FontSize="16" IsTextSelectionEnabled="True" Text="{x:Bind ViewModel.AddressesText, Mode=OneWay}" />
                                 <!-- No cable needed to get the Android app: the phone downloads it from this PC. -->
@@ -61,7 +67,7 @@
                                         <Image Width="132" Height="132" Source="{x:Bind local:Bind.QrCode(ViewModel.ApkUrl), Mode=OneWay}" />
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-                                        <TextBlock x:Uid="ConnectionPage_9" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock x:Uid="ConnectionPage_9" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                         <TextBlock x:Uid="ConnectionPage_10" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Grid>

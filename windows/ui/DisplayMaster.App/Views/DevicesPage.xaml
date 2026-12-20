@@ -99,13 +99,17 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="20">
+                        <Grid Grid.ColumnSpan="2" ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Image Width="64" Height="64" Source="ms-appx:///Assets/Logo.png" />
-                            <StackPanel VerticalAlignment="Center" Spacing="4">
-                                <TextBlock x:Uid="DevicesPage_8" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                <TextBlock x:Uid="DevicesPage_8" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
                                 <TextBlock x:Uid="DevicesPage_9" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
-                        </StackPanel>
+                        </Grid>
 
                         <StackPanel Grid.Row="1" Spacing="8">
                             <StackPanel Orientation="Horizontal" Spacing="10">
@@ -162,7 +166,7 @@
 
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
                                         <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <local:WrapRow Spacing="8">
                                             <Border Style="{StaticResource PillStyle}">
                                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                                     <Ellipse Width="8" Height="8" Fill="{StaticResource ConnectedBrush}" VerticalAlignment="Center" />
@@ -179,7 +183,7 @@
                                                     <TextBlock x:Uid="DevicesPage_17" Style="{StaticResource CaptionTextBlockStyle}" />
                                                 </StackPanel>
                                             </Border>
-                                        </StackPanel>
+                                        </local:WrapRow>
                                         <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}">
                                             <Run Text="{x:Bind Model, Mode=OneWay}" />
                                             <Run Text="  ·  " />

@@ -50,10 +50,10 @@
                         <Grid ColumnSpacing="24">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="350" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Spacing="2">
-                                <TextBlock x:Uid="SettingsPage_10" />
+                                <TextBlock x:Uid="SettingsPage_10" TextWrapping="Wrap" />
                                 <TextBlock x:Uid="SettingsPage_11" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
                             <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" IsEnabled="{x:Bind Settings.CanEdit, Mode=OneWay}"
@@ -63,10 +63,10 @@
                         <Grid ColumnSpacing="24">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="350" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Spacing="2">
-                                <TextBlock x:Uid="SettingsPage_12" />
+                                <TextBlock x:Uid="SettingsPage_12" TextWrapping="Wrap" />
                                 <TextBlock x:Uid="SettingsPage_13" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
                             <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" IsEnabled="{x:Bind Settings.CanEdit, Mode=OneWay}"
@@ -76,10 +76,10 @@
                         <Grid ColumnSpacing="24">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="350" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Spacing="2">
-                                <TextBlock x:Uid="SettingsPage_14" />
+                                <TextBlock x:Uid="SettingsPage_14" TextWrapping="Wrap" />
                                 <TextBlock x:Uid="SettingsPage_15" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
                             <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" IsEnabled="{x:Bind Settings.CanEdit, Mode=OneWay}"
@@ -105,7 +105,7 @@
                             <TextBlock x:Uid="SettingsPage_23" Style="{StaticResource SubtitleTextBlockStyle}" />
                             <TextBlock x:Uid="SettingsPage_24" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                         </StackPanel>
-                        <ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.WindowHotkey, Mode=TwoWay}" />
+                        <ToggleSwitch x:Uid="ConnectionPage_13" Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.WindowHotkey, Mode=TwoWay}" />
                         <InfoBar x:Uid="SettingsPage_25" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
                             IsClosable="False"
                             IsOpen="{x:Bind Settings.WindowHotkeyTaken, Mode=OneWay}"
@@ -126,7 +126,7 @@
                             <TextBlock x:Uid="SettingsPage_27" Style="{StaticResource SubtitleTextBlockStyle}" />
                             <TextBlock x:Uid="SettingsPage_28" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                         </StackPanel>
-                        <ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.AdbAutoInstall, Mode=TwoWay}" />
+                        <ToggleSwitch x:Uid="ConnectionPage_13" Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.AdbAutoInstall, Mode=TwoWay}" />
                     </Grid>
                 </Border>
 
@@ -143,7 +143,7 @@
                             <TextBlock x:Uid="SettingsPage_16" Style="{StaticResource SubtitleTextBlockStyle}" />
                             <TextBlock x:Uid="SettingsPage_17" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                         </StackPanel>
-                        <ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.StartWithWindows, Mode=TwoWay}" />
+                        <ToggleSwitch x:Uid="ConnectionPage_13" Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.StartWithWindows, Mode=TwoWay}" />
                     </Grid>
                 </Border>
 
@@ -160,7 +160,7 @@
                             <TextBlock x:Uid="SettingsPage_18" Style="{StaticResource SubtitleTextBlockStyle}" />
                             <TextBlock x:Uid="SettingsPage_19" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                         </StackPanel>
-                        <ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.NotifyDevices, Mode=TwoWay}" />
+                        <ToggleSwitch x:Uid="ConnectionPage_13" Grid.Column="2" VerticalAlignment="Center" IsOn="{x:Bind Settings.NotifyDevices, Mode=TwoWay}" />
                     </Grid>
                 </Border>
 
@@ -177,13 +177,13 @@
                                 <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="DisplayMaster" />
                                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Settings.VersionText}" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
+                            <local:WrapRow Spacing="8">
                                 <Button x:Uid="SettingsPage_20" Command="{x:Bind Update.CheckNowCommand}" />
                                 <Button x:Uid="SettingsPage_29" Command="{x:Bind Settings.ReportProblemCommand}" />
                                 <Button x:Uid="SettingsPage_26" Command="{x:Bind Settings.ExportLogsCommand}" />
                                 <Button x:Uid="SettingsPage_21" Command="{x:Bind Settings.OpenLogFolderCommand}" />
                                 <HyperlinkButton x:Uid="SettingsPage_22" Command="{x:Bind Settings.OpenProjectPageCommand}" />
-                            </StackPanel>
+                            </local:WrapRow>
                             <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Update.CheckResult, Mode=OneWay}" TextWrapping="Wrap" />
                             <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Settings.ExportResult, Mode=OneWay}" TextWrapping="Wrap" />
                         </StackPanel>

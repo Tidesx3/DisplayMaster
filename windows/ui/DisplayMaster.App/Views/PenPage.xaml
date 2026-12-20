@@ -27,31 +27,43 @@
                             </StackPanel>
 
                             <StackPanel Spacing="2">
-                                <Grid>
-                                    <TextBlock x:Uid="PenPage_4" />
-                                    <TextBlock HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Uid="PenPage_4" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Column="1" VerticalAlignment="Bottom" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                                         <Run Text="{x:Bind Pen.MinPercent, Mode=OneWay}" /><Run Text=" %" />
                                     </TextBlock>
                                 </Grid>
                                 <Slider IsEnabled="{x:Bind Pen.CanEdit, Mode=OneWay}" Maximum="50" Minimum="0" StepFrequency="1" Value="{x:Bind Pen.MinPercent, Mode=TwoWay}" />
-                                <TextBlock x:Uid="PenPage_5" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                <TextBlock x:Uid="PenPage_5" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
 
                             <StackPanel Spacing="2">
-                                <Grid>
-                                    <TextBlock x:Uid="PenPage_6" />
-                                    <TextBlock HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Uid="PenPage_6" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Column="1" VerticalAlignment="Bottom" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                                         <Run Text="{x:Bind Pen.MaxPercent, Mode=OneWay}" /><Run Text=" %" />
                                     </TextBlock>
                                 </Grid>
                                 <Slider IsEnabled="{x:Bind Pen.CanEdit, Mode=OneWay}" Maximum="100" Minimum="50" StepFrequency="1" Value="{x:Bind Pen.MaxPercent, Mode=TwoWay}" />
-                                <TextBlock x:Uid="PenPage_7" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                <TextBlock x:Uid="PenPage_7" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
 
                             <StackPanel Spacing="2">
-                                <Grid>
-                                    <TextBlock x:Uid="PenPage_8" />
-                                    <TextBlock HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Pen.FeelText, Mode=OneWay}" />
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Uid="PenPage_8" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Pen.FeelText, Mode=OneWay}" TextAlignment="Right" TextWrapping="Wrap" />
                                 </Grid>
                                 <Slider IsEnabled="{x:Bind Pen.CanEdit, Mode=OneWay}" Maximum="100" Minimum="-100" StepFrequency="1" Value="{x:Bind Pen.Feel, Mode=TwoWay}" />
                                 <Grid>

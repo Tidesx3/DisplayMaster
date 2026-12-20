@@ -29,8 +29,8 @@ public sealed partial class MainWindow : Window
                                               area.Y + (area.Height - size.Height) / 2, size.Width, size.Height));
         if (AppWindow.Presenter is OverlappedPresenter p)
         {
-            p.PreferredMinimumWidth = 720;
-            p.PreferredMinimumHeight = 520;
+            p.PreferredMinimumWidth = Math.Min((int)(720 * scale), area.Width);
+            p.PreferredMinimumHeight = Math.Min((int)(520 * scale), area.Height);
         }
 
         Nav.Loaded += (_, _) =>
