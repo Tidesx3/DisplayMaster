@@ -48,20 +48,16 @@ class TouchGestures(private val out: Output, private val pixelsPerDp: Float) {
         if (mode == Mode.None) out.cancelTouch()
         releaseCtrl()
         mode = if (count >= 3) Mode.Swipe else Mode.Undecided
-        swipeFired = false
         anchor(xs, ys, count)
         if (mode == Mode.Undecided) out.moveMouse(startX, startY)
     }
 
     /** A finger lifted but others remain. */
     fun pointerUp(xs: FloatArray, ys: FloatArray, count: Int) {
-        // Re-anchor on the remaining fingers so nothing jumps.
-        if (count >= 1) {
-            val (cx, cy) = centroid(xs, ys, count)
-            lastX = cx
-            lastY = cy
-            lastSpan = span(xs, ys, count, cx, cy)
-        }
+        // A pinch is over, but keep consuming the last finger until it lifts.
+        if (count < 2) releaseCtrl()
+        // A change in the centre when a finger lifts isn't a swipe.
+        if (count >= 3) anchor(xs, ys, count)
     }
 
     fun move(xs: FloatArray, ys: FloatArray, count: Int) {
@@ -98,9 +94,10 @@ class TouchGestures(private val out: Output, private val pixelsPerDp: Float) {
                 }
             }
             Mode.Swipe -> {
+                if (count < 3 || swipeFired) return
                 val dx = cx - startX
                 val dy = cy - startY
-                if (!swipeFired && hypot(dx, dy) > SWIPE_DP * pixelsPerDp) {
+                if (hypot(dx, dy) > SWIPE_DP * pixelsPerDp) {
                     swipeFired = true
                     swipe(dx, dy)
                 }
@@ -116,6 +113,7 @@ class TouchGestures(private val out: Output, private val pixelsPerDp: Float) {
     fun end() {
         releaseCtrl()
         mode = Mode.None
+        swipeFired = false  // at most one shortcut per sequence, even if another finger lands
         scrollX = 0f
         scrollY = 0f
         zoom = 0f

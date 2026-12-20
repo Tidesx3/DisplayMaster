@@ -28,6 +28,7 @@ class TouchGesturesTest {
         Triple(p.map { it.first }.toFloatArray(), p.map { it.second }.toFloatArray(), p.size)
 
     private fun down(vararg p: Pair<Float, Float>) = fingers(*p).let { (x, y, n) -> g.pointerDown(x, y, n) }
+    private fun liftLeaving(vararg p: Pair<Float, Float>) = fingers(*p).let { (x, y, n) -> g.pointerUp(x, y, n) }
     private fun move(vararg p: Pair<Float, Float>) = fingers(*p).let { (x, y, n) -> g.move(x, y, n) }
 
     @Test
@@ -80,6 +81,47 @@ class TouchGesturesTest {
         down(100f to 300f, 150f to 300f, 200f to 300f)
         for (i in 1..40) move(100f to (300f - 10f * i), 150f to (300f - 10f * i), 200f to (300f - 10f * i))
         assertEquals(4, out.events.count { it.startsWith("key") })
+    }
+
+    @Test
+    fun pinchReleasesCtrlAsSoonAsOneFingerLifts() {
+        down(100f to 100f, 200f to 100f)
+        move(80f to 100f, 220f to 100f)
+        assertEquals("key a2/0 down", out.events.last())
+        liftLeaving(80f to 100f)
+        assertEquals("key a2/0 up", out.events.last())
+        assertTrue(g.active)  // still consume the remaining finger until the final up
+        g.end()
+        assertEquals(1, out.events.count { it == "key a2/0 up" })
+    }
+
+    @Test
+    fun liftingThirdFingerCannotTriggerAShortcut() {
+        down(100f to 100f, 200f to 100f, 500f to 100f)
+        liftLeaving(100f to 100f, 200f to 100f)
+        // The centre moved 116 px when one finger lifted. The other two barely moved.
+        move(101f to 100f, 201f to 100f)
+        move(200f to 100f, 300f to 100f)
+        assertEquals(listOf("cancel"), out.events)
+    }
+
+    @Test
+    fun liftingFourthFingerReanchorsTheSwipe() {
+        down(100f to 100f, 200f to 100f, 300f to 100f, 600f to 100f)
+        liftLeaving(100f to 100f, 200f to 100f, 300f to 100f)
+        move(101f to 100f, 201f to 100f, 301f to 100f)
+        assertEquals(listOf("cancel"), out.events)
+        move(101f to 200f, 201f to 200f, 301f to 200f)
+        assertTrue("intentional swipe still works", "key 0/100 down" in out.events)
+    }
+
+    @Test
+    fun addingAFingerDoesNotFireTheShortcutTwice() {
+        down(100f to 100f, 200f to 100f, 300f to 100f)
+        move(100f to 200f, 200f to 200f, 300f to 200f)
+        down(100f to 200f, 200f to 200f, 300f to 200f, 400f to 200f)
+        move(100f to 300f, 200f to 300f, 300f to 300f, 400f to 300f)
+        assertEquals(1, out.events.count { it == "key 0/100 down" })
     }
 
     @Test
