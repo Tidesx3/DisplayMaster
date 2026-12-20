@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <!-- Home -->
     <string name="tagline">このデバイスを PC のセカンド スクリーンにする</string>
     <string name="usb_title">USB</string>
@@ -36,7 +37,12 @@
     <string name="pen_detected">ペンを検出しました:\nWindows Ink 対応アプリで筆圧、傾き、ホバー、サイドボタンが使えます。</string>
 
     <!-- Errors and dialogs -->
-    <string name="connection_lost">接続が切れました</string>
+    <string name="connection_lost">PC との接続が切れました。</string>
+    <string name="help_title">お試しいただけること</string>
+    <string name="report_title">まだ解決しませんか？</string>
+    <string name="report_button">GitHub で報告</string>
+    <string name="report_hint">記入済みの報告をブラウザーで開きます。GitHub アカウントが必要です。送信するまで何も送られません。</string>
+    <string name="report_no_browser">ブラウザーが見つかりません。こちらから報告できます: %1$s</string>
     <string name="dismiss">閉じる</string>
     <string name="retry">再試行</string>
     <string name="cancel">キャンセル</string>
@@ -55,22 +61,97 @@
     <string name="reaching">%1$s に接続しています…</string>
 
     <!-- Messages from the connection (native client / PC) -->
-    <string name="err_cant_reach">%1$s に接続できません。PC で DisplayMaster が実行されていますか？</string>
-    <string name="err_cant_resolve">%1$s が見つかりません</string>
-    <string name="err_pc_closed">PC が接続を閉じました</string>
-    <string name="err_pc_outdated">PC の DisplayMaster が古いため、暗号化された Wi-Fi 接続を使えません。\nPC の DisplayMaster を更新してください</string>
-    <string name="err_secure_failed">PC との安全な接続に失敗しました</string>
-    <string name="err_verification">PC からのデータの検証に失敗しました</string>
-    <string name="err_corrupt">PC からのデータが破損しています</string>
-    <string name="err_unexpected">PC から予期しない応答がありました</string>
-    <string name="err_decode">このデバイスはこのビデオ形式をデコードできません</string>
-    <string name="err_pairing_cancelled">ペアリングがキャンセルされました</string>
-    <string name="err_not_approved">PC で許可されませんでした</string>
-    <string name="err_kicked">PC から切断されました</string>
-    <string name="err_app_outdated">Wi-Fi で接続するには、このデバイスの DisplayMaster アプリを更新してください</string>
-    <string name="err_version">DisplayMaster のバージョンが一致しません。\n両方のデバイスでアプリを更新してください</string>
-    <string name="err_no_video">PC で映像を開始できませんでした。\nPC のログを確認してください</string>
-    <string name="err_no_encoder">この PC のグラフィックス カードでは映像をエンコードできません。\n理由は PC の DisplayMaster アプリに表示されます。</string>
+    <string name="err_cant_reach_usb">このデバイスは USB で PC に接続できません。</string>
+    <string name="err_cant_reach">このデバイスは %1$s の PC に接続できません。</string>
+    <string name="err_cant_resolve">このネットワークに「%1$s」という PC はありません。</string>
+    <string name="err_pc_closed">PC が接続を終了しました。</string>
+    <string name="err_pc_outdated">PC から予期しない応答がありました。PC の DisplayMaster が古い可能性があります。</string>
+    <string name="err_secure_failed">PC との安全な接続に失敗しました。</string>
+    <string name="err_bad_data">PC からのデータを読み取れなかったため、切断しました。</string>
+    <string name="err_decode">このデバイスは PC からの映像を再生できませんでした。</string>
+    <string name="err_pairing_cancelled">ペアリングがキャンセルされました。</string>
+    <string name="err_not_approved">PC でこのデバイスが許可されませんでした。</string>
+    <string name="err_kicked">PC でこのデバイスが切断されました。</string>
+    <string name="err_app_outdated">このアプリは PC の DisplayMaster のバージョンに対して古すぎます。</string>
+    <string name="err_version">アプリと PC の DisplayMaster のバージョンが異なり、一緒に使えません。</string>
+    <string name="err_no_video">PC で映像を開始できませんでした。</string>
+    <string name="err_no_encoder">PC がこのデバイス用の映像を作成できません。</string>
+    <string name="err_unknown">問題が発生しました。</string>
+
+    <!-- What to try, shown as a numbered list under the error -->
+    <string-array name="tips_connection">
+        <item>PC の電源が入っていてスリープしておらず、DisplayMaster が開いていることを確認してください。その後［再試行］をタップしてください。</item>
+        <item>Wi-Fi の場合: ルーターに近づくか、USB ケーブルを使ってください。</item>
+        <item>USB の場合: ケーブルを抜いて、もう一度差し込んでください。</item>
+        <item>PC で DisplayMaster を再起動してください。時計の横のアイコンを右クリックして［終了］を選び、もう一度開きます。</item>
+    </string-array>
+    <string-array name="tips_usb">
+        <item>PC で DisplayMaster を開き、そのままにしておいてください。</item>
+        <item>ケーブルを抜いて、もう一度差し込んでください。充電専用のケーブルもあるので、別のケーブルも試してください。</item>
+        <item>このデバイスのロックを解除してください。「USB デバッグを許可しますか？」と表示されたら、［許可］をタップしてください。</item>
+        <item>USB デバッグをオンにする必要があります。このデバイスの設定の［開発者向けオプション］にあります。</item>
+    </string-array>
+    <string-array name="tips_wifi">
+        <item>PC で DisplayMaster を開き、［接続］ページで Wi-Fi をオンにしてください。</item>
+        <item>両方のデバイスを同じ Wi-Fi に接続してください。ゲスト ネットワークでは、デバイス同士が通信できないことがよくあります。</item>
+        <item>アドレスを PC の［接続］ページのものと比べてください。</item>
+        <item>PC でネットワークを「プライベート」に設定してください: Windows の設定 › ネットワークとインターネット › お使いのネットワークのプロパティ。</item>
+        <item>代わりに USB ケーブルを使ってください。</item>
+    </string-array>
+    <string-array name="tips_name">
+        <item>入力に間違いがないか確認してください。</item>
+        <item>代わりに数字のアドレスを入力してください。PC の DisplayMaster の［接続］ページに表示されます。</item>
+        <item>両方のデバイスを同じ Wi-Fi に接続してください。</item>
+    </string-array>
+    <string-array name="tips_pc_outdated">
+        <item>［再試行］をタップしてください。PC で DisplayMaster が起動中だった場合は、これで接続できます。</item>
+        <item>PC で DisplayMaster › 設定 › アップデートを確認 を開いてください。</item>
+        <item>PC で DisplayMaster を再起動してください。時計の横のアイコンを右クリックして［終了］を選び、もう一度開きます。</item>
+    </string-array>
+    <string-array name="tips_data">
+        <item>［再試行］をタップしてください。一度だけの問題であることがほとんどです。</item>
+        <item>PC の DisplayMaster を更新してください: 設定 › アップデートを確認。</item>
+        <item>このデバイスを USB ケーブルで接続してください。DisplayMaster がこのアプリも更新します。</item>
+    </string-array>
+    <string-array name="tips_decode">
+        <item>映像やカメラを使うほかのアプリを閉じてから、［再試行］をタップしてください。</item>
+        <item>PC で DisplayMaster › 設定 を開き、［ビデオ形式］を H.264 にしてください。</item>
+        <item>同じページで、より低いフレーム レートを選んでください。</item>
+        <item>このデバイスを再起動してください。</item>
+    </string-array>
+    <string-array name="tips_not_approved">
+        <item>［再試行］をタップし、1 分以内に PC で［許可］をクリックしてください。</item>
+        <item>PC に確認が表示されない場合は、時計の横のアイコンから DisplayMaster を開き、［再試行］をタップしてください。</item>
+    </string-array>
+    <string-array name="tips_app_outdated">
+        <item>このデバイスを USB ケーブルで接続してください。PC の DisplayMaster がアプリを更新します。</item>
+        <item>または、PC の［接続］ページの QR コードを読み取り、そこからアプリをインストールしてください。</item>
+    </string-array>
+    <string-array name="tips_version">
+        <item>PC で DisplayMaster › 設定 › アップデートを確認 を開いてください。</item>
+        <item>その後、もう一度接続してください。このアプリの方が古い場合は、ここにアップデートが表示されます。</item>
+    </string-array>
+    <string-array name="tips_no_encoder">
+        <item>PC の DisplayMaster を確認してください。足りないものが表示されています。</item>
+        <item>PC のグラフィックス ドライバーを更新し、PC を再起動してください。</item>
+        <item>Windows N では Media Feature Pack をインストールしてください: Windows の設定 › アプリ › オプション機能。</item>
+    </string-array>
+    <string-array name="tips_no_video">
+        <item>PC のロックを解除し、画面がオンになっていることを確認してから、［再試行］をタップしてください。</item>
+        <item>PC で DisplayMaster を再起動してください。時計の横のアイコンを右クリックして［終了］を選び、もう一度開きます。</item>
+        <item>PC のグラフィックス ドライバーを更新し、PC を再起動してください。</item>
+    </string-array>
+
+    <!-- New version of this app from the PC -->
+    <string name="update_available">このアプリのバージョン %1$s が利用可能です</string>
+    <string name="update_browser">ブラウザーが PC からダウンロードします。その後、ファイルを開いてアップデートを確定してください。</string>
+    <string name="update_button">アップデート</string>
+    <string name="update_later">後で</string>
+    <string name="update_err_download">PC からアップデートをダウンロードできませんでした。</string>
+    <string-array name="tips_update_download">
+        <item>PC の電源が入っていて DisplayMaster が開いており、両方が同じ Wi-Fi に接続されていることを確認してください。その後［再試行］をタップしてください。</item>
+        <item>または、このデバイスを USB ケーブルで PC に接続してください。PC がアプリを更新します。</item>
+    </string-array>
 
     <!-- Stream quick panel -->
     <string name="connected">接続済み</string>

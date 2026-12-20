@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Home -->
+    <string name="tagline">Używaj tego urządzenia jako drugiego ekranu komputera</string>
+    <string name="usb_title">USB</string>
+    <string name="usb_hint">Podłącz do komputera. Gdy debugowanie USB jest włączone, komputer sam rozpocznie przesyłanie obrazu.</string>
+    <string name="usb_connect">Połącz przez USB</string>
+    <string name="wifi_title">Wi-Fi</string>
+    <string name="pc_address">Adres komputera</string>
+    <string name="connect">Połącz</string>
+    <string name="on_this_network">W tej sieci</string>
+    <string name="recent">Ostatnie</string>
+    <string name="forget_host">Zapomnij %1$s</string>
+    <string name="wifi_hint">Włącz połączenia Wi-Fi w DisplayMaster na komputerze. Pojawi się tu automatycznie, albo wpisz adres, który pokazuje.</string>
+
+    <!-- Preferences -->
+    <string name="preferences">Preferencje</string>
+    <string name="display">Ekran</string>
+    <string name="mode_extend">Rozszerz</string>
+    <string name="mode_mirror">Powiel</string>
+    <string name="finger_input">Działanie palców</string>
+    <string name="input_touch">Dotyk</string>
+    <string name="input_mouse">Mysz</string>
+    <string name="input_trackpad">Trackpad</string>
+    <string name="input_pad">Pad</string>
+    <string name="frame_rate">Liczba klatek</string>
+    <string name="hz">%1$d Hz</string>
+    <string name="overlay_title">Wskaźnik wydajności</string>
+    <string name="overlay_subtitle">Liczba klatek, przepływność i opóźnienie podczas przesyłania</string>
+    <string name="gestures_title">Gesty przewijania i powiększania</string>
+    <string name="gestures_subtitle">Tryb dotyku: dwa palce przewijają, uszczypnięcie powiększa; trzy palce: w górę Widok zadań, w dół pulpit, na boki zmiana aplikacji</string>
+    <string name="autoconnect_title">Łącz automatycznie</string>
+    <string name="autoconnect_subtitle">Gdy aplikacja jest otwarta, a znany komputer jest w tej sieci Wi-Fi</string>
+    <string name="shortcuts_title">Pasek skrótów</string>
+    <string name="shortcuts_subtitle">Cofnij, Ctrl, Spacja, rozmiar pędzla… przy lewej krawędzi podczas przesyłania</string>
+    <string name="pen_detected">Wykryto pióro: nacisk, pochylenie, zbliżenie i boczny przycisk działają w aplikacjach z Windows Ink.</string>
+
+    <!-- Errors and dialogs -->
+    <string name="connection_lost">Utracono połączenie z komputerem.</string>
+    <string name="help_title">Co możesz zrobić</string>
+    <string name="report_title">Nadal nie działa?</string>
+    <string name="report_button">Zgłoś na GitHubie</string>
+    <string name="report_hint">Otwiera w przeglądarce wypełnione zgłoszenie. Potrzebujesz konta GitHub. Nic nie zostanie wysłane, dopóki nie wyślesz zgłoszenia.</string>
+    <string name="report_no_browser">Nie znaleziono przeglądarki. Problem możesz zgłosić tutaj: %1$s</string>
+    <string name="dismiss">Zamknij</string>
+    <string name="retry">Ponów</string>
+    <string name="cancel">Anuluj</string>
+    <string name="pair_title">Sparuj z komputerem</string>
+    <string name="pair_text">Sprawdź, czy DisplayMaster na komputerze pokazuje ten sam kod. Dzięki temu połączenie jest prywatne.</string>
+    <string name="codes_match">Kody zgodne</string>
+    <string name="codes_differ">Kody się różnią</string>
+    <string name="confirm_title">Potwierdź na komputerze</string>
+    <string name="confirm_code">Kliknij Zezwól na komputerze, jeśli pokazuje ten sam kod.</string>
+    <string name="confirm_first_time">Przy pierwszym połączeniu przez Wi-Fi DisplayMaster na komputerze pyta, czy zezwolić temu urządzeniu.</string>
+    <string name="reconnecting_title">Ponowne łączenie</string>
+    <string name="reconnecting_text">Połączenie z %1$s zostało przerwane. Kolejna próba (%2$d)…</string>
+    <string name="your_pc">Twój komputer</string>
+    <string name="connecting_title">Łączenie</string>
+    <string name="reaching_usb">Łączenie z komputerem przez USB…</string>
+    <string name="reaching">Łączenie: %1$s…</string>
+
+    <!-- Messages from the connection (native client / PC) -->
+    <string name="err_cant_reach_usb">To urządzenie nie może połączyć się z komputerem przez USB.</string>
+    <string name="err_cant_reach">To urządzenie nie może połączyć się z komputerem pod adresem %1$s.</string>
+    <string name="err_cant_resolve">W tej sieci nie ma komputera o nazwie „%1$s”.</string>
+    <string name="err_pc_closed">Komputer zakończył połączenie.</string>
+    <string name="err_pc_outdated">Komputer nie odpowiedział zgodnie z oczekiwaniami. Jego DisplayMaster może być za stary.</string>
+    <string name="err_secure_failed">Nie udało się nawiązać bezpiecznego połączenia z komputerem.</string>
+    <string name="err_bad_data">Aplikacja nie mogła odczytać danych z komputera, więc się rozłączyła.</string>
+    <string name="err_decode">To urządzenie nie mogło odtworzyć wideo z komputera.</string>
+    <string name="err_pairing_cancelled">Parowanie zostało anulowane.</string>
+    <string name="err_not_approved">Komputer nie zezwolił temu urządzeniu.</string>
+    <string name="err_kicked">To urządzenie zostało rozłączone na komputerze.</string>
+    <string name="err_app_outdated">Ta aplikacja jest za stara dla wersji DisplayMaster na komputerze.</string>
+    <string name="err_version">Aplikacja i DisplayMaster na komputerze mają różne wersje, które ze sobą nie działają.</string>
+    <string name="err_no_video">Komputer nie mógł uruchomić wideo.</string>
+    <string name="err_no_encoder">Komputer nie może utworzyć wideo dla tego urządzenia.</string>
+    <string name="err_unknown">Coś poszło nie tak.</string>
+
+    <!-- What to try, shown as a numbered list under the error -->
+    <string-array name="tips_connection">
+        <item>Sprawdź, czy komputer jest włączony i nie śpi oraz czy DisplayMaster jest na nim otwarty. Potem stuknij Ponów.</item>
+        <item>Przez Wi-Fi: podejdź bliżej routera albo użyj kabla USB.</item>
+        <item>Przez USB: odłącz kabel i podłącz go ponownie.</item>
+        <item>Uruchom ponownie DisplayMaster na komputerze: kliknij prawym przyciskiem jego ikonę obok zegara, wybierz Zakończ i otwórz go jeszcze raz.</item>
+    </string-array>
+    <string-array name="tips_usb">
+        <item>Otwórz DisplayMaster na komputerze i zostaw go włączonego.</item>
+        <item>Odłącz kabel i podłącz go ponownie. Niektóre kable tylko ładują, więc spróbuj też innego.</item>
+        <item>Odblokuj to urządzenie. Jeśli zapyta „Zezwalać na debugowanie USB?”, stuknij Zezwalaj.</item>
+        <item>Debugowanie USB musi być włączone. Znajdziesz je w ustawieniach tego urządzenia, w Opcjach programisty.</item>
+    </string-array>
+    <string-array name="tips_wifi">
+        <item>Otwórz DisplayMaster na komputerze. Na stronie Połączenie włącz Wi-Fi.</item>
+        <item>Połącz oba urządzenia z tą samą siecią Wi-Fi. Sieci dla gości często oddzielają od siebie urządzenia.</item>
+        <item>Porównaj adres z tym na stronie Połączenie na komputerze.</item>
+        <item>Na komputerze ustaw sieć jako Prywatną: Ustawienia systemu Windows › Sieć i Internet › właściwości Twojej sieci.</item>
+        <item>Użyj zamiast tego kabla USB.</item>
+    </string-array>
+    <string-array name="tips_name">
+        <item>Sprawdź pisownię.</item>
+        <item>Wpisz zamiast tego adres w postaci liczb. DisplayMaster na komputerze pokazuje go na stronie Połączenie.</item>
+        <item>Połącz oba urządzenia z tą samą siecią Wi-Fi.</item>
+    </string-array>
+    <string-array name="tips_pc_outdated">
+        <item>Stuknij Ponów. Jeśli DisplayMaster dopiero się uruchamiał, teraz zadziała.</item>
+        <item>Na komputerze otwórz DisplayMaster › Ustawienia › Sprawdź aktualizacje.</item>
+        <item>Uruchom ponownie DisplayMaster na komputerze: kliknij prawym przyciskiem jego ikonę obok zegara, wybierz Zakończ i otwórz go jeszcze raz.</item>
+    </string-array>
+    <string-array name="tips_data">
+        <item>Stuknij Ponów. Często zdarza się to tylko raz.</item>
+        <item>Zaktualizuj DisplayMaster na komputerze: Ustawienia › Sprawdź aktualizacje.</item>
+        <item>Podłącz to urządzenie kablem USB. DisplayMaster zaktualizuje wtedy także tę aplikację.</item>
+    </string-array>
+    <string-array name="tips_decode">
+        <item>Zamknij inne aplikacje, które używają wideo lub aparatu, i stuknij Ponów.</item>
+        <item>Na komputerze otwórz DisplayMaster › Ustawienia i ustaw Format wideo na H.264.</item>
+        <item>Na tej samej stronie wybierz mniejszą liczbę klatek.</item>
+        <item>Uruchom ponownie to urządzenie.</item>
+    </string-array>
+    <string-array name="tips_not_approved">
+        <item>Stuknij Ponów, a potem w ciągu minuty kliknij Zezwól na komputerze.</item>
+        <item>Komputer o nic nie pyta? Otwórz DisplayMaster ikoną obok zegara i stuknij Ponów.</item>
+    </string-array>
+    <string-array name="tips_app_outdated">
+        <item>Podłącz to urządzenie kablem USB. DisplayMaster na komputerze zaktualizuje wtedy aplikację.</item>
+        <item>Albo zeskanuj kod QR na stronie Połączenie na komputerze i zainstaluj stamtąd aplikację.</item>
+    </string-array>
+    <string-array name="tips_version">
+        <item>Na komputerze otwórz DisplayMaster › Ustawienia › Sprawdź aktualizacje.</item>
+        <item>Potem połącz się jeszcze raz. Jeśli ta aplikacja jest starsza, zaproponuje tu aktualizację.</item>
+    </string-array>
+    <string-array name="tips_no_encoder">
+        <item>Zajrzyj do DisplayMaster na komputerze. Jest tam napisane, czego brakuje.</item>
+        <item>Zaktualizuj sterownik karty graficznej na komputerze, a potem uruchom komputer ponownie.</item>
+        <item>W systemie Windows N zainstaluj Media Feature Pack: Ustawienia systemu Windows › Aplikacje › Funkcje opcjonalne.</item>
+    </string-array>
+    <string-array name="tips_no_video">
+        <item>Odblokuj komputer, sprawdź, czy jego ekran jest włączony, i stuknij Ponów.</item>
+        <item>Uruchom ponownie DisplayMaster na komputerze: kliknij prawym przyciskiem jego ikonę obok zegara, wybierz Zakończ i otwórz go jeszcze raz.</item>
+        <item>Zaktualizuj sterownik karty graficznej na komputerze, a potem uruchom komputer ponownie.</item>
+    </string-array>
+
+    <!-- New version of this app from the PC -->
+    <string name="update_available">Dostępna jest wersja %1$s tej aplikacji</string>
+    <string name="update_browser">Przeglądarka pobierze ją z komputera. Potem otwórz plik i potwierdź aktualizację.</string>
+    <string name="update_button">Aktualizuj</string>
+    <string name="update_later">Później</string>
+    <string name="update_err_download">Nie udało się pobrać aktualizacji z komputera.</string>
+    <string-array name="tips_update_download">
+        <item>Sprawdź, czy komputer jest włączony, czy DisplayMaster jest na nim otwarty i czy oba urządzenia są w tej samej sieci Wi-Fi. Potem stuknij Ponów.</item>
+        <item>Albo podłącz to urządzenie do komputera kablem USB. Komputer zaktualizuje wtedy aplikację.</item>
+    </string-array>
+
+    <!-- Stream quick panel -->
+    <string name="connected">Połączono</string>
+    <string name="your_pc_title">Twój komputer</string>
+    <string name="lock_rotation">Zablokuj obracanie</string>
+    <string name="show_keyboard">Pokaż klawiaturę</string>
+    <string name="hide_keyboard">Ukryj klawiaturę</string>
+    <string name="disconnect">Rozłącz</string>
+
+    <!-- Shortcut bar -->
+    <string name="sc_hide">Ukryj</string>
+    <string name="sc_undo">Cofnij</string>
+    <string name="sc_redo">Ponów</string>
+    <string name="sc_brush_smaller">Pędzel −</string>
+    <string name="sc_brush_bigger">Pędzel +</string>
+    <string name="sc_zoom_in">Powiększ</string>
+    <string name="sc_zoom_out">Pomniejsz</string>
+    <string name="sc_escape">Esc</string>
+    <string name="sc_locked">zablokowany</string>
+    <string name="key_ctrl">Ctrl</string>
+    <string name="key_shift">Shift</string>
+    <string name="key_alt">Alt</string>
+    <string name="key_space">Spacja</string>
+
+    <!-- Moving PC windows onto this screen -->
+    <string name="sc_window">Okno</string>
+    <string name="pull_window">Ściągnij okno tutaj</string>
+    <string name="choose_window">Wybierz…</string>
+    <string name="windows_title">Okna na komputerze</string>
+    <string name="windows_hint">Stuknij okno, aby przenieść je na ten ekran</string>
+    <string name="windows_elsewhere">Na innych ekranach</string>
+    <string name="windows_here">Na tym ekranie</string>
+    <string name="windows_none">Brak innych otwartych okien</string>
+    <string name="window_minimized">zminimalizowane</string>
+    <string name="send_back">Odeślij</string>
+    <string name="windows_tip">Na komputerze Ctrl+Alt+Win+→ wysyła tu aktywne okno</string>
+    <string name="move_here">Przeniesiono tu „%1$s”</string>
+    <string name="move_back">Odesłano „%1$s”</string>
+    <string name="move_nothing">Brak okien na innych ekranach</string>
+    <string name="move_gone">To okno zostało zamknięte</string>
+    <string name="move_denied">Okna administratora można przenosić tylko wtedy, gdy DisplayMaster działa jako administrator</string>
+    <string name="move_not_responding">„%1$s” nie odpowiada</string>
+    <string name="move_not_extended">Przenoszenie okien wymaga trybu Rozszerz</string>
+    <string name="move_failed">Nie udało się przenieść okna</string>
+</resources>

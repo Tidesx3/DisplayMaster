@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Home -->
+    <string name="tagline">Bu cihazı bilgisayarınız için ikinci ekran olarak kullanın</string>
+    <string name="usb_title">USB</string>
+    <string name="usb_hint">Bilgisayarınıza takın. USB hata ayıklaması açıksa bilgisayar yayını kendiliğinden başlatır.</string>
+    <string name="usb_connect">USB ile bağlan</string>
+    <string name="wifi_title">Wi-Fi</string>
+    <string name="pc_address">Bilgisayarın adresi</string>
+    <string name="connect">Bağlan</string>
+    <string name="on_this_network">Bu ağda</string>
+    <string name="recent">Son kullanılanlar</string>
+    <string name="forget_host">%1$s bilgisayarını unut</string>
+    <string name="wifi_hint">Bilgisayarınızdaki DisplayMaster\'da Wi-Fi bağlantılarını açın. Burada otomatik olarak görünür veya gösterdiği adresi girin.</string>
+
+    <!-- Preferences -->
+    <string name="preferences">Tercihler</string>
+    <string name="display">Ekran</string>
+    <string name="mode_extend">Genişlet</string>
+    <string name="mode_mirror">Yansıt</string>
+    <string name="finger_input">Parmak kullanımı</string>
+    <string name="input_touch">Dokunma</string>
+    <string name="input_mouse">Fare</string>
+    <string name="input_trackpad">Trackpad</string>
+    <string name="input_pad">Pad</string>
+    <string name="frame_rate">Kare hızı</string>
+    <string name="hz">%1$d Hz</string>
+    <string name="overlay_title">Performans göstergesi</string>
+    <string name="overlay_subtitle">Yayın sırasında kare hızı, bit hızı ve gecikme</string>
+    <string name="gestures_title">Kaydırma ve yakınlaştırma hareketleri</string>
+    <string name="gestures_subtitle">Dokunma modu: iki parmakla kaydırın veya kıstırarak yakınlaştırın; üç parmakla: yukarı Görev Görünümü, aşağı masaüstü, yana uygulama değiştirme</string>
+    <string name="autoconnect_title">Otomatik bağlan</string>
+    <string name="autoconnect_subtitle">Uygulama açıkken ve daha önce bağlandığınız bir bilgisayar bu Wi-Fi ağındayken</string>
+    <string name="shortcuts_title">Kısayol çubuğu</string>
+    <string name="shortcuts_subtitle">Yayın sırasında sol kenarda: geri al, Ctrl, Boşluk, fırça boyutu…</string>
+    <string name="pen_detected">Kalem algılandı: basınç, eğim, ekrana yaklaşma ve yan düğme Windows Ink uygulamalarında çalışır.</string>
+
+    <!-- Errors and dialogs -->
+    <string name="connection_lost">Bilgisayarla bağlantı kesildi.</string>
+    <string name="help_title">Deneyebilecekleriniz</string>
+    <string name="report_title">Hâlâ çalışmıyor mu?</string>
+    <string name="report_button">GitHub\'da bildir</string>
+    <string name="report_hint">Tarayıcınızda doldurulmuş bir bildirim açar. GitHub hesabı gerekir. Siz göndermeden hiçbir şey gönderilmez.</string>
+    <string name="report_no_browser">Tarayıcı bulunamadı. Sorunu buradan bildirebilirsiniz: %1$s</string>
+    <string name="dismiss">Kapat</string>
+    <string name="retry">Yeniden dene</string>
+    <string name="cancel">İptal</string>
+    <string name="pair_title">Bilgisayarınızla eşleyin</string>
+    <string name="pair_text">Bilgisayardaki DisplayMaster\'ın aynı kodu gösterdiğini kontrol edin. Böylece bağlantı gizli kalır.</string>
+    <string name="codes_match">Kodlar aynı</string>
+    <string name="codes_differ">Kodlar farklı</string>
+    <string name="confirm_title">Bilgisayarınızda onaylayın</string>
+    <string name="confirm_code">Bilgisayarda aynı kod görünüyorsa İzin ver\'e tıklayın.</string>
+    <string name="confirm_first_time">Wi-Fi ile ilk bağlandığınızda bilgisayardaki DisplayMaster bu cihaza izin verilip verilmeyeceğini sorar.</string>
+    <string name="reconnecting_title">Yeniden bağlanıyor</string>
+    <string name="reconnecting_text">%1$s bağlantısı koptu. Yeniden deneniyor (%2$d)…</string>
+    <string name="your_pc">bilgisayarınız</string>
+    <string name="connecting_title">Bağlanıyor</string>
+    <string name="reaching_usb">USB ile bilgisayarınıza bağlanılıyor…</string>
+    <string name="reaching">%1$s adresine bağlanılıyor…</string>
+
+    <!-- Messages from the connection (native client / PC) -->
+    <string name="err_cant_reach_usb">Bu cihaz USB ile bilgisayarınıza ulaşamıyor.</string>
+    <string name="err_cant_reach">Bu cihaz %1$s adresindeki bilgisayara ulaşamıyor.</string>
+    <string name="err_cant_resolve">Bu ağda “%1$s” adlı bir bilgisayar yok.</string>
+    <string name="err_pc_closed">Bilgisayar bağlantıyı sonlandırdı.</string>
+    <string name="err_pc_outdated">Bilgisayar beklendiği gibi yanıt vermedi. Oradaki DisplayMaster çok eski olabilir.</string>
+    <string name="err_secure_failed">Bilgisayarla güvenli bağlantı kurulamadı.</string>
+    <string name="err_bad_data">Uygulama bilgisayardan gelen verileri okuyamadığı için bağlantıyı kesti.</string>
+    <string name="err_decode">Bu cihaz bilgisayardan gelen videoyu oynatamadı.</string>
+    <string name="err_pairing_cancelled">Eşleme iptal edildi.</string>
+    <string name="err_not_approved">Bilgisayar bu cihaza izin vermedi.</string>
+    <string name="err_kicked">Bu cihazın bağlantısı bilgisayardan kesildi.</string>
+    <string name="err_app_outdated">Bu uygulama, bilgisayardaki DisplayMaster sürümü için çok eski.</string>
+    <string name="err_version">Uygulama ile bilgisayardaki DisplayMaster\'ın sürümleri farklı ve birlikte çalışmıyor.</string>
+    <string name="err_no_video">Bilgisayar videoyu başlatamadı.</string>
+    <string name="err_no_encoder">Bilgisayar bu cihaz için video oluşturamıyor.</string>
+    <string name="err_unknown">Bir sorun oluştu.</string>
+
+    <!-- What to try, shown as a numbered list under the error -->
+    <string-array name="tips_connection">
+        <item>Bilgisayarın açık olduğunu, uykuda olmadığını ve DisplayMaster\'ın açık olduğunu kontrol edin. Sonra Yeniden dene\'ye dokunun.</item>
+        <item>Wi-Fi\'de: yönlendiriciye yaklaşın veya USB kablosu kullanın.</item>
+        <item>USB\'de: kabloyu çıkarıp yeniden takın.</item>
+        <item>Bilgisayarda DisplayMaster\'ı yeniden başlatın: saatin yanındaki simgesine sağ tıklayın, Çıkış\'ı seçin ve yeniden açın.</item>
+    </string-array>
+    <string-array name="tips_usb">
+        <item>Bilgisayarda DisplayMaster\'ı açın ve açık bırakın.</item>
+        <item>Kabloyu çıkarıp yeniden takın. Bazı kablolar yalnızca şarj eder, bu yüzden başka bir kablo da deneyin.</item>
+        <item>Bu cihazın kilidini açın. “USB hata ayıklamasına izin verilsin mi?” diye sorarsa İzin ver\'e dokunun.</item>
+        <item>USB hata ayıklaması açık olmalıdır. Bu cihazın ayarlarında Geliştirici seçenekleri altında bulunur.</item>
+    </string-array>
+    <string-array name="tips_wifi">
+        <item>Bilgisayarda DisplayMaster\'ı açın. Bağlantı sayfasında Wi-Fi\'yi açın.</item>
+        <item>İki cihazı da aynı Wi-Fi ağına bağlayın. Misafir ağları cihazları çoğu zaman birbirinden ayırır.</item>
+        <item>Adresi, bilgisayardaki Bağlantı sayfasında görünen adresle karşılaştırın.</item>
+        <item>Bilgisayarda ağı Özel olarak ayarlayın: Windows Ayarları › Ağ ve internet › ağınızın özellikleri.</item>
+        <item>Bunun yerine USB kablosu kullanın.</item>
+    </string-array>
+    <string-array name="tips_name">
+        <item>Yazımı kontrol edin.</item>
+        <item>Bunun yerine adresi rakamlarla girin. Bilgisayardaki DisplayMaster adresi Bağlantı sayfasında gösterir.</item>
+        <item>İki cihazı da aynı Wi-Fi ağına bağlayın.</item>
+    </string-array>
+    <string-array name="tips_pc_outdated">
+        <item>Yeniden dene\'ye dokunun. Bilgisayar DisplayMaster\'ı yeni başlatıyorduysa artık çalışır.</item>
+        <item>Bilgisayarda DisplayMaster › Ayarlar › Güncellemeleri denetle yolunu açın.</item>
+        <item>Bilgisayarda DisplayMaster\'ı yeniden başlatın: saatin yanındaki simgesine sağ tıklayın, Çıkış\'ı seçin ve yeniden açın.</item>
+    </string-array>
+    <string-array name="tips_data">
+        <item>Yeniden dene\'ye dokunun. Bu çoğu zaman yalnızca bir kez olur.</item>
+        <item>Bilgisayarda DisplayMaster\'ı güncelleyin: Ayarlar › Güncellemeleri denetle.</item>
+        <item>Bu cihazı USB kablosuyla bağlayın. DisplayMaster o zaman bu uygulamayı da günceller.</item>
+    </string-array>
+    <string-array name="tips_decode">
+        <item>Video veya kamera kullanan diğer uygulamaları kapatın, sonra Yeniden dene\'ye dokunun.</item>
+        <item>Bilgisayarda DisplayMaster › Ayarlar\'ı açın ve Video biçimi ayarını H.264 yapın.</item>
+        <item>Aynı sayfada daha düşük bir kare hızı seçin.</item>
+        <item>Bu cihazı yeniden başlatın.</item>
+    </string-array>
+    <string-array name="tips_not_approved">
+        <item>Yeniden dene\'ye dokunun, sonra bir dakika içinde bilgisayarda İzin ver\'e tıklayın.</item>
+        <item>Bilgisayarda soru çıkmadı mı? Saatin yanındaki simgesiyle DisplayMaster\'ı açın, sonra Yeniden dene\'ye dokunun.</item>
+    </string-array>
+    <string-array name="tips_app_outdated">
+        <item>Bu cihazı USB kablosuyla bağlayın. Bilgisayardaki DisplayMaster uygulamayı günceller.</item>
+        <item>Veya bilgisayardaki Bağlantı sayfasında bulunan QR kodunu tarayın ve uygulamayı oradan yükleyin.</item>
+    </string-array>
+    <string-array name="tips_version">
+        <item>Bilgisayarda DisplayMaster › Ayarlar › Güncellemeleri denetle yolunu açın.</item>
+        <item>Sonra yeniden bağlanın. Eski olan bu uygulamaysa güncellemeyi burada önerir.</item>
+    </string-array>
+    <string-array name="tips_no_encoder">
+        <item>Bilgisayardaki DisplayMaster\'a bakın. Neyin eksik olduğu orada yazar.</item>
+        <item>Bilgisayarda ekran kartı sürücüsünü güncelleyin, sonra bilgisayarı yeniden başlatın.</item>
+        <item>Windows N\'de Media Feature Pack\'i yükleyin: Windows Ayarları › Uygulamalar › İsteğe bağlı özellikler.</item>
+    </string-array>
+    <string-array name="tips_no_video">
+        <item>Bilgisayarın kilidini açın, ekranının açık olduğunu kontrol edin, sonra Yeniden dene\'ye dokunun.</item>
+        <item>Bilgisayarda DisplayMaster\'ı yeniden başlatın: saatin yanındaki simgesine sağ tıklayın, Çıkış\'ı seçin ve yeniden açın.</item>
+        <item>Bilgisayarda ekran kartı sürücüsünü güncelleyin, sonra bilgisayarı yeniden başlatın.</item>
+    </string-array>
+
+    <!-- New version of this app from the PC -->
+    <string name="update_available">Bu uygulamanın %1$s sürümü hazır</string>
+    <string name="update_browser">Tarayıcınız onu bilgisayardan indirir. Ardından dosyayı açın ve güncellemeyi onaylayın.</string>
+    <string name="update_button">Güncelle</string>
+    <string name="update_later">Daha sonra</string>
+    <string name="update_err_download">Güncelleme bilgisayardan indirilemedi.</string>
+    <string-array name="tips_update_download">
+        <item>Bilgisayarın açık olduğunu, DisplayMaster\'ın açık olduğunu ve ikisinin de aynı Wi-Fi ağında olduğunu kontrol edin. Sonra Yeniden dene\'ye dokunun.</item>
+        <item>Veya bu cihazı USB kablosuyla bilgisayara bağlayın. Bilgisayar uygulamayı günceller.</item>
+    </string-array>
+
+    <!-- Stream quick panel -->
+    <string name="connected">Bağlandı</string>
+    <string name="your_pc_title">Bilgisayarınız</string>
+    <string name="lock_rotation">Döndürmeyi kilitle</string>
+    <string name="show_keyboard">Klavyeyi göster</string>
+    <string name="hide_keyboard">Klavyeyi gizle</string>
+    <string name="disconnect">Bağlantıyı kes</string>
+
+    <!-- Shortcut bar -->
+    <string name="sc_hide">Gizle</string>
+    <string name="sc_undo">Geri al</string>
+    <string name="sc_redo">Yinele</string>
+    <string name="sc_brush_smaller">Fırça −</string>
+    <string name="sc_brush_bigger">Fırça +</string>
+    <string name="sc_zoom_in">Yakınlaştır</string>
+    <string name="sc_zoom_out">Uzaklaştır</string>
+    <string name="sc_escape">Esc</string>
+    <string name="sc_locked">kilitli</string>
+    <string name="key_ctrl">Ctrl</string>
+    <string name="key_shift">Shift</string>
+    <string name="key_alt">Alt</string>
+    <string name="key_space">Boşluk</string>
+
+    <!-- Moving PC windows onto this screen -->
+    <string name="sc_window">Pencere</string>
+    <string name="pull_window">Pencereyi buraya çek</string>
+    <string name="choose_window">Seç…</string>
+    <string name="windows_title">Bilgisayarınızdaki pencereler</string>
+    <string name="windows_hint">Bu ekrana getirmek için bir pencereye dokunun</string>
+    <string name="windows_elsewhere">Diğer ekranlarda</string>
+    <string name="windows_here">Bu ekranda</string>
+    <string name="windows_none">Açık başka pencere yok</string>
+    <string name="window_minimized">simge durumunda</string>
+    <string name="send_back">Geri gönder</string>
+    <string name="windows_tip">Bilgisayarda Ctrl+Alt+Win+→ etkin pencereyi buraya gönderir</string>
+    <string name="move_here">“%1$s” buraya taşındı</string>
+    <string name="move_back">“%1$s” geri gönderildi</string>
+    <string name="move_nothing">Diğer ekranlarda pencere yok</string>
+    <string name="move_gone">O pencere kapatıldı</string>
+    <string name="move_denied">Yönetici pencereleri yalnızca DisplayMaster yönetici olarak çalışırken taşınabilir</string>
+    <string name="move_not_responding">“%1$s” yanıt vermiyor</string>
+    <string name="move_not_extended">Pencereleri taşımak için Genişlet modu gerekir</string>
+    <string name="move_failed">Pencere taşınamadı</string>
+</resources>

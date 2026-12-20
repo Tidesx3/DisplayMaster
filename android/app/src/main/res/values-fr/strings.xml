@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Home -->
+    <string name="tagline">Utilisez cet appareil comme deuxième écran pour votre PC</string>
+    <string name="usb_title">USB</string>
+    <string name="usb_hint">Branchez-le sur votre PC. Si le débogage USB est activé, le PC lance la diffusion tout seul.</string>
+    <string name="usb_connect">Connecter en USB</string>
+    <string name="wifi_title">Wi-Fi</string>
+    <string name="pc_address">Adresse du PC</string>
+    <string name="connect">Connecter</string>
+    <string name="on_this_network">Sur ce réseau</string>
+    <string name="recent">Récents</string>
+    <string name="forget_host">Oublier %1$s</string>
+    <string name="wifi_hint">Activez les connexions Wi-Fi dans DisplayMaster sur votre PC. Il apparaît ici automatiquement, ou saisissez l\'adresse qu\'il affiche.</string>
+
+    <!-- Preferences -->
+    <string name="preferences">Préférences</string>
+    <string name="display">Affichage</string>
+    <string name="mode_extend">Étendre</string>
+    <string name="mode_mirror">Dupliquer</string>
+    <string name="finger_input">Utilisation des doigts</string>
+    <string name="input_touch">Tactile</string>
+    <string name="input_mouse">Souris</string>
+    <string name="input_trackpad">Trackpad</string>
+    <string name="input_pad">Pad</string>
+    <string name="frame_rate">Fréquence d\'images</string>
+    <string name="hz">%1$d Hz</string>
+    <string name="overlay_title">Affichage des performances</string>
+    <string name="overlay_subtitle">Fréquence d\'images, débit et latence pendant la diffusion</string>
+    <string name="gestures_title">Gestes de défilement et de zoom</string>
+    <string name="gestures_subtitle">Mode tactile : deux doigts pour défiler ou pincer pour zoomer ; trois doigts : vers le haut Vue des tâches, vers le bas bureau, sur les côtés changer d\'application</string>
+    <string name="autoconnect_title">Connexion automatique</string>
+    <string name="autoconnect_subtitle">Quand l\'application est ouverte et qu\'un PC déjà utilisé est sur ce réseau Wi-Fi</string>
+    <string name="shortcuts_title">Barre de raccourcis</string>
+    <string name="shortcuts_subtitle">Annuler, Ctrl, Espace, taille du pinceau… sur le bord gauche pendant la diffusion</string>
+    <string name="pen_detected">Stylet détecté : la pression, l\'inclinaison, le survol et le bouton latéral fonctionnent dans les applications Windows Ink.</string>
+
+    <!-- Errors and dialogs -->
+    <string name="connection_lost">La connexion au PC a été perdue.</string>
+    <string name="help_title">Ce que vous pouvez essayer</string>
+    <string name="report_title">Toujours pas résolu ?</string>
+    <string name="report_button">Signaler sur GitHub</string>
+    <string name="report_hint">Ouvre un rapport prérempli dans votre navigateur. Il faut un compte GitHub. Rien n\'est envoyé tant que vous n\'envoyez pas le rapport.</string>
+    <string name="report_no_browser">Aucun navigateur trouvé. Vous pouvez signaler le problème ici : %1$s</string>
+    <string name="dismiss">Fermer</string>
+    <string name="retry">Réessayer</string>
+    <string name="cancel">Annuler</string>
+    <string name="pair_title">Associer à votre PC</string>
+    <string name="pair_text">Vérifiez que DisplayMaster affiche le même code sur le PC. La connexion reste ainsi privée.</string>
+    <string name="codes_match">Codes identiques</string>
+    <string name="codes_differ">Codes différents</string>
+    <string name="confirm_title">Confirmez sur votre PC</string>
+    <string name="confirm_code">Cliquez sur Autoriser sur le PC s\'il affiche le même code.</string>
+    <string name="confirm_first_time">Lors de la première connexion en Wi-Fi, DisplayMaster demande sur le PC d\'autoriser cet appareil.</string>
+    <string name="reconnecting_title">Reconnexion</string>
+    <string name="reconnecting_text">La connexion à %1$s a été coupée. Nouvelle tentative (%2$d)…</string>
+    <string name="your_pc">votre PC</string>
+    <string name="connecting_title">Connexion</string>
+    <string name="reaching_usb">Connexion à votre PC en USB…</string>
+    <string name="reaching">Connexion à %1$s…</string>
+
+    <!-- Messages from the connection (native client / PC) -->
+    <string name="err_cant_reach_usb">Cet appareil ne peut pas joindre votre PC en USB.</string>
+    <string name="err_cant_reach">Cet appareil ne peut pas joindre le PC à l\'adresse %1$s.</string>
+    <string name="err_cant_resolve">Aucun PC nommé « %1$s » sur ce réseau.</string>
+    <string name="err_pc_closed">Le PC a mis fin à la connexion.</string>
+    <string name="err_pc_outdated">Le PC n\'a pas répondu comme prévu. Son DisplayMaster est peut-être trop ancien.</string>
+    <string name="err_secure_failed">La connexion sécurisée au PC n\'a pas fonctionné.</string>
+    <string name="err_bad_data">L\'application n\'a pas pu lire les données du PC et s\'est déconnectée.</string>
+    <string name="err_decode">Cet appareil n\'a pas pu lire la vidéo du PC.</string>
+    <string name="err_pairing_cancelled">L\'association a été annulée.</string>
+    <string name="err_not_approved">Le PC n\'a pas autorisé cet appareil.</string>
+    <string name="err_kicked">Cet appareil a été déconnecté depuis le PC.</string>
+    <string name="err_app_outdated">Cette application est trop ancienne pour la version de DisplayMaster du PC.</string>
+    <string name="err_version">L\'application et DisplayMaster sur le PC ont des versions différentes qui ne fonctionnent pas ensemble.</string>
+    <string name="err_no_video">Le PC n\'a pas pu démarrer la vidéo.</string>
+    <string name="err_no_encoder">Le PC ne peut pas créer la vidéo pour cet appareil.</string>
+    <string name="err_unknown">Un problème est survenu.</string>
+
+    <!-- What to try, shown as a numbered list under the error -->
+    <string-array name="tips_connection">
+        <item>Vérifiez que le PC est allumé, qu\'il n\'est pas en veille et que DisplayMaster y est ouvert. Appuyez ensuite sur Réessayer.</item>
+        <item>En Wi-Fi : rapprochez-vous du routeur ou utilisez un câble USB.</item>
+        <item>En USB : débranchez le câble et rebranchez-le.</item>
+        <item>Redémarrez DisplayMaster sur le PC : clic droit sur son icône à côté de l\'horloge, choisissez Quitter, puis rouvrez-le.</item>
+    </string-array>
+    <string-array name="tips_usb">
+        <item>Ouvrez DisplayMaster sur le PC et laissez-le ouvert.</item>
+        <item>Débranchez le câble et rebranchez-le. Certains câbles ne font que charger, essayez-en aussi un autre.</item>
+        <item>Déverrouillez cet appareil. S\'il demande « Autoriser le débogage USB ? », appuyez sur Autoriser.</item>
+        <item>Le débogage USB doit être activé. Il se trouve dans les paramètres de cet appareil, dans les options pour les développeurs.</item>
+    </string-array>
+    <string-array name="tips_wifi">
+        <item>Ouvrez DisplayMaster sur le PC. Sur sa page Connexion, activez le Wi-Fi.</item>
+        <item>Connectez les deux appareils au même Wi-Fi. Les réseaux invités isolent souvent les appareils.</item>
+        <item>Comparez l\'adresse avec celle de la page Connexion du PC.</item>
+        <item>Sur le PC, définissez le réseau comme Privé : Paramètres Windows › Réseau et Internet › propriétés de votre réseau.</item>
+        <item>Utilisez plutôt un câble USB.</item>
+    </string-array>
+    <string-array name="tips_name">
+        <item>Vérifiez l\'orthographe.</item>
+        <item>Saisissez plutôt l\'adresse en chiffres. DisplayMaster l\'affiche sur le PC, sur la page Connexion.</item>
+        <item>Connectez les deux appareils au même Wi-Fi.</item>
+    </string-array>
+    <string-array name="tips_pc_outdated">
+        <item>Appuyez sur Réessayer. Si DisplayMaster était en train de démarrer sur le PC, cela fonctionne maintenant.</item>
+        <item>Sur le PC, ouvrez DisplayMaster › Paramètres › Rechercher des mises à jour.</item>
+        <item>Redémarrez DisplayMaster sur le PC : clic droit sur son icône à côté de l\'horloge, choisissez Quitter, puis rouvrez-le.</item>
+    </string-array>
+    <string-array name="tips_data">
+        <item>Appuyez sur Réessayer. Souvent, cela n\'arrive qu\'une fois.</item>
+        <item>Mettez à jour DisplayMaster sur le PC : Paramètres › Rechercher des mises à jour.</item>
+        <item>Connectez cet appareil avec un câble USB. DisplayMaster met alors aussi à jour cette application.</item>
+    </string-array>
+    <string-array name="tips_decode">
+        <item>Fermez les autres applications qui utilisent la vidéo ou l\'appareil photo, puis appuyez sur Réessayer.</item>
+        <item>Sur le PC, ouvrez DisplayMaster › Paramètres et réglez Format vidéo sur H.264.</item>
+        <item>Sur la même page, choisissez une fréquence d\'images plus basse.</item>
+        <item>Redémarrez cet appareil.</item>
+    </string-array>
+    <string-array name="tips_not_approved">
+        <item>Appuyez sur Réessayer, puis cliquez sur Autoriser sur le PC dans la minute.</item>
+        <item>Aucune question sur le PC ? Ouvrez DisplayMaster avec son icône à côté de l\'horloge, puis appuyez sur Réessayer.</item>
+    </string-array>
+    <string-array name="tips_app_outdated">
+        <item>Connectez cet appareil avec un câble USB. DisplayMaster met alors l\'application à jour depuis le PC.</item>
+        <item>Ou scannez le QR code de la page Connexion du PC et installez l\'application depuis là.</item>
+    </string-array>
+    <string-array name="tips_version">
+        <item>Sur le PC, ouvrez DisplayMaster › Paramètres › Rechercher des mises à jour.</item>
+        <item>Reconnectez-vous ensuite. Si cette application est la plus ancienne, elle propose ici la mise à jour.</item>
+    </string-array>
+    <string-array name="tips_no_encoder">
+        <item>Regardez DisplayMaster sur le PC. Il indique ce qui manque.</item>
+        <item>Mettez à jour le pilote graphique sur le PC, puis redémarrez le PC.</item>
+        <item>Sur Windows N, installez le Media Feature Pack : Paramètres Windows › Applications › Fonctionnalités facultatives.</item>
+    </string-array>
+    <string-array name="tips_no_video">
+        <item>Déverrouillez le PC, vérifiez que son écran est allumé, puis appuyez sur Réessayer.</item>
+        <item>Redémarrez DisplayMaster sur le PC : clic droit sur son icône à côté de l\'horloge, choisissez Quitter, puis rouvrez-le.</item>
+        <item>Mettez à jour le pilote graphique sur le PC, puis redémarrez le PC.</item>
+    </string-array>
+
+    <!-- New version of this app from the PC -->
+    <string name="update_available">La version %1$s de cette application est disponible</string>
+    <string name="update_browser">Votre navigateur la télécharge depuis le PC. Ouvrez ensuite le fichier et confirmez la mise à jour.</string>
+    <string name="update_button">Mettre à jour</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_err_download">La mise à jour n\'a pas pu être téléchargée depuis le PC.</string>
+    <string-array name="tips_update_download">
+        <item>Vérifiez que le PC est allumé, que DisplayMaster y est ouvert et que les deux sont sur le même Wi-Fi. Appuyez ensuite sur Réessayer.</item>
+        <item>Ou connectez cet appareil au PC avec un câble USB. Le PC met alors l\'application à jour.</item>
+    </string-array>
+
+    <!-- Stream quick panel -->
+    <string name="connected">Connecté</string>
+    <string name="your_pc_title">Votre PC</string>
+    <string name="lock_rotation">Verrouiller la rotation</string>
+    <string name="show_keyboard">Afficher le clavier</string>
+    <string name="hide_keyboard">Masquer le clavier</string>
+    <string name="disconnect">Déconnecter</string>
+
+    <!-- Shortcut bar -->
+    <string name="sc_hide">Masquer</string>
+    <string name="sc_undo">Annuler</string>
+    <string name="sc_redo">Rétablir</string>
+    <string name="sc_brush_smaller">Pinceau −</string>
+    <string name="sc_brush_bigger">Pinceau +</string>
+    <string name="sc_zoom_in">Zoom avant</string>
+    <string name="sc_zoom_out">Zoom arrière</string>
+    <string name="sc_escape">Échap</string>
+    <string name="sc_locked">verrouillé</string>
+    <string name="key_ctrl">Ctrl</string>
+    <string name="key_shift">Maj</string>
+    <string name="key_alt">Alt</string>
+    <string name="key_space">Espace</string>
+
+    <!-- Moving PC windows onto this screen -->
+    <string name="sc_window">Fenêtre</string>
+    <string name="pull_window">Amener une fenêtre ici</string>
+    <string name="choose_window">Choisir…</string>
+    <string name="windows_title">Fenêtres sur votre PC</string>
+    <string name="windows_hint">Appuyez sur une fenêtre pour l\'amener sur cet écran</string>
+    <string name="windows_elsewhere">Sur les autres écrans</string>
+    <string name="windows_here">Sur cet écran</string>
+    <string name="windows_none">Aucune autre fenêtre ouverte</string>
+    <string name="window_minimized">réduite</string>
+    <string name="send_back">Renvoyer</string>
+    <string name="windows_tip">Sur le PC, Ctrl+Alt+Win+→ envoie la fenêtre active ici</string>
+    <string name="move_here">« %1$s » déplacée ici</string>
+    <string name="move_back">« %1$s » renvoyée</string>
+    <string name="move_nothing">Aucune fenêtre sur les autres écrans</string>
+    <string name="move_gone">Cette fenêtre a été fermée</string>
+    <string name="move_denied">Les fenêtres d\'administrateur ne peuvent être déplacées que si DisplayMaster est exécuté en tant qu\'administrateur</string>
+    <string name="move_not_responding">« %1$s » ne répond pas</string>
+    <string name="move_not_extended">Déplacer des fenêtres nécessite le mode Étendre</string>
+    <string name="move_failed">Impossible de déplacer la fenêtre</string>
+</resources>

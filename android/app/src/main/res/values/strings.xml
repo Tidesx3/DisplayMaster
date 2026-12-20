@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DisplayMaster</string>
+    <string name="app_name" translatable="false">DisplayMaster</string>
 
     <!-- Home -->
     <string name="tagline">Use this device as a second screen for your PC</string>

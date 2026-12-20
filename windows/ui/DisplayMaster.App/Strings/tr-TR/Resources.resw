@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="MainWindow_1.Content" xml:space="preserve">
+    <value>Cihazlar</value>
+  </data>
+  <data name="MainWindow_2.Content" xml:space="preserve">
+    <value>Kalem ve dokunma</value>
+  </data>
+  <data name="MainWindow_3.Content" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="MainWindow_4.Title" xml:space="preserve">
+    <value>Güncelleme var</value>
+  </data>
+  <data name="MainWindow_5.Content" xml:space="preserve">
+    <value>Şimdi güncelle</value>
+  </data>
+  <data name="MainWindow_6.Content" xml:space="preserve">
+    <value>Yenilikler</value>
+  </data>
+  <data name="MainWindow_7.Content" xml:space="preserve">
+    <value>Daha sonra</value>
+  </data>
+  <data name="MainWindow_8.Content" xml:space="preserve">
+    <value>Başlarken</value>
+  </data>
+  <data name="DevicesPage_1.Text" xml:space="preserve">
+    <value>Cihazlar</value>
+  </data>
+  <data name="DevicesPage_2.Title" xml:space="preserve">
+    <value>DisplayMaster hazır değil</value>
+  </data>
+  <data name="DevicesPage_2.Message" xml:space="preserve">
+    <value>Görüntüyü cihazlarınıza gönderen bölüm çalışmıyor. DisplayMaster onu şimdi başlatıyor, birkaç saniye sürer.</value>
+  </data>
+  <data name="DevicesPage_3.Title" xml:space="preserve">
+    <value>Cihazınızda USB hata ayıklamasını kabul edin</value>
+  </data>
+  <data name="DevicesPage_3.Message" xml:space="preserve">
+    <value>Tabletin veya telefonun kilidini açın ve “USB hata ayıklamasına izin verilsin mi?” sorusunda İzin ver'e dokunun.</value>
+  </data>
+  <data name="DevicesPage_4.Title" xml:space="preserve">
+    <value>Genişletme modu sanal ekran sürücüsünü gerektirir</value>
+  </data>
+  <data name="DevicesPage_4.Message" xml:space="preserve">
+    <value>Sürücü yüklenene kadar cihazlar ana ekranınızı yansıtır.</value>
+  </data>
+  <data name="DevicesPage_5.Content" xml:space="preserve">
+    <value>Nasıl yüklenir</value>
+  </data>
+  <data name="DevicesPage_6.Title" xml:space="preserve">
+    <value>Yönetici hakları olmadan çalışıyor</value>
+  </data>
+  <data name="DevicesPage_6.Message" xml:space="preserve">
+    <value>Kalem ve dokunma, yönetici olarak çalışan uygulamalara ulaşamaz ve ekran ayarları değiştirilemeyebilir.</value>
+  </data>
+  <data name="DevicesPage_7.Content" xml:space="preserve">
+    <value>Yönetici olarak yeniden başlat</value>
+  </data>
+  <data name="DevicesPage_8.Text" xml:space="preserve">
+    <value>Tablet veya telefon bağlayın</value>
+  </data>
+  <data name="DevicesPage_9.Text" xml:space="preserve">
+    <value>Android cihaza DisplayMaster'ı yükleyin, ardından bir bağlantı yolu seçin.</value>
+  </data>
+  <data name="DevicesPage_10.Text" xml:space="preserve">
+    <value>USB (en hızlısı)</value>
+  </data>
+  <data name="DevicesPage_11.Text" xml:space="preserve">
+    <value>1. Geliştirici seçeneklerinde USB hata ayıklamasını açın.</value>
+  </data>
+  <data name="DevicesPage_12.Text" xml:space="preserve">
+    <value>2. Cihazı bu bilgisayara takın.</value>
+  </data>
+  <data name="DevicesPage_13.Text" xml:space="preserve">
+    <value>3. Hepsi bu: uygulama kendiliğinden açılır ve bağlanır.</value>
+  </data>
+  <data name="DevicesPage_14.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="DevicesPage_15.Text" xml:space="preserve">
+    <value>1. Bağlantı sayfasında Wi-Fi bağlantılarına izin verin.</value>
+  </data>
+  <data name="DevicesPage_16.Text" xml:space="preserve">
+    <value>2. Uygulamaya bu bilgisayarın adresini girin:</value>
+  </data>
+  <data name="DevicesPage_17.Text" xml:space="preserve">
+    <value>Kalem</value>
+  </data>
+  <data name="DevicesPage_18.Text" xml:space="preserve">
+    <value>Bağlantıyı kes</value>
+  </data>
+  <data name="DevicesPage_19.Header" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="DevicesPage_20.Text" xml:space="preserve">
+    <value>kare / sn</value>
+  </data>
+  <data name="DevicesPage_21.Text" xml:space="preserve">
+    <value>Mbit / sn</value>
+  </data>
+  <data name="DevicesPage_22.Text" xml:space="preserve">
+    <value>ms yakalama + kodlama</value>
+  </data>
+  <data name="DevicesPage_23.Text" xml:space="preserve">
+    <value>ms cihazda kod çözme</value>
+  </data>
+  <data name="PenPage_1.Text" xml:space="preserve">
+    <value>Kalem ve dokunma</value>
+  </data>
+  <data name="PenPage_2.Text" xml:space="preserve">
+    <value>Bağlı tüm cihazlarda hemen geçerli olur.</value>
+  </data>
+  <data name="PenPage_3.Text" xml:space="preserve">
+    <value>Basınç</value>
+  </data>
+  <data name="PenPage_4.Text" xml:space="preserve">
+    <value>Şundan hafif basıncı yok say</value>
+  </data>
+  <data name="PenPage_5.Text" xml:space="preserve">
+    <value>Kalem ekrana hafifçe değdiğinde istenmeyen çizgileri önler.</value>
+  </data>
+  <data name="PenPage_6.Text" xml:space="preserve">
+    <value>Tam basınç noktası</value>
+  </data>
+  <data name="PenPage_7.Text" xml:space="preserve">
+    <value>Fazla bastırmadan en kalın çizgiye ulaşmak için düşürün.</value>
+  </data>
+  <data name="PenPage_8.Text" xml:space="preserve">
+    <value>His</value>
+  </data>
+  <data name="PenPage_9.Text" xml:space="preserve">
+    <value>Daha yumuşak</value>
+  </data>
+  <data name="PenPage_10.Text" xml:space="preserve">
+    <value>Daha sert</value>
+  </data>
+  <data name="PenPage_11.Content" xml:space="preserve">
+    <value>Varsayılana sıfırla</value>
+  </data>
+  <data name="PenPage_12.Text" xml:space="preserve">
+    <value>Hafif</value>
+  </data>
+  <data name="PenPage_13.Text" xml:space="preserve">
+    <value>Kalem basıncı</value>
+  </data>
+  <data name="PenPage_14.Text" xml:space="preserve">
+    <value>Güçlü</value>
+  </data>
+  <data name="PenPage_15.Text" xml:space="preserve">
+    <value>Desteklenen uygulamalar</value>
+  </data>
+  <data name="PenPage_16.Text" xml:space="preserve">
+    <value>Basınç, eğim, ekrana yaklaşma ve kalemin yan düğmesi uygulamalara Windows Ink üzerinden ulaşır: Photoshop, Krita, Clip Studio Paint, OneNote, Illustrator, Blender ve daha fazlası. Yan düğme sağ tıklama yapar; silgi ucu, destekleyen uygulamalarda siler.</value>
+  </data>
+  <data name="PenPage_17.Text" xml:space="preserve">
+    <value>Cihazda, parmakların nasıl çalışacağını hızlı panelden seçin (sağ kenardan kaydırın): Dokunma, Fare veya Trackpad. Kalem ekrana yakınken dokunmalar yok sayılır, böylece elinizi ekrana koyabilirsiniz.</value>
+  </data>
+  <data name="ConnectionPage_1.Text" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="ConnectionPage_2.Text" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="ConnectionPage_3.Text" xml:space="preserve">
+    <value>En düşük gecikme, ağ ayarı gerekmez. USB hata ayıklaması açık bir cihazı takın, otomatik olarak bağlanır.</value>
+  </data>
+  <data name="ConnectionPage_4.Text" xml:space="preserve">
+    <value>USB ile hazır: </value>
+  </data>
+  <data name="ConnectionPage_5.Message" xml:space="preserve">
+    <value>Android platform-tools (adb) bulunamadı, bu yüzden USB bağlantıları kapalı. DisplayMaster'ı yeniden yükleyin veya platform-tools'u yükleyin.</value>
+  </data>
+  <data name="ConnectionPage_6.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="ConnectionPage_7.Text" xml:space="preserve">
+    <value>Aynı ağda kablosuz bağlanın. En iyi sonuç için 5 GHz Wi-Fi kullanın. Yalnızca güvendiğiniz ağlarda açın.</value>
+  </data>
+  <data name="ConnectionPage_8.Text" xml:space="preserve">
+    <value>Yakındaki cihazlar bu bilgisayarı otomatik olarak bulur. Uygulamaya bu adresi de girebilirsiniz:</value>
+  </data>
+  <data name="ConnectionPage_9.Text" xml:space="preserve">
+    <value>Telefonda uygulama henüz yok mu?</value>
+  </data>
+  <data name="ConnectionPage_10.Text" xml:space="preserve">
+    <value>Uygulamayı bu bilgisayardan indirmek için kodu telefonun kamerasıyla tarayın, ardından yüklemek için dosyayı açın. Android bir kez tarayıcıdan yüklemeye izin vermenizi isteyebilir.</value>
+  </data>
+  <data name="ConnectionPage_11.Text" xml:space="preserve">
+    <value>İzin verilen cihazlar</value>
+  </data>
+  <data name="ConnectionPage_12.Content" xml:space="preserve">
+    <value>Unut</value>
+  </data>
+  <data name="ConnectionPage_13.OffContent" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="ConnectionPage_13.OnContent" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="ConnectionPage_14.Text" xml:space="preserve">
+    <value>Görüntü motoru</value>
+  </data>
+  <data name="ConnectionPage_15.Text" xml:space="preserve">
+    <value>Sanal ekran sürücüsü: </value>
+  </data>
+  <data name="ConnectionPage_16.Text" xml:space="preserve">
+    <value>Yönetici hakları: </value>
+  </data>
+  <data name="ConnectionPage_17.Text" xml:space="preserve">
+    <value>Bağlantı noktası: </value>
+  </data>
+  <data name="ConnectionPage_18.Content" xml:space="preserve">
+    <value>Yönetici olarak yeniden başlat</value>
+  </data>
+  <data name="Driver_Installed" xml:space="preserve">
+    <value>yüklü</value>
+  </data>
+  <data name="Driver_NotInstalled" xml:space="preserve">
+    <value>yüklü değil</value>
+  </data>
+  <data name="Answer_Yes" xml:space="preserve">
+    <value>var</value>
+  </data>
+  <data name="Answer_No" xml:space="preserve">
+    <value>yok</value>
+  </data>
+  <data name="Usb_None" xml:space="preserve">
+    <value>yok</value>
+  </data>
+  <data name="SettingsPage_1.Text" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SettingsPage_2.Text" xml:space="preserve">
+    <value>Görüntü ayarları tüm cihazlarda hemen geçerli olur.</value>
+  </data>
+  <data name="SettingsPage_3.Text" xml:space="preserve">
+    <value>Görüntü</value>
+  </data>
+  <data name="SettingsPage_4.Message" xml:space="preserve">
+    <value>Motor, komut satırında görüntü seçenekleriyle başlatıldı; onlar kullanılıyor.</value>
+  </data>
+  <data name="SettingsPage_5.Text" xml:space="preserve">
+    <value>Kalite</value>
+  </data>
+  <data name="SettingsPage_6.Text" xml:space="preserve">
+    <value>Otomatik, bit hızını çözünürlüğe, kare hızına ve bağlantıya göre seçer (USB'de Wi-Fi'den daha yüksek).</value>
+  </data>
+  <data name="SettingsPage_7.OffContent" xml:space="preserve">
+    <value>Sabit</value>
+  </data>
+  <data name="SettingsPage_7.OnContent" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="SettingsPage_8.Text" xml:space="preserve">
+    <value>Bit hızı</value>
+  </data>
+  <data name="SettingsPage_9.Text" xml:space="preserve">
+    <value>Yükseldikçe görüntü netleşir, özellikle metinde ve hızlı hareketlerde. Wi-Fi'de genellikle 20-40 Mbit/sn idealdir.</value>
+  </data>
+  <data name="SettingsPage_10.Text" xml:space="preserve">
+    <value>Kare hızı</value>
+  </data>
+  <data name="SettingsPage_11.Text" xml:space="preserve">
+    <value>Cihazın ekranının gösterebileceğinden fazla olmaz.</value>
+  </data>
+  <data name="SettingsPage_12.Text" xml:space="preserve">
+    <value>Çözünürlük</value>
+  </data>
+  <data name="SettingsPage_13.Text" xml:space="preserve">
+    <value>Genişletilmiş ekranın cihazın ekranına göre boyutu.</value>
+  </data>
+  <data name="SettingsPage_14.Text" xml:space="preserve">
+    <value>Video biçimi</value>
+  </data>
+  <data name="SettingsPage_15.Text" xml:space="preserve">
+    <value>Hem bilgisayar hem de cihaz destekliyorsa kullanılır; desteklemiyorsa sıradaki en iyi biçim seçilir.</value>
+  </data>
+  <data name="SettingsPage_16.Text" xml:space="preserve">
+    <value>Oturum açtığımda başlat</value>
+  </data>
+  <data name="SettingsPage_17.Text" xml:space="preserve">
+    <value>DisplayMaster bildirim alanında bekler, böylece cihazlar hemen bağlanabilir. Kapalı: yalnızca açık olduğu sürece çalışır.</value>
+  </data>
+  <data name="SettingsPage_18.Text" xml:space="preserve">
+    <value>Bağlantı bildirimleri</value>
+  </data>
+  <data name="SettingsPage_19.Text" xml:space="preserve">
+    <value>Bir cihaz bağlandığında veya bağlantısı kesildiğinde Windows bildirimi gösterir.</value>
+  </data>
+  <data name="SettingsPage_20.Content" xml:space="preserve">
+    <value>Güncellemeleri denetle</value>
+  </data>
+  <data name="SettingsPage_21.Content" xml:space="preserve">
+    <value>Günlük klasörünü aç</value>
+  </data>
+  <data name="SettingsPage_22.Content" xml:space="preserve">
+    <value>Proje sayfası</value>
+  </data>
+  <data name="Notify_Connected" xml:space="preserve">
+    <value>{0} bağlandı</value>
+  </data>
+  <data name="Notify_DisconnectedText" xml:space="preserve">
+    <value>Ek ekran kaldırıldı; pencereler geri taşındı.</value>
+  </data>
+  <data name="Notify_Disconnected" xml:space="preserve">
+    <value>{0} bağlantısı kesildi</value>
+  </data>
+  <data name="Tray_OneDevice" xml:space="preserve">
+    <value>DisplayMaster – 1 cihaz bağlı</value>
+  </data>
+  <data name="Tray_Devices" xml:space="preserve">
+    <value>DisplayMaster – {0} cihaz bağlı</value>
+  </data>
+  <data name="Tray_NoDevices" xml:space="preserve">
+    <value>Bağlı cihaz yok</value>
+  </data>
+  <data name="Tray_Disconnect" xml:space="preserve">
+    <value>{0} bağlantısını kes</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>DisplayMaster'ı aç</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Tray_Quit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="Approve_Remember" xml:space="preserve">
+    <value>Bu cihazı hatırla</value>
+  </data>
+  <data name="Approve_Text" xml:space="preserve">
+    <value>{0} ({1}), {2} adresinden Wi-Fi ile bu bilgisayarı ekran olarak kullanmak istiyor. İzin verilen cihazlar bu ekranı görebilir, fareyi ve klavyeyi kontrol edebilir.</value>
+  </data>
+  <data name="Approve_Code" xml:space="preserve">
+    <value>Yalnızca cihazda aynı kod görünüyorsa izin verin:</value>
+  </data>
+  <data name="Approve_Title" xml:space="preserve">
+    <value>Bu cihaza izin verilsin mi?</value>
+  </data>
+  <data name="Approve_Allow" xml:space="preserve">
+    <value>İzin ver</value>
+  </data>
+  <data name="Approve_Deny" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="Tray_StillRunning" xml:space="preserve">
+    <value>DisplayMaster hâlâ çalışıyor</value>
+  </data>
+  <data name="Tray_StillRunningText" xml:space="preserve">
+    <value>Bağlı cihazlar çalışmaya devam eder. DisplayMaster'ı bildirim alanındaki simgesinden açabilir veya kapatabilirsiniz.</value>
+  </data>
+  <data name="Position_Right" xml:space="preserve">
+    <value>Ekranlarımın sağında</value>
+  </data>
+  <data name="Position_Left" xml:space="preserve">
+    <value>Ekranlarımın solunda</value>
+  </data>
+  <data name="Position_Above" xml:space="preserve">
+    <value>Ekranlarımın üstünde</value>
+  </data>
+  <data name="Position_Below" xml:space="preserve">
+    <value>Ekranlarımın altında</value>
+  </data>
+  <data name="Transport_Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Transport_WifiUdp" xml:space="preserve">
+    <value>Wi-Fi · UDP</value>
+  </data>
+  <data name="Mode_Extend" xml:space="preserve">
+    <value>Genişletilmiş ekran</value>
+  </data>
+  <data name="Mode_Mirror" xml:space="preserve">
+    <value>Yansıtma</value>
+  </data>
+  <data name="Mode_Tablet" xml:space="preserve">
+    <value>Grafik tablet</value>
+  </data>
+  <data name="Video_Starting" xml:space="preserve">
+    <value>Başlatılıyor…</value>
+  </data>
+  <data name="Video_Encoder" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Video_EncoderCpu" xml:space="preserve">
+    <value>İşlemcide (CPU) kodlanıyor: ekran kartında DisplayMaster'ın kullanabileceği bir video kodlayıcı yok, bu yüzden görüntü yaklaşık 1920 × 1200 ve 60 Hz ile sınırlı</value>
+  </data>
+  <data name="Devices_None" xml:space="preserve">
+    <value>Bağlı cihaz yok</value>
+  </data>
+  <data name="Devices_One" xml:space="preserve">
+    <value>1 cihaz bağlı</value>
+  </data>
+  <data name="Devices_Many" xml:space="preserve">
+    <value>{0} cihaz bağlı</value>
+  </data>
+  <data name="Network_None" xml:space="preserve">
+    <value>Ağ bağlantısı yok</value>
+  </data>
+  <data name="Feel_Linear" xml:space="preserve">
+    <value>Doğrusal</value>
+  </data>
+  <data name="Feel_Softer" xml:space="preserve">
+    <value>Daha yumuşak – hafif dokunuşla daha kalın çizgi</value>
+  </data>
+  <data name="Feel_Firmer" xml:space="preserve">
+    <value>Daha sert – kalın çizgi için daha çok bastırın</value>
+  </data>
+  <data name="Fps_UpTo" xml:space="preserve">
+    <value>En fazla {0} fps</value>
+  </data>
+  <data name="Fps_30" xml:space="preserve">
+    <value>En fazla 30 fps (enerji tasarrufu)</value>
+  </data>
+  <data name="Scale_Sharp" xml:space="preserve">
+    <value>Net - cihazın tam çözünürlüğü</value>
+  </data>
+  <data name="Scale_Balanced" xml:space="preserve">
+    <value>Dengeli - % 75</value>
+  </data>
+  <data name="Scale_Fast" xml:space="preserve">
+    <value>Hızlı - % 50 (zayıf bilgisayar, yoğun Wi-Fi)</value>
+  </data>
+  <data name="Codec_Auto" xml:space="preserve">
+    <value>Otomatik (önerilen)</value>
+  </data>
+  <data name="Codec_H264" xml:space="preserve">
+    <value>H.264 (en uyumlu)</value>
+  </data>
+  <data name="Codec_Av1" xml:space="preserve">
+    <value>AV1 (en yeni ekran kartları)</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Sürüm {0}</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Denetleniyor…</value>
+  </data>
+  <data name="Update_Latest" xml:space="preserve">
+    <value>En son sürümü kullanıyorsunuz.</value>
+  </data>
+  <data name="Update_Found" xml:space="preserve">
+    <value>{0} sürümü hazır - yukarıdaki bildirime bakın.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>GitHub'a ulaşılamadı. İnternet bağlantısını kontrol edip yeniden deneyin.</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>DisplayMaster {0} hazır (sizdeki sürüm: {1}).</value>
+  </data>
+  <data name="Update_NeedsAdmin" xml:space="preserve">
+    <value>Güncelleme için yönetici izni gerekiyor.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Güncelleme yapılamadı: {0} Birkaç dakika sonra yeniden deneyin. Yine olmazsa Yenilikler'e tıklayıp yükleyiciyi oradan indirin.</value>
+  </data>
+  <data name="SettingsPage_23.Text" xml:space="preserve">
+    <value>Pencereleri cihazınıza gönderin</value>
+  </data>
+  <data name="SettingsPage_24.Text" xml:space="preserve">
+    <value>Ctrl + Alt + Win + → etkin pencereyi bağlı bir cihaza, sonra bir sonrakine, sonra da geri taşır. Cihazlar da kısayol çubuğundan pencereleri kendilerine çekebilir.</value>
+  </data>
+  <data name="SettingsPage_25.Message" xml:space="preserve">
+    <value>Ctrl + Alt + Win + → başka bir uygulama tarafından kullanıldığı için kısayol kapalı. O uygulamayı kapatın, sonra bu ayarı kapatıp yeniden açın.</value>
+  </data>
+  <data name="SettingsPage_27.Text" xml:space="preserve">
+    <value>Uygulamayı USB cihazlarına yükle</value>
+  </data>
+  <data name="SettingsPage_28.Text" xml:space="preserve">
+    <value>DisplayMaster, bir cihaz taktığınızda Android uygulamasını yükleyerek cihazlarınızda güncel tutar. Uygulamayı kendiniz yüklemek veya güncellemek istiyorsanız kapatın; USB ve Wi-Fi bağlantıları her durumda çalışmaya devam eder.</value>
+  </data>
+  <data name="SettingsPage_26.Content" xml:space="preserve">
+    <value>Günlükleri dışa aktar</value>
+  </data>
+  <data name="Export_Done" xml:space="preserve">
+    <value>{0} masaüstünüze kaydedildi. Dosyayı hata bildirimine ekleyin. Cihaz adlarını ve ağ adreslerini içerir, ancak anahtar veya ekranınızdan herhangi bir şey içermez.</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Günlükler dışa aktarılamadı: {0}</value>
+  </data>
+  <data name="VideoError_Title" xml:space="preserve">
+    <value>{0} cihazında video başlatılamadı</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="VideoError_NoEncoder" xml:space="preserve">
+    <value>Ne {0} ne de Windows cihaz için video oluşturabildi.</value>
+    <comment>{0}: graphics card name</comment>
+  </data>
+  <data name="VideoError_DriverTooOld" xml:space="preserve">
+    <value>{0} için yüklü NVIDIA sürücüsü, cihaza video oluşturmak için çok eski.</value>
+    <comment>{0}: graphics card name</comment>
+  </data>
+  <data name="VideoError_ThisGpu" xml:space="preserve">
+    <value>bu bilgisayarın ekran kartı</value>
+  </data>
+  <data name="GuideView_1.Text" xml:space="preserve">
+    <value>DisplayMaster'a hoş geldiniz</value>
+  </data>
+  <data name="GuideView_2.Text" xml:space="preserve">
+    <value>Android tabletinizi veya telefonunuzu bu bilgisayar için ikinci ekran olarak kullanın. Nasıl bağlamak istersiniz?</value>
+  </data>
+  <data name="GuideView_3.Text" xml:space="preserve">
+    <value>USB kablosu</value>
+  </data>
+  <data name="GuideView_4.Text" xml:space="preserve">
+    <value>En hızlı ve en güvenilir yol. Uygulama cihaza sizin için yüklenir.</value>
+  </data>
+  <data name="GuideView_5.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="GuideView_6.Text" xml:space="preserve">
+    <value>Kablo gerekmez. Uygulamayı QR kodu tarayarak alırsınız.</value>
+  </data>
+  <data name="GuideView_7.Text" xml:space="preserve">
+    <value>USB kablosuyla bağlanın</value>
+  </data>
+  <data name="GuideView_8.Text" xml:space="preserve">
+    <value>Cihazda USB hata ayıklamasını açın</value>
+  </data>
+  <data name="GuideView_9.Text" xml:space="preserve">
+    <value>Ayarlar › Telefon (veya tablet) hakkında bölümünü açın ve Derleme numarası'na 7 kez dokunun. Samsung cihazlarda Yazılım bilgileri altındadır (Yapım numarası).</value>
+  </data>
+  <data name="GuideView_10.Text" xml:space="preserve">
+    <value>Ardından Ayarlar'da Geliştirici seçenekleri'ni açın (bazı cihazlarda Sistem altında) ve USB hata ayıklamasını etkinleştirin.</value>
+  </data>
+  <data name="GuideView_11.Text" xml:space="preserve">
+    <value>Samsung cihazda seçenek gri mi görünüyor? Önce Ayarlar › Güvenlik ve gizlilik altında Otomatik Engelleyici'yi (Auto Blocker) kapatın.</value>
+  </data>
+  <data name="GuideView_12.Text" xml:space="preserve">
+    <value>Cihazı bu bilgisayara takın</value>
+  </data>
+  <data name="GuideView_13.Text" xml:space="preserve">
+    <value>Hiçbir şey olmazsa başka bir kablo deneyin: bazıları yalnızca şarj eder.</value>
+  </data>
+  <data name="GuideView_14.Text" xml:space="preserve">
+    <value>Cihazda İzin ver'e dokunun</value>
+  </data>
+  <data name="GuideView_15.Text" xml:space="preserve">
+    <value>Cihaz, USB hata ayıklamasına izin verilip verilmeyeceğini sorar. Ardından uygulama yüklenir ve kendiliğinden bağlanır.</value>
+  </data>
+  <data name="GuideView_16.Text" xml:space="preserve">
+    <value>Wi-Fi ile bağlanın</value>
+  </data>
+  <data name="GuideView_17.Text" xml:space="preserve">
+    <value>Bu bilgisayarda Wi-Fi bağlantılarına izin verin</value>
+  </data>
+  <data name="GuideView_18.Text" xml:space="preserve">
+    <value>Bilgisayar ve cihaz aynı ağda olmalıdır. Yalnızca güvendiğiniz ağlarda açın.</value>
+  </data>
+  <data name="GuideView_19.OnContent" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="GuideView_19.OffContent" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="GuideView_20.Text" xml:space="preserve">
+    <value>Uygulamayı cihaza yükleyin</value>
+  </data>
+  <data name="GuideView_21.Text" xml:space="preserve">
+    <value>QR kodunu cihazın kamerasıyla tarayın, ardından uygulamayı yüklemek için indirilen dosyayı açın. Android bir kez tarayıcıdan yüklemeye izin verilip verilmeyeceğini sorabilir.</value>
+  </data>
+  <data name="GuideView_22.Text" xml:space="preserve">
+    <value>Uygulamada bu bilgisayarı seçin</value>
+  </data>
+  <data name="GuideView_23.Text" xml:space="preserve">
+    <value>“Bu ağda” altında görünür. Görünmezse bu adresi girin:</value>
+  </data>
+  <data name="GuideView_24.Text" xml:space="preserve">
+    <value>Ardından iki ekranda da bir kod görünür. Kodlar aynıysa bilgisayarda İzin ver'e tıklayın ve cihazda “Kodlar aynı” seçeneğine dokunun.</value>
+  </data>
+  <data name="GuideView_25.Text" xml:space="preserve">
+    <value>Her şey hazır. Bilmeniz gereken üç şey:</value>
+  </data>
+  <data name="GuideView_26.Text" xml:space="preserve">
+    <value>Cihazdaki hızlı panel</value>
+  </data>
+  <data name="GuideView_27.Text" xml:space="preserve">
+    <value>Genişlet ve Yansıt arasında geçiş yapmak, parmağınızın nasıl çalışacağını seçmek veya bağlantıyı kesmek için sağ kenardan kaydırın.</value>
+  </data>
+  <data name="GuideView_28.Text" xml:space="preserve">
+    <value>Pencereleri taşıma</value>
+  </data>
+  <data name="GuideView_29.Text" xml:space="preserve">
+    <value>Bir pencereyi herhangi bir ikinci monitöre taşır gibi cihaza sürükleyin veya etkin pencereyi göndermek için Ctrl + Alt + Win + → tuşlarına basın.</value>
+  </data>
+  <data name="GuideView_30.Text" xml:space="preserve">
+    <value>Arka planda çalışmaya devam eder</value>
+  </data>
+  <data name="GuideView_31.Text" xml:space="preserve">
+    <value>Pencereyi kapatmak cihazın bağlantısını kesmez. DisplayMaster'ı durdurmak için bildirim alanındaki simgesine sağ tıklayın ve Çıkış'ı seçin.</value>
+  </data>
+  <data name="GuideView_32.Content" xml:space="preserve">
+    <value>Atla</value>
+  </data>
+  <data name="GuideView_33.Content" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="GuideView_34.Content" xml:space="preserve">
+    <value>İleri</value>
+  </data>
+  <data name="GuideView_35.Content" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="Guide_Starting" xml:space="preserve">
+    <value>DisplayMaster başlatılıyor…</value>
+  </data>
+  <data name="Guide_Waiting" xml:space="preserve">
+    <value>Cihazınız bekleniyor…</value>
+  </data>
+  <data name="Guide_WifiOff" xml:space="preserve">
+    <value>Devam etmek için Wi-Fi bağlantılarını açın.</value>
+  </data>
+  <data name="Guide_UsbAllow" xml:space="preserve">
+    <value>Cihaz bulundu. Kilidini açın ve İzin ver'e dokunun.</value>
+  </data>
+  <data name="Guide_UsbFound" xml:space="preserve">
+    <value>Cihaz bulundu. Uygulama birazdan açılmazsa kendiniz açın.</value>
+  </data>
+  <data name="Guide_Connected" xml:space="preserve">
+    <value>{0} bağlandı</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="DevicesPage_Engine.Tips" xml:space="preserve">
+    <value>1. Yaklaşık 10 saniye bekleyin. Bu ileti kendiliğinden kaybolur.
+2. DisplayMaster'ı yeniden başlatın: saatin yanındaki simgesine sağ tıklayın, Çıkış'ı seçin ve yeniden açın.
+3. Virüsten koruma programınızın DisplayMasterHost.exe dosyasını engelleyip engellemediğine bakın ve dosyaya izin verin.
+4. Bilgisayarı yeniden başlatın. Bu işe yaramazsa DisplayMaster'ı yeniden yükleyin.</value>
+  </data>
+  <data name="ErrorHelp_1.Header" xml:space="preserve">
+    <value>Deneyebilecekleriniz</value>
+  </data>
+  <data name="ErrorHelp_2.Text" xml:space="preserve">
+    <value>Hâlâ çalışmıyor mu?</value>
+  </data>
+  <data name="ErrorHelp_3.Text" xml:space="preserve">
+    <value>Günlük dosyasını masaüstünüze kaydeder ve tarayıcınızda doldurulmuş bir bildirim açar. Dosyayı bildirime sürükleyin. GitHub hesabı gerekir. Siz göndermeden hiçbir şey gönderilmez.</value>
+  </data>
+  <data name="ErrorHelp_4.Content" xml:space="preserve">
+    <value>GitHub'da bildir</value>
+  </data>
+  <data name="SettingsPage_29.Content" xml:space="preserve">
+    <value>Sorun bildir</value>
+  </data>
+  <data name="Report_Working" xml:space="preserve">
+    <value>Günlükler toplanıyor…</value>
+  </data>
+  <data name="Report_Done" xml:space="preserve">
+    <value>{0} masaüstünüze kaydedildi. Dosyayı tarayıcınızdaki bildirimin “Log file” alanına sürükleyin. Cihaz adlarını ve ağ adreslerini içerir, ancak anahtar veya ekranınızdan herhangi bir şey içermez.</value>
+  </data>
+  <data name="Report_NoBrowser" xml:space="preserve">
+    <value>Tarayıcı açılmadı. Sorunu buradan bildirebilirsiniz: {0}</value>
+  </data>
+  <data name="VideoError_NoEncoderTips" xml:space="preserve">
+    <value>1. Bilgisayarı yeniden başlatın, sonra cihazı yeniden bağlayın.
+2. Ekran kartı sürücüsünü güncelleyin: NVIDIA, AMD veya Intel'den ya da Windows Update ile.
+3. Yalnızca Windows “N” sürümünde (bkz. Windows Ayarları › Sistem › Hakkında): Windows Ayarları › Uygulamalar › İsteğe bağlı özellikler altından Media Feature Pack'i yükleyin.</value>
+  </data>
+  <data name="VideoError_DriverTooOldTips" xml:space="preserve">
+    <value>1. nvidia.com/drivers adresinden NVIDIA sürücüsü 471.41 veya daha yenisini yükleyin, sonra bilgisayarı yeniden başlatın.
+2. Bu ekran kartı için daha yeni sürücü yok mu? Windows N sürümünde Media Feature Pack'i yükleyin: Windows Ayarları › Uygulamalar › İsteğe bağlı özellikler. Böylece videoyu işlemci oluşturabilir.
+3. Cihazı yeniden bağlayın.</value>
+  </data>
+  <data name="VideoError_Details" xml:space="preserve">
+    <value>Teknik ayrıntılar: {0}</value>
+  </data>
+  <data name="OutdatedApp_Title" xml:space="preserve">
+    <value>{0} cihazındaki uygulamanın güncellenmesi gerekiyor</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="OutdatedApp_Text" xml:space="preserve">
+    <value>Cihazla Bağlantı sayfasındaki QR kodunu tarayın ve uygulamayı oradan yükleyin. Ayarlarınız korunur. Bundan sonra uygulama, yeni bir güncelleme olduğunda size kendisi haber verir.</value>
+  </data>
+  <data name="DevicesPage_Outdated.Message" xml:space="preserve">
+    <value>Cihazla Bağlantı sayfasındaki QR kodunu tarayın ve uygulamayı oradan yükleyin. Ayarlarınız korunur. Bundan sonra uygulama, yeni bir güncelleme olduğunda size kendisi haber verir.</value>
+  </data>
+  <data name="DevicesPage_OutdatedQr.Content" xml:space="preserve">
+    <value>QR kodunu göster</value>
+  </data>
+  <data name="InstallError_Title" xml:space="preserve">
+    <value>{0} cihazında uygulama yüklenemedi veya güncellenemedi</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="InstallError_Blocked" xml:space="preserve">
+    <value>Cihaz yüklemeyi engelledi.</value>
+  </data>
+  <data name="InstallError_BlockedTips" xml:space="preserve">
+    <value>1. Cihazı çıkarıp yeniden takın. Uygulamayı sorarsa yüklemeye izin verin. Google Play Protect sorarsa uygulamayı taramasına izin verin.
+2. Xiaomi, Redmi ve POCO cihazlarda geliştirici seçeneklerinde “USB üzerinden yükle” ayarını açın.
+3. Veya Bağlantı sayfasında Wi-Fi'yi açın, oradaki QR kodunu cihazla tarayın ve uygulamayı oradan yükleyin.
+4. Bu bir iş veya okul cihazı mı? Yöneticisi yeni uygulamalara izin vermiyor olabilir.</value>
+  </data>
+  <data name="InstallError_NoAnswer" xml:space="preserve">
+    <value>Yükleme cihazda zamanında onaylanmadı.</value>
+  </data>
+  <data name="InstallError_NoAnswerTips" xml:space="preserve">
+    <value>1. Cihazın kilidini açın, çıkarıp yeniden takın. Ekranına bakın: uygulamayı sorarsa yüklemeye izin verin. Google Play Protect sorarsa uygulamayı taramasına izin verin.
+2. Veya Bağlantı sayfasında Wi-Fi'yi açın, oradaki QR kodunu cihazla tarayın ve uygulamayı oradan yükleyin.</value>
+  </data>
+  <data name="InstallError_OtherKey" xml:space="preserve">
+    <value>Cihazda resmî bir sürümden gelmeyen bir uygulama kopyası var, bu yüzden güncellenemiyor.</value>
+  </data>
+  <data name="InstallError_OtherKeyTips" xml:space="preserve">
+    <value>1. Cihazdan DisplayMaster'ı kaldırın. Wi-Fi için daha sonra cihazı bu bilgisayarla yeniden eşlemeniz gerekir.
+2. Cihazı çıkarıp yeniden takın. Bu bilgisayar doğru uygulamayı yükler.</value>
+  </data>
+  <data name="InstallError_Storage" xml:space="preserve">
+    <value>Cihazda uygulama için yeterli boş alan yok.</value>
+  </data>
+  <data name="InstallError_StorageTips" xml:space="preserve">
+    <value>1. Cihazda ihtiyacınız olmayan dosyaları veya uygulamaları silin.
+2. Cihazı çıkarıp yeniden takın.</value>
+  </data>
+  <data name="InstallError_OldAndroid" xml:space="preserve">
+    <value>Uygulama için Android 7 veya daha yenisi gerekir.</value>
+  </data>
+  <data name="InstallError_OldAndroidTips" xml:space="preserve">
+    <value>1. Cihazın ayarlarında Android güncellemesi olup olmadığına bakın.
+2. Yoksa başka bir cihaz kullanın.</value>
+  </data>
+  <data name="InstallError_Failed" xml:space="preserve">
+    <value>Yükleme sırasında bir sorun oluştu.</value>
+  </data>
+  <data name="InstallError_FailedTips" xml:space="preserve">
+    <value>1. Cihazı çıkarıp yeniden takın.
+2. Cihazı yeniden başlatın, kilidini açın, sonra takın.
+3. Veya Bağlantı sayfasında Wi-Fi'yi açın, oradaki QR kodunu cihazla tarayın ve uygulamayı oradan yükleyin.</value>
+  </data>
+</root>

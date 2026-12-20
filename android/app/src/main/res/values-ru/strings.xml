@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Home -->
+    <string name="tagline">Используйте это устройство как второй экран для ПК</string>
+    <string name="usb_title">USB</string>
+    <string name="usb_hint">Подключите к ПК. Если отладка по USB включена, ПК сам начнёт трансляцию.</string>
+    <string name="usb_connect">Подключить по USB</string>
+    <string name="wifi_title">Wi-Fi</string>
+    <string name="pc_address">Адрес ПК</string>
+    <string name="connect">Подключить</string>
+    <string name="on_this_network">В этой сети</string>
+    <string name="recent">Недавние</string>
+    <string name="forget_host">Забыть %1$s</string>
+    <string name="wifi_hint">Включите подключения по Wi-Fi в DisplayMaster на ПК. Он появится здесь автоматически, или введите показанный там адрес.</string>
+
+    <!-- Preferences -->
+    <string name="preferences">Настройки</string>
+    <string name="display">Экран</string>
+    <string name="mode_extend">Расширить</string>
+    <string name="mode_mirror">Дублировать</string>
+    <string name="finger_input">Работа пальцев</string>
+    <string name="input_touch">Касание</string>
+    <string name="input_mouse">Мышь</string>
+    <string name="input_trackpad">Трекпад</string>
+    <string name="input_pad">Трекпад</string>
+    <string name="frame_rate">Частота кадров</string>
+    <string name="hz">%1$d Гц</string>
+    <string name="overlay_title">Показатели работы</string>
+    <string name="overlay_subtitle">Частота кадров, битрейт и задержка во время трансляции</string>
+    <string name="gestures_title">Жесты прокрутки и масштаба</string>
+    <string name="gestures_subtitle">Режим касания: два пальца прокручивают, щипок меняет масштаб; три пальца: вверх Представление задач, вниз рабочий стол, в стороны смена программы</string>
+    <string name="autoconnect_title">Подключаться автоматически</string>
+    <string name="autoconnect_subtitle">Когда приложение открыто и знакомый ПК находится в этой сети Wi-Fi</string>
+    <string name="shortcuts_title">Панель быстрых клавиш</string>
+    <string name="shortcuts_subtitle">Отменить, Ctrl, Пробел, размер кисти… у левого края во время трансляции</string>
+    <string name="pen_detected">Обнаружено перо: нажим, наклон, наведение и боковая кнопка работают в программах с Windows Ink.</string>
+
+    <!-- Errors and dialogs -->
+    <string name="connection_lost">Соединение с ПК потеряно.</string>
+    <string name="help_title">Что можно попробовать</string>
+    <string name="report_title">Всё ещё не работает?</string>
+    <string name="report_button">Сообщить на GitHub</string>
+    <string name="report_hint">Открывает в браузере заполненное сообщение. Нужна учётная запись GitHub. Ничего не отправляется, пока вы сами не отправите сообщение.</string>
+    <string name="report_no_browser">Браузер не найден. Сообщить о проблеме можно здесь: %1$s</string>
+    <string name="dismiss">Закрыть</string>
+    <string name="retry">Повторить</string>
+    <string name="cancel">Отмена</string>
+    <string name="pair_title">Связывание с ПК</string>
+    <string name="pair_text">Проверьте, что DisplayMaster на ПК показывает тот же код. Это защищает соединение.</string>
+    <string name="codes_match">Коды совпадают</string>
+    <string name="codes_differ">Коды разные</string>
+    <string name="confirm_title">Подтвердите на ПК</string>
+    <string name="confirm_code">Нажмите «Разрешить» на ПК, если там показан тот же код.</string>
+    <string name="confirm_first_time">При первом подключении по Wi-Fi DisplayMaster на ПК спрашивает, разрешить ли это устройство.</string>
+    <string name="reconnecting_title">Повторное подключение</string>
+    <string name="reconnecting_text">Соединение с %1$s прервалось. Новая попытка (%2$d)…</string>
+    <string name="your_pc">ПК</string>
+    <string name="connecting_title">Подключение</string>
+    <string name="reaching_usb">Подключение к ПК по USB…</string>
+    <string name="reaching">Подключение к %1$s…</string>
+
+    <!-- Messages from the connection (native client / PC) -->
+    <string name="err_cant_reach_usb">Устройство не может связаться с ПК по USB.</string>
+    <string name="err_cant_reach">Устройство не может связаться с ПК по адресу %1$s.</string>
+    <string name="err_cant_resolve">В этой сети нет ПК с именем «%1$s».</string>
+    <string name="err_pc_closed">ПК завершил соединение.</string>
+    <string name="err_pc_outdated">ПК ответил не так, как ожидалось. Возможно, DisplayMaster на нём слишком старый.</string>
+    <string name="err_secure_failed">Не удалось установить защищённое соединение с ПК.</string>
+    <string name="err_bad_data">Приложение не смогло прочитать данные с ПК и отключилось.</string>
+    <string name="err_decode">Устройство не смогло воспроизвести видео с ПК.</string>
+    <string name="err_pairing_cancelled">Связывание отменено.</string>
+    <string name="err_not_approved">ПК не разрешил это устройство.</string>
+    <string name="err_kicked">Это устройство отключили на ПК.</string>
+    <string name="err_app_outdated">Приложение слишком старое для версии DisplayMaster на ПК.</string>
+    <string name="err_version">Версии приложения и DisplayMaster на ПК различаются и не работают вместе.</string>
+    <string name="err_no_video">ПК не смог запустить видео.</string>
+    <string name="err_no_encoder">ПК не может создать видео для этого устройства.</string>
+    <string name="err_unknown">Что-то пошло не так.</string>
+
+    <!-- What to try, shown as a numbered list under the error -->
+    <string-array name="tips_connection">
+        <item>Проверьте, что ПК включён и не спит, а DisplayMaster на нём открыт. Затем нажмите «Повторить».</item>
+        <item>По Wi-Fi: подойдите ближе к роутеру или используйте USB-кабель.</item>
+        <item>По USB: отсоедините кабель и подключите снова.</item>
+        <item>Перезапустите DisplayMaster на ПК: щёлкните правой кнопкой его значок рядом с часами, выберите «Выйти» и откройте снова.</item>
+    </string-array>
+    <string-array name="tips_usb">
+        <item>Откройте DisplayMaster на ПК и не закрывайте его.</item>
+        <item>Отсоедините кабель и подключите снова. Некоторые кабели только заряжают, поэтому попробуйте и другой.</item>
+        <item>Разблокируйте это устройство. Если появится запрос «Отладка по USB», нажмите «Разрешить».</item>
+        <item>Отладка по USB должна быть включена. Она находится в настройках этого устройства, в параметрах разработчика.</item>
+    </string-array>
+    <string-array name="tips_wifi">
+        <item>Откройте DisplayMaster на ПК. На странице «Подключение» включите Wi-Fi.</item>
+        <item>Подключите оба устройства к одной сети Wi-Fi. Гостевые сети часто изолируют устройства друг от друга.</item>
+        <item>Сравните адрес с адресом на странице «Подключение» на ПК.</item>
+        <item>На ПК сделайте сеть частной: Параметры Windows › Сеть и Интернет › свойства вашей сети.</item>
+        <item>Используйте USB-кабель.</item>
+    </string-array>
+    <string-array name="tips_name">
+        <item>Проверьте, нет ли опечатки.</item>
+        <item>Введите вместо имени адрес цифрами. DisplayMaster на ПК показывает его на странице «Подключение».</item>
+        <item>Подключите оба устройства к одной сети Wi-Fi.</item>
+    </string-array>
+    <string-array name="tips_pc_outdated">
+        <item>Нажмите «Повторить». Если DisplayMaster на ПК ещё запускался, теперь всё заработает.</item>
+        <item>На ПК откройте DisplayMaster › Настройки › Проверить обновления.</item>
+        <item>Перезапустите DisplayMaster на ПК: щёлкните правой кнопкой его значок рядом с часами, выберите «Выйти» и откройте снова.</item>
+    </string-array>
+    <string-array name="tips_data">
+        <item>Нажмите «Повторить». Часто это случается только один раз.</item>
+        <item>Обновите DisplayMaster на ПК: Настройки › Проверить обновления.</item>
+        <item>Подключите это устройство USB-кабелем. DisplayMaster обновит и это приложение.</item>
+    </string-array>
+    <string-array name="tips_decode">
+        <item>Закройте другие приложения, которые используют видео или камеру, и нажмите «Повторить».</item>
+        <item>На ПК откройте DisplayMaster › Настройки и выберите в пункте «Формат видео» H.264.</item>
+        <item>На той же странице выберите меньшую частоту кадров.</item>
+        <item>Перезагрузите это устройство.</item>
+    </string-array>
+    <string-array name="tips_not_approved">
+        <item>Нажмите «Повторить», затем в течение минуты нажмите «Разрешить» на ПК.</item>
+        <item>На ПК нет запроса? Откройте DisplayMaster через значок рядом с часами и нажмите «Повторить».</item>
+    </string-array>
+    <string-array name="tips_app_outdated">
+        <item>Подключите это устройство USB-кабелем. DisplayMaster на ПК обновит приложение.</item>
+        <item>Или отсканируйте QR-код на странице «Подключение» на ПК и установите приложение оттуда.</item>
+    </string-array>
+    <string-array name="tips_version">
+        <item>На ПК откройте DisplayMaster › Настройки › Проверить обновления.</item>
+        <item>Затем подключитесь снова. Если устарело это приложение, оно предложит обновление здесь.</item>
+    </string-array>
+    <string-array name="tips_no_encoder">
+        <item>Посмотрите в DisplayMaster на ПК. Там написано, чего не хватает.</item>
+        <item>Обновите драйвер видеокарты на ПК и перезагрузите ПК.</item>
+        <item>В Windows N установите Media Feature Pack: Параметры Windows › Приложения › Дополнительные компоненты.</item>
+    </string-array>
+    <string-array name="tips_no_video">
+        <item>Разблокируйте ПК, проверьте, что его экран включён, и нажмите «Повторить».</item>
+        <item>Перезапустите DisplayMaster на ПК: щёлкните правой кнопкой его значок рядом с часами, выберите «Выйти» и откройте снова.</item>
+        <item>Обновите драйвер видеокарты на ПК и перезагрузите ПК.</item>
+    </string-array>
+
+    <!-- New version of this app from the PC -->
+    <string name="update_available">Доступна версия %1$s этого приложения</string>
+    <string name="update_browser">Браузер скачает её с ПК. Затем откройте файл и подтвердите обновление.</string>
+    <string name="update_button">Обновить</string>
+    <string name="update_later">Позже</string>
+    <string name="update_err_download">Не удалось скачать обновление с ПК.</string>
+    <string-array name="tips_update_download">
+        <item>Проверьте, что ПК включён, DisplayMaster на нём открыт и оба устройства в одной сети Wi-Fi. Затем нажмите «Повторить».</item>
+        <item>Или подключите это устройство к ПК USB-кабелем. ПК обновит приложение.</item>
+    </string-array>
+
+    <!-- Stream quick panel -->
+    <string name="connected">Подключено</string>
+    <string name="your_pc_title">ПК</string>
+    <string name="lock_rotation">Запретить поворот</string>
+    <string name="show_keyboard">Показать клавиатуру</string>
+    <string name="hide_keyboard">Скрыть клавиатуру</string>
+    <string name="disconnect">Отключить</string>
+
+    <!-- Shortcut bar -->
+    <string name="sc_hide">Скрыть</string>
+    <string name="sc_undo">Отменить</string>
+    <string name="sc_redo">Вернуть</string>
+    <string name="sc_brush_smaller">Кисть −</string>
+    <string name="sc_brush_bigger">Кисть +</string>
+    <string name="sc_zoom_in">Увеличить</string>
+    <string name="sc_zoom_out">Уменьшить</string>
+    <string name="sc_escape">Esc</string>
+    <string name="sc_locked">закреплено</string>
+    <string name="key_ctrl">Ctrl</string>
+    <string name="key_shift">Shift</string>
+    <string name="key_alt">Alt</string>
+    <string name="key_space">Пробел</string>
+
+    <!-- Moving PC windows onto this screen -->
+    <string name="sc_window">Окно</string>
+    <string name="pull_window">Забрать окно сюда</string>
+    <string name="choose_window">Выбрать…</string>
+    <string name="windows_title">Окна на ПК</string>
+    <string name="windows_hint">Нажмите на окно, чтобы перенести его на этот экран</string>
+    <string name="windows_elsewhere">На других экранах</string>
+    <string name="windows_here">На этом экране</string>
+    <string name="windows_none">Других открытых окон нет</string>
+    <string name="window_minimized">свёрнуто</string>
+    <string name="send_back">Вернуть</string>
+    <string name="windows_tip">На ПК сочетание Ctrl+Alt+Win+→ отправляет сюда активное окно</string>
+    <string name="move_here">Окно «%1$s» перенесено сюда</string>
+    <string name="move_back">Окно «%1$s» отправлено обратно</string>
+    <string name="move_nothing">На других экранах нет окон</string>
+    <string name="move_gone">Это окно закрыто</string>
+    <string name="move_denied">Окна администратора можно перемещать, только если DisplayMaster запущен от имени администратора</string>
+    <string name="move_not_responding">«%1$s» не отвечает</string>
+    <string name="move_not_extended">Для перемещения окон нужен режим «Расширить»</string>
+    <string name="move_failed">Не удалось переместить окно</string>
+</resources>
