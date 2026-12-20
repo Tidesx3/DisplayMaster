@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="MainWindow_1.Content" xml:space="preserve">
+    <value>デバイス</value>
+  </data>
+  <data name="MainWindow_2.Content" xml:space="preserve">
+    <value>ペンとタッチ</value>
+  </data>
+  <data name="MainWindow_3.Content" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="MainWindow_4.Title" xml:space="preserve">
+    <value>アップデートがあります</value>
+  </data>
+  <data name="MainWindow_5.Content" xml:space="preserve">
+    <value>今すぐ更新</value>
+  </data>
+  <data name="MainWindow_6.Content" xml:space="preserve">
+    <value>新機能</value>
+  </data>
+  <data name="MainWindow_7.Content" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="MainWindow_8.Content" xml:space="preserve">
+    <value>はじめに</value>
+  </data>
+  <data name="DevicesPage_1.Text" xml:space="preserve">
+    <value>デバイス</value>
+  </data>
+  <data name="DevicesPage_2.Title" xml:space="preserve">
+    <value>DisplayMaster エンジンが実行されていません</value>
+  </data>
+  <data name="DevicesPage_2.Message" xml:space="preserve">
+    <value>起動しています… この状態が続く場合は DisplayMaster を再インストールしてください。</value>
+  </data>
+  <data name="DevicesPage_3.Title" xml:space="preserve">
+    <value>デバイスで USB デバッグを許可してください</value>
+  </data>
+  <data name="DevicesPage_3.Message" xml:space="preserve">
+    <value>タブレットまたはスマートフォンのロックを解除し、「USB デバッグを許可しますか？」で［許可］をタップしてください。</value>
+  </data>
+  <data name="DevicesPage_4.Title" xml:space="preserve">
+    <value>拡張モードには仮想ディスプレイ ドライバーが必要です</value>
+  </data>
+  <data name="DevicesPage_4.Message" xml:space="preserve">
+    <value>インストールされるまでは、デバイスにメイン画面が複製表示されます。</value>
+  </data>
+  <data name="DevicesPage_5.Content" xml:space="preserve">
+    <value>インストール方法</value>
+  </data>
+  <data name="DevicesPage_6.Title" xml:space="preserve">
+    <value>管理者権限なしで実行中</value>
+  </data>
+  <data name="DevicesPage_6.Message" xml:space="preserve">
+    <value>管理者で実行中のアプリには入力が届かず、ディスプレイ設定も変更できない場合があります。</value>
+  </data>
+  <data name="DevicesPage_7.Content" xml:space="preserve">
+    <value>管理者として再起動</value>
+  </data>
+  <data name="DevicesPage_8.Text" xml:space="preserve">
+    <value>タブレットまたはスマートフォンを接続</value>
+  </data>
+  <data name="DevicesPage_9.Text" xml:space="preserve">
+    <value>Android デバイスに DisplayMaster をインストールし、接続方法を選んでください。</value>
+  </data>
+  <data name="DevicesPage_10.Text" xml:space="preserve">
+    <value>USB（最速）</value>
+  </data>
+  <data name="DevicesPage_11.Text" xml:space="preserve">
+    <value>1. 開発者向けオプションで USB デバッグをオンにします。</value>
+  </data>
+  <data name="DevicesPage_12.Text" xml:space="preserve">
+    <value>2. デバイスをこの PC に接続します。</value>
+  </data>
+  <data name="DevicesPage_13.Text" xml:space="preserve">
+    <value>3. 以上です。アプリが自動で開いて接続します。</value>
+  </data>
+  <data name="DevicesPage_14.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="DevicesPage_15.Text" xml:space="preserve">
+    <value>1. ［接続］ページで Wi-Fi 接続を許可します。</value>
+  </data>
+  <data name="DevicesPage_16.Text" xml:space="preserve">
+    <value>2. アプリでこの PC のアドレスを入力します:</value>
+  </data>
+  <data name="DevicesPage_17.Text" xml:space="preserve">
+    <value>ペン</value>
+  </data>
+  <data name="DevicesPage_18.Text" xml:space="preserve">
+    <value>切断</value>
+  </data>
+  <data name="DevicesPage_19.Header" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="DevicesPage_20.Text" xml:space="preserve">
+    <value>フレーム / 秒</value>
+  </data>
+  <data name="DevicesPage_21.Text" xml:space="preserve">
+    <value>Mbit / 秒</value>
+  </data>
+  <data name="DevicesPage_22.Text" xml:space="preserve">
+    <value>ms キャプチャ + エンコード</value>
+  </data>
+  <data name="DevicesPage_23.Text" xml:space="preserve">
+    <value>ms デバイスでのデコード</value>
+  </data>
+  <data name="PenPage_1.Text" xml:space="preserve">
+    <value>ペンとタッチ</value>
+  </data>
+  <data name="PenPage_2.Text" xml:space="preserve">
+    <value>接続中のすべてのデバイスにすぐに適用されます。</value>
+  </data>
+  <data name="PenPage_3.Text" xml:space="preserve">
+    <value>筆圧</value>
+  </data>
+  <data name="PenPage_4.Text" xml:space="preserve">
+    <value>これより弱い筆圧を無視</value>
+  </data>
+  <data name="PenPage_5.Text" xml:space="preserve">
+    <value>ペンが画面にわずかに触れたときの意図しない描画を防ぎます。</value>
+  </data>
+  <data name="PenPage_6.Text" xml:space="preserve">
+    <value>最大筆圧に達する強さ</value>
+  </data>
+  <data name="PenPage_7.Text" xml:space="preserve">
+    <value>値を下げると、強く押さなくても最も太い線を描けます。</value>
+  </data>
+  <data name="PenPage_8.Text" xml:space="preserve">
+    <value>描き心地</value>
+  </data>
+  <data name="PenPage_9.Text" xml:space="preserve">
+    <value>柔らかく</value>
+  </data>
+  <data name="PenPage_10.Text" xml:space="preserve">
+    <value>硬く</value>
+  </data>
+  <data name="PenPage_11.Content" xml:space="preserve">
+    <value>既定値に戻す</value>
+  </data>
+  <data name="PenPage_12.Text" xml:space="preserve">
+    <value>弱い</value>
+  </data>
+  <data name="PenPage_13.Text" xml:space="preserve">
+    <value>筆圧</value>
+  </data>
+  <data name="PenPage_14.Text" xml:space="preserve">
+    <value>強い</value>
+  </data>
+  <data name="PenPage_15.Text" xml:space="preserve">
+    <value>対応アプリ</value>
+  </data>
+  <data name="PenPage_16.Text" xml:space="preserve">
+    <value>筆圧、傾き、ホバー、ペンのサイドボタンは Windows Ink を通じてアプリに届きます:
+Photoshop、Krita、CLIP STUDIO PAINT、OneNote、Illustrator、Blender など。
+サイドボタンは右クリックとして動作し、対応アプリではペンの消しゴム側で消去できます。</value>
+  </data>
+  <data name="PenPage_17.Text" xml:space="preserve">
+    <value>デバイス側では、クイック パネル（画面右端から内側へスワイプ）で指の操作方法を「タッチ」「マウス」「トラックパッド」から選べます。
+ペンが画面に近づいている間はタッチが無視されるので、手のひらを画面に置いたまま描けます。</value>
+  </data>
+  <data name="ConnectionPage_1.Text" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="ConnectionPage_2.Text" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="ConnectionPage_3.Text" xml:space="preserve">
+    <value>遅延が最も少なく、ネットワークの設定も不要です。
+USB デバッグを有効にしたデバイスをつなぐと自動で接続します。</value>
+  </data>
+  <data name="ConnectionPage_4.Text" xml:space="preserve">
+    <value>USB で接続可能: </value>
+  </data>
+  <data name="ConnectionPage_5.Message" xml:space="preserve">
+    <value>Android platform-tools (adb) が見つからないため、USB 接続はオフになっています。DisplayMaster を再インストールするか、platform-tools をインストールしてください。</value>
+  </data>
+  <data name="ConnectionPage_6.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="ConnectionPage_7.Text" xml:space="preserve">
+    <value>同じネットワーク上でケーブルなしで接続します。
+快適に使うには 5 GHz の Wi-Fi をおすすめします。
+信頼できるネットワークでのみオンにしてください。</value>
+  </data>
+  <data name="ConnectionPage_8.Text" xml:space="preserve">
+    <value>近くのデバイスはこの PC を自動で見つけます。アプリでこのアドレスを入力することもできます:</value>
+  </data>
+  <data name="ConnectionPage_9.Text" xml:space="preserve">
+    <value>スマートフォンにまだアプリがありませんか？</value>
+  </data>
+  <data name="ConnectionPage_10.Text" xml:space="preserve">
+    <value>スマートフォンのカメラでこれを読み取ってこの PC からダウンロードし、ファイルを開いてインストールしてください。
+初回はブラウザーからのインストールを許可するよう、 Android に求められる場合があります。</value>
+  </data>
+  <data name="ConnectionPage_11.Text" xml:space="preserve">
+    <value>許可済みのデバイス</value>
+  </data>
+  <data name="ConnectionPage_12.Content" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="ConnectionPage_13.OffContent" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="ConnectionPage_13.OnContent" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="ConnectionPage_14.Text" xml:space="preserve">
+    <value>ディスプレイ エンジン</value>
+  </data>
+  <data name="ConnectionPage_15.Text" xml:space="preserve">
+    <value>仮想ディスプレイ ドライバー: </value>
+  </data>
+  <data name="ConnectionPage_16.Text" xml:space="preserve">
+    <value>管理者権限: </value>
+  </data>
+  <data name="ConnectionPage_17.Text" xml:space="preserve">
+    <value>ポート: </value>
+  </data>
+  <data name="ConnectionPage_18.Content" xml:space="preserve">
+    <value>管理者として再起動</value>
+  </data>
+  <data name="Driver_Installed" xml:space="preserve">
+    <value>インストール済み</value>
+  </data>
+  <data name="Driver_NotInstalled" xml:space="preserve">
+    <value>未インストール</value>
+  </data>
+  <data name="Answer_Yes" xml:space="preserve">
+    <value>あり</value>
+  </data>
+  <data name="Answer_No" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Usb_None" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="SettingsPage_1.Text" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SettingsPage_2.Text" xml:space="preserve">
+    <value>画質の設定はすべてのデバイスにすぐに適用されます。</value>
+  </data>
+  <data name="SettingsPage_3.Text" xml:space="preserve">
+    <value>画質</value>
+  </data>
+  <data name="SettingsPage_4.Message" xml:space="preserve">
+    <value>エンジンがコマンド ラインの画質オプション付きで起動されたため、そちらが優先されます。</value>
+  </data>
+  <data name="SettingsPage_5.Text" xml:space="preserve">
+    <value>品質</value>
+  </data>
+  <data name="SettingsPage_6.Text" xml:space="preserve">
+    <value>自動では、解像度、フレーム レート、接続方法からビットレートを決めます（Wi-Fi より USB の方が高くなります）。</value>
+  </data>
+  <data name="SettingsPage_7.OffContent" xml:space="preserve">
+    <value>固定</value>
+  </data>
+  <data name="SettingsPage_7.OnContent" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="SettingsPage_8.Text" xml:space="preserve">
+    <value>ビットレート</value>
+  </data>
+  <data name="SettingsPage_9.Text" xml:space="preserve">
+    <value>高いほど、特に文字や速い動きが鮮明になります。Wi-Fi では通常 20～40 Mbit/s が最適です。</value>
+  </data>
+  <data name="SettingsPage_10.Text" xml:space="preserve">
+    <value>フレーム レート</value>
+  </data>
+  <data name="SettingsPage_11.Text" xml:space="preserve">
+    <value>デバイスの画面が表示できる値を超えることはありません。</value>
+  </data>
+  <data name="SettingsPage_12.Text" xml:space="preserve">
+    <value>解像度</value>
+  </data>
+  <data name="SettingsPage_13.Text" xml:space="preserve">
+    <value>デバイスの画面に対する拡張画面のサイズです。</value>
+  </data>
+  <data name="SettingsPage_14.Text" xml:space="preserve">
+    <value>ビデオ形式</value>
+  </data>
+  <data name="SettingsPage_15.Text" xml:space="preserve">
+    <value>PC とデバイスの両方が対応している場合に使用し、そうでなければ次に適した形式を使います。</value>
+  </data>
+  <data name="SettingsPage_16.Text" xml:space="preserve">
+    <value>サインイン時に起動する</value>
+  </data>
+  <data name="SettingsPage_17.Text" xml:space="preserve">
+    <value>DisplayMaster が通知領域で待機するので、デバイスをすぐに接続できます。
+オフの場合は、開いている間だけ動作します。</value>
+  </data>
+  <data name="SettingsPage_18.Text" xml:space="preserve">
+    <value>接続の通知</value>
+  </data>
+  <data name="SettingsPage_19.Text" xml:space="preserve">
+    <value>デバイスが接続または切断されたときに Windows の通知を表示します。</value>
+  </data>
+  <data name="SettingsPage_20.Content" xml:space="preserve">
+    <value>アップデートを確認</value>
+  </data>
+  <data name="SettingsPage_21.Content" xml:space="preserve">
+    <value>ログ フォルダーを開く</value>
+  </data>
+  <data name="SettingsPage_22.Content" xml:space="preserve">
+    <value>プロジェクト ページ</value>
+  </data>
+  <data name="Notify_Connected" xml:space="preserve">
+    <value>{0} が接続されました</value>
+  </data>
+  <data name="Notify_DisconnectedText" xml:space="preserve">
+    <value>追加の画面がなくなり、ウィンドウは元の画面に戻りました。</value>
+  </data>
+  <data name="Notify_Disconnected" xml:space="preserve">
+    <value>{0} が切断されました</value>
+  </data>
+  <data name="Tray_OneDevice" xml:space="preserve">
+    <value>DisplayMaster – 1 台のデバイスが接続中</value>
+  </data>
+  <data name="Tray_Devices" xml:space="preserve">
+    <value>DisplayMaster – {0} 台のデバイスが接続中</value>
+  </data>
+  <data name="Tray_NoDevices" xml:space="preserve">
+    <value>接続中のデバイスはありません</value>
+  </data>
+  <data name="Tray_Disconnect" xml:space="preserve">
+    <value>{0} を切断</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>DisplayMaster を開く</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Tray_Quit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Approve_Remember" xml:space="preserve">
+    <value>このデバイスを記憶する</value>
+  </data>
+  <data name="Approve_Text" xml:space="preserve">
+    <value>{0} ({1}) が {2} から Wi-Fi 経由でこの PC をディスプレイとして使おうとしています。
+許可したデバイスはこの画面を表示し、マウスとキーボードを操作できます。</value>
+  </data>
+  <data name="Approve_Code" xml:space="preserve">
+    <value>デバイスに同じコードが表示されている場合のみ許可してください:</value>
+  </data>
+  <data name="Approve_Title" xml:space="preserve">
+    <value>このデバイスを許可しますか？</value>
+  </data>
+  <data name="Approve_Allow" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="Approve_Deny" xml:space="preserve">
+    <value>拒否</value>
+  </data>
+  <data name="Tray_StillRunning" xml:space="preserve">
+    <value>DisplayMaster は実行中です</value>
+  </data>
+  <data name="Tray_StillRunningText" xml:space="preserve">
+    <value>接続中のデバイスはそのまま使えます。
+DisplayMaster を開く・終了するには、
+通知領域のアイコンをクリックしてください。</value>
+  </data>
+  <data name="Position_Right" xml:space="preserve">
+    <value>画面の右</value>
+  </data>
+  <data name="Position_Left" xml:space="preserve">
+    <value>画面の左</value>
+  </data>
+  <data name="Position_Above" xml:space="preserve">
+    <value>画面の上</value>
+  </data>
+  <data name="Position_Below" xml:space="preserve">
+    <value>画面の下</value>
+  </data>
+  <data name="Transport_Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Transport_WifiUdp" xml:space="preserve">
+    <value>Wi-Fi · UDP</value>
+  </data>
+  <data name="Mode_Extend" xml:space="preserve">
+    <value>拡張ディスプレイ</value>
+  </data>
+  <data name="Mode_Mirror" xml:space="preserve">
+    <value>ミラーリング</value>
+  </data>
+  <data name="Mode_Tablet" xml:space="preserve">
+    <value>ペンタブレット</value>
+  </data>
+  <data name="Video_Starting" xml:space="preserve">
+    <value>開始中…</value>
+  </data>
+  <data name="Video_Encoder" xml:space="preserve">
+    <value>{0}（{1}）</value>
+  </data>
+  <data name="Video_EncoderCpu" xml:space="preserve">
+    <value>CPUでエンコード中: DisplayMaster が使えるビデオ エンコーダーがグラフィックス カードにないため、
+画面は約 1920 × 1200、60 Hz に制限されます</value>
+  </data>
+  <data name="Devices_None" xml:space="preserve">
+    <value>接続中のデバイスはありません</value>
+  </data>
+  <data name="Devices_One" xml:space="preserve">
+    <value>1 台のデバイスが接続中</value>
+  </data>
+  <data name="Devices_Many" xml:space="preserve">
+    <value>{0} 台のデバイスが接続中</value>
+  </data>
+  <data name="Network_None" xml:space="preserve">
+    <value>ネットワークに接続されていません</value>
+  </data>
+  <data name="Feel_Linear" xml:space="preserve">
+    <value>リニア</value>
+  </data>
+  <data name="Feel_Softer" xml:space="preserve">
+    <value>柔らかく – 軽いタッチで濃く描ける</value>
+  </data>
+  <data name="Feel_Firmer" xml:space="preserve">
+    <value>硬く – 強く押すと太い線になる</value>
+  </data>
+  <data name="Fps_UpTo" xml:space="preserve">
+    <value>最大 {0} fps</value>
+  </data>
+  <data name="Fps_30" xml:space="preserve">
+    <value>最大 30 fps（省電力）</value>
+  </data>
+  <data name="Scale_Sharp" xml:space="preserve">
+    <value>高精細 - デバイスのフル解像度</value>
+  </data>
+  <data name="Scale_Balanced" xml:space="preserve">
+    <value>バランス - 75 %</value>
+  </data>
+  <data name="Scale_Fast" xml:space="preserve">
+    <value>高速 - 50 %（低性能な PC、混雑した Wi-Fi 向け）</value>
+  </data>
+  <data name="Codec_Auto" xml:space="preserve">
+    <value>自動（推奨）</value>
+  </data>
+  <data name="Codec_H264" xml:space="preserve">
+    <value>H.264（最も互換性が高い）</value>
+  </data>
+  <data name="Codec_Av1" xml:space="preserve">
+    <value>AV1（最新の GPU）</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>確認中…</value>
+  </data>
+  <data name="Update_Latest" xml:space="preserve">
+    <value>最新バージョンです。</value>
+  </data>
+  <data name="Update_Found" xml:space="preserve">
+    <value>バージョン {0} が利用可能です。上のバナーをご覧ください。</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>GitHub に接続できませんでした。インターネット接続を確認して、もう一度お試しください。</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>DisplayMaster {0} が利用可能です（現在のバージョン: {1}）。</value>
+  </data>
+  <data name="Update_NeedsAdmin" xml:space="preserve">
+    <value>アップデートには管理者の許可が必要です。</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>アップデートに失敗しました: {0}</value>
+  </data>
+  <data name="SettingsPage_23.Text" xml:space="preserve">
+    <value>ウィンドウをデバイスに送る</value>
+  </data>
+  <data name="SettingsPage_24.Text" xml:space="preserve">
+    <value>Ctrl + Alt + Win + → で、アクティブなウィンドウを接続中のデバイスへ、さらに次のデバイスへ移動し、最後に元に戻します。
+デバイスのショートカット バーからウィンドウを引き寄せることもできます。</value>
+  </data>
+  <data name="SettingsPage_25.Message" xml:space="preserve">
+    <value>別のアプリが Ctrl + Alt + Win + → を使用しているため、このショートカットはオフになっています。
+そのアプリを閉じてから、この設定をオフにして再度オンにしてください。</value>
+  </data>
+  <data name="SettingsPage_27.Text" xml:space="preserve">
+    <value>USB デバイスにアプリをインストール</value>
+  </data>
+  <data name="SettingsPage_28.Text" xml:space="preserve">
+    <value>デバイスを接続したときに Android アプリをインストールして、常に最新の状態に保ちます。アプリを自分でインストール・更新したい場合はオフにしてください。
+どちらの場合も USB と Wi-Fi の接続は引き続き使えます。</value>
+  </data>
+  <data name="SettingsPage_26.Content" xml:space="preserve">
+    <value>ログをエクスポート</value>
+  </data>
+  <data name="Export_Done" xml:space="preserve">
+    <value>{0} をデスクトップに保存しました。不具合報告に添付してください。デバイス名とネットワーク アドレスは含まれますが、鍵や画面の内容は含まれません。</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>ログをエクスポートできませんでした: {0}</value>
+  </data>
+  <data name="VideoError_Title" xml:space="preserve">
+    <value>{0} で映像を開始できませんでした</value>
+    <comment>{0}: device name</comment>
+  </data>
+  <data name="VideoError_NoEncoder" xml:space="preserve">
+    <value>{0} でも Windows でも映像をエンコードできませんでした。Windows の N エディションの場合は、Media Feature Pack をインストールしてください（設定 › アプリ › オプション機能）。
+詳細: {1}</value>
+    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+  </data>
+  <data name="VideoError_DriverTooOld" xml:space="preserve">
+    <value>{0} の NVIDIA ドライバーが古いため、映像をエンコードできません。NVIDIA ドライバー 471.41 以降をインストールしてください。このグラフィックス カード用の新しいドライバーがない場合、DisplayMaster 用に映像をエンコードすることはできません。詳細: {1}</value>
+    <comment>{0}: graphics card name; {1}: technical details in English</comment>
+  </data>
+  <data name="VideoError_ThisGpu" xml:space="preserve">
+    <value>この PC のグラフィックス カード</value>
+  </data>
+  <data name="GuideView_1.Text" xml:space="preserve">
+    <value>DisplayMaster へようこそ</value>
+  </data>
+  <data name="GuideView_2.Text" xml:space="preserve">
+    <value>Android タブレットやスマートフォンを、この PC のセカンド スクリーンとして使えます。どの方法で接続しますか？</value>
+  </data>
+  <data name="GuideView_3.Text" xml:space="preserve">
+    <value>USB ケーブル</value>
+  </data>
+  <data name="GuideView_4.Text" xml:space="preserve">
+    <value>最も高速で安定しています。
+アプリはデバイスに自動でインストールされます。</value>
+  </data>
+  <data name="GuideView_5.Text" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="GuideView_6.Text" xml:space="preserve">
+    <value>ケーブルは不要です。
+QR コードを読み取ってアプリを入手します。</value>
+  </data>
+  <data name="GuideView_7.Text" xml:space="preserve">
+    <value>USB ケーブルで接続</value>
+  </data>
+  <data name="GuideView_8.Text" xml:space="preserve">
+    <value>デバイスで USB デバッグをオンにする</value>
+  </data>
+  <data name="GuideView_9.Text" xml:space="preserve">
+    <value>［設定］›［デバイス情報］（または［タブレット情報］）を開き、［ビルド番号］を 7 回タップします。Samsung のデバイスでは［ソフトウェア情報］の中にあります。</value>
+  </data>
+  <data name="GuideView_10.Text" xml:space="preserve">
+    <value>次に［設定］で［開発者向けオプション］を開き、（機種によっては［システム］の中）
+［USB デバッグ］をオンにします。</value>
+  </data>
+  <data name="GuideView_11.Text" xml:space="preserve">
+    <value>Samsung のデバイスでグレー表示になっている場合は、先に［設定］›［セキュリティとプライバシー］で［自動ブロッカー］をオフにしてください。</value>
+  </data>
+  <data name="GuideView_12.Text" xml:space="preserve">
+    <value>デバイスをこの PC に接続する</value>
+  </data>
+  <data name="GuideView_13.Text" xml:space="preserve">
+    <value>何も起こらない場合は、別のケーブルを試してください。充電専用のケーブルもあります。</value>
+  </data>
+  <data name="GuideView_14.Text" xml:space="preserve">
+    <value>デバイスで［許可］をタップする</value>
+  </data>
+  <data name="GuideView_15.Text" xml:space="preserve">
+    <value>USB デバッグを許可するか確認されます。許可すると、アプリがインストールされて自動で接続します。</value>
+  </data>
+  <data name="GuideView_16.Text" xml:space="preserve">
+    <value>Wi-Fi で接続</value>
+  </data>
+  <data name="GuideView_17.Text" xml:space="preserve">
+    <value>この PC で Wi-Fi 接続を許可する</value>
+  </data>
+  <data name="GuideView_18.Text" xml:space="preserve">
+    <value>PC とデバイスは同じネットワークに接続している必要があります。信頼できるネットワークでのみオンにしてください。</value>
+  </data>
+  <data name="GuideView_19.OnContent" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="GuideView_19.OffContent" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="GuideView_20.Text" xml:space="preserve">
+    <value>デバイスにアプリを入れる</value>
+  </data>
+  <data name="GuideView_21.Text" xml:space="preserve">
+    <value>デバイスのカメラで QR コードを読み取り、ダウンロードしたファイルを開いてアプリをインストールします。初回はブラウザーからのインストールを許可するか Android に確認される場合があります。</value>
+  </data>
+  <data name="GuideView_22.Text" xml:space="preserve">
+    <value>アプリでこの PC を選ぶ</value>
+  </data>
+  <data name="GuideView_23.Text" xml:space="preserve">
+    <value>「このネットワーク上」に表示されます。表示されない場合は、このアドレスを入力してください:</value>
+  </data>
+  <data name="GuideView_24.Text" xml:space="preserve">
+    <value>両方の画面にコードが表示されます。コードが一致したら、PC で［許可］をクリックし、デバイスで「コードが一致」をタップします。</value>
+  </data>
+  <data name="GuideView_25.Text" xml:space="preserve">
+    <value>準備が整いました。知っておくと便利なことが 3 つあります:</value>
+  </data>
+  <data name="GuideView_26.Text" xml:space="preserve">
+    <value>デバイスのクイック パネル</value>
+  </data>
+  <data name="GuideView_27.Text" xml:space="preserve">
+    <value>画面右端から内側へスワイプすると、拡張とミラーの切り替え、指の操作方法の選択、切断ができます。</value>
+  </data>
+  <data name="GuideView_28.Text" xml:space="preserve">
+    <value>ウィンドウの移動</value>
+  </data>
+  <data name="GuideView_29.Text" xml:space="preserve">
+    <value>通常のセカンド モニターと同じようにウィンドウをデバイスへドラッグするか、Ctrl + Alt + Win + → でアクティブなウィンドウを送れます。</value>
+  </data>
+  <data name="GuideView_30.Text" xml:space="preserve">
+    <value>バックグラウンドで動作し続けます</value>
+  </data>
+  <data name="GuideView_31.Text" xml:space="preserve">
+    <value>ウィンドウを閉じてもデバイスは切断されません。DisplayMaster を終了するには、通知領域のアイコンを右クリックして［終了］を選んでください。</value>
+  </data>
+  <data name="GuideView_32.Content" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="GuideView_33.Content" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="GuideView_34.Content" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="GuideView_35.Content" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Guide_Starting" xml:space="preserve">
+    <value>DisplayMaster を起動しています…</value>
+  </data>
+  <data name="Guide_Waiting" xml:space="preserve">
+    <value>デバイスを待っています…</value>
+  </data>
+  <data name="Guide_WifiOff" xml:space="preserve">
+    <value>続行するには Wi-Fi 接続をオンにしてください。</value>
+  </data>
+  <data name="Guide_UsbAllow" xml:space="preserve">
+    <value>デバイスが見つかりました。ロックを解除して［許可］をタップしてください。</value>
+  </data>
+  <data name="Guide_UsbFound" xml:space="preserve">
+    <value>デバイスが見つかりました。しばらくしてもアプリが開かない場合は、手動で開いてください。</value>
+  </data>
+  <data name="Guide_Connected" xml:space="preserve">
+    <value>{0} が接続されました</value>
+    <comment>{0}: device name</comment>
+  </data>
+</root>

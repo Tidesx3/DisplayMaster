@@ -70,7 +70,7 @@ It's free and open source, with no account and no ads.
 - 🪟 **Move windows easily:** tap once on the device, or press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Win</kbd> + <kbd>→</kbd> on the PC.
 - 🔒 **Private:** Wi-Fi is encrypted, off by default, and every new device needs your OK.
 - 👥 **Several devices at once**, if one extra screen isn't enough.
-- 🌍 **English, German and Simplified Chinese.**
+- 🌍 **English, German, Simplified Chinese and Japanese.**
 
 ## Get started
 
