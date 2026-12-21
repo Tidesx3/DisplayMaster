@@ -55,6 +55,7 @@ class MainActivity : ComponentActivity() {
                 val nearby by vm.discovery.pcs.collectAsStateWithLifecycle()
                 val windowSheet by vm.windowSheet.collectAsStateWithLifecycle()
                 val moveNotice by vm.moveNotice.collectAsStateWithLifecycle()
+                val closedSizeNotices by vm.closedSizeNotices.collectAsStateWithLifecycle()
                 val update by vm.updater.state.collectAsStateWithLifecycle()
                 val windowActions = remember {
                     WindowActions(vm::pullWindow, vm::sendWindowBack, vm::openWindows, vm::closeWindows, vm::clearMoveNotice)
@@ -74,6 +75,8 @@ class MainActivity : ComponentActivity() {
                         windowSheet = windowSheet,
                         moveNotice = moveNotice,
                         windows = windowActions,
+                        closedSizeNotices = closedSizeNotices,
+                        onCloseSizeNotice = vm::closeSizeNotice,
                         onSettings = vm::updateSettings,
                         onDisconnect = vm::disconnect,
                     )

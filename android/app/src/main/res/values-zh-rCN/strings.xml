@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>关闭其他正在使用视频或相机的应用，然后点按“重试”。</item>
         <item>在电脑上打开 DisplayMaster › 设置，将“视频格式”设为 H.264。</item>
+        <item>在同一页面将“分辨率”设为“均衡 – 75 %”。</item>
         <item>在同一页面选择较低的帧率。</item>
         <item>重启此设备。</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">“%1$s”无响应</string>
     <string name="move_not_extended">移动窗口需要扩展模式</string>
     <string name="move_failed">无法移动窗口</string>
+    <string name="size_notice">此设备无法播放与屏幕一样大（%2$s）的视频，因此电脑发送 %1$s 的画面。文字可能会稍显模糊。</string>
 </resources>

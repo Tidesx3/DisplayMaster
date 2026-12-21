@@ -70,6 +70,10 @@ class ConnectionViewModel(app: Application) : AndroidViewModel(app), NativeClien
     val moveNotice: StateFlow<MoveNotice?> = _moveNotice.asStateFlow()
     private var noticeSeq = 0L
 
+    /** "Smaller picture" notices the user closed ([VideoConfig.sizeNoticeKey]): not shown again. */
+    private val _closedSizeNotices = MutableStateFlow(prefs.getStringSet("closedSizeNotices", null).orEmpty().toSet())
+    val closedSizeNotices: StateFlow<Set<String>> = _closedSizeNotices.asStateFlow()
+
     val client = NativeClient(this)
     val discovery = PcDiscovery(app)
     private val pairing = Pairing(app)
@@ -167,6 +171,13 @@ class ConnectionViewModel(app: Application) : AndroidViewModel(app), NativeClien
     fun sendWindowBack(id: Long) = client.moveWindow(id, Proto.TARGET_BACK)
 
     fun clearMoveNotice(notice: MoveNotice) = _moveNotice.update { if (it == notice) null else it }
+
+    fun closeSizeNotice(key: String) {
+        // A handful is plenty: one per orientation and format this device ever needed.
+        val closed = (_closedSizeNotices.value + key).toList().takeLast(16).toSet()
+        _closedSizeNotices.value = closed
+        prefs.edit().putStringSet("closedSizeNotices", closed).apply()
+    }
 
     fun updateSettings(transform: (Settings) -> Settings) {
         val s = transform(_settings.value)

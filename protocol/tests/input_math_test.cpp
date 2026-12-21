@@ -110,6 +110,40 @@ TEST(VirtualMode, EvenAndClamped) {
     EXPECT_EQ(virtual_mode_for_panel(2800, 1752, 0.5f), (Size{1400, 876}));
 }
 
+TEST(DecodeLimit, FitsTheBiggerBox) {
+    // Galaxy Tab A7: 2000x1200 panel, Snapdragon 662 decoders play up to 1920x1088.
+    EXPECT_EQ(fit_into_boxes({2000, 1200}, {1920, 1088}, {1920, 1088}), (Size{1812, 1088}));
+    // Held upright, without a portrait box of its own: the height limit applies.
+    EXPECT_EQ(fit_into_boxes({1200, 2000}, {1920, 1088}, {1920, 1088}), (Size{652, 1088}));
+    // A decoder that allows either orientation.
+    EXPECT_EQ(fit_into_boxes({1200, 2000}, {1920, 1088}, {1088, 1920}), (Size{1088, 1812}));
+    // Exactly on the limit: no change, and no rounding down to 1087.
+    EXPECT_EQ(fit_into_boxes({2400, 1200}, {2400, 1200}, {}), (Size{2400, 1200}));
+    EXPECT_EQ(fit_into_boxes({2000, 1200}, {1920, 1152}, {}), (Size{1920, 1152}));
+}
+
+TEST(DecodeLimit, NoLimitOrRoomKeepsTheSize) {
+    EXPECT_EQ(fit_into_boxes({2800, 1752}, {}, {}), (Size{2800, 1752}));
+    EXPECT_EQ(fit_into_boxes({2800, 1752}, {4096, 2304}, {2304, 4096}), (Size{2800, 1752}));
+    // One box too small, the other big enough.
+    EXPECT_EQ(fit_into_boxes({1080, 2400}, {1920, 1088}, {1088, 2400}), (Size{1080, 2400}));
+    EXPECT_EQ(fit_into_boxes({0, 0}, {1920, 1088}, {}), (Size{0, 0}));
+}
+
+TEST(DecodeLimit, ResultIsEvenInsideABoxAndKeepsTheShape) {
+    // Video sizes are always even (virtual_mode_for_panel).
+    for (uint32_t w = 1000; w <= 3000; w += 38)
+        for (uint32_t h = 700; h <= 2500; h += 54) {
+            const Size s = fit_into_boxes({w, h}, {1920, 1088}, {1088, 1920});
+            EXPECT_EQ(s.w % 2, 0u);
+            EXPECT_EQ(s.h % 2, 0u);
+            EXPECT_TRUE((s.w <= 1920 && s.h <= 1088) || (s.w <= 1088 && s.h <= 1920)) << w << "x" << h;
+            // Rounding to even costs at most 2 pixels on either side.
+            EXPECT_NEAR(static_cast<double>(s.w) / s.h, static_cast<double>(w) / h,
+                        static_cast<double>(w) / h * (2.0 / s.w + 2.0 / s.h)) << w << "x" << h;
+        }
+}
+
 TEST(Keymap, MainBlockIsIdentity) {
     EXPECT_EQ(evdev_to_set1(1).code, 0x01);   // Esc
     EXPECT_EQ(evdev_to_set1(30).code, 0x1E);  // A (position, not letter)

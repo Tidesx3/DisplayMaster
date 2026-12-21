@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>Fermez les autres applications qui utilisent la vidéo ou l\'appareil photo, puis appuyez sur Réessayer.</item>
         <item>Sur le PC, ouvrez DisplayMaster › Paramètres et réglez Format vidéo sur H.264.</item>
+        <item>Sur la même page, réglez Résolution sur Équilibrée - 75 %.</item>
         <item>Sur la même page, choisissez une fréquence d\'images plus basse.</item>
         <item>Redémarrez cet appareil.</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">« %1$s » ne répond pas</string>
     <string name="move_not_extended">Déplacer des fenêtres nécessite le mode Étendre</string>
     <string name="move_failed">Impossible de déplacer la fenêtre</string>
+    <string name="size_notice">Cet appareil ne peut pas lire une vidéo aussi grande que son écran (%2$s), le PC envoie donc %1$s. Le texte peut paraître un peu moins net.</string>
 </resources>

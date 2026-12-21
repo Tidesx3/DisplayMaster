@@ -61,6 +61,9 @@ struct HostOptions {
     // Tests: frames keep coming (a blank picture until the screen delivers one), so tests
     // work with the monitors off. Implied by test_mode.
     bool test_frames = false;
+    // Tests: every device acts as if its decoders played at most this, whatever it says
+    // (codec ignored). Shows the smaller picture and its notice on any device.
+    std::optional<proto::DecodeLimit> test_decode_limit;
 };
 
 // Where the engine keeps settings, trusted devices and its identity key.

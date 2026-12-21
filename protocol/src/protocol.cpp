@@ -41,6 +41,15 @@ void Hello::write(ByteWriter& w) const {
     w.u8(flags);
     w.u16(udp_port);
     w.str(app_version);
+    w.u8(static_cast<uint8_t>(std::min<size_t>(decode_limits.size(), 255)));
+    for (size_t i = 0; i < std::min<size_t>(decode_limits.size(), 255); ++i) {
+        const auto& l = decode_limits[i];
+        w.u8(static_cast<uint8_t>(l.codec));
+        w.u16(l.landscape_w);
+        w.u16(l.landscape_h);
+        w.u16(l.portrait_w);
+        w.u16(l.portrait_h);
+    }
 }
 bool Hello::read(ByteReader& r) {
     magic = r.u32();
@@ -58,6 +67,17 @@ bool Hello::read(ByteReader& r) {
     flags = r.remaining() ? r.u8() : 0;
     udp_port = r.remaining() >= 2 ? r.u16() : 0;
     app_version = r.remaining() >= 2 ? r.str() : std::string();
+    decode_limits.clear();
+    const uint8_t limits = r.remaining() ? r.u8() : 0;
+    for (uint8_t i = 0; i < limits && r.ok(); ++i) {
+        DecodeLimit l;
+        l.codec = static_cast<Codec>(r.u8());
+        l.landscape_w = r.u16();
+        l.landscape_h = r.u16();
+        l.portrait_w = r.u16();
+        l.portrait_h = r.u16();
+        decode_limits.push_back(l);
+    }
     return r.ok() && magic == kMagic;
 }
 
@@ -114,6 +134,8 @@ void VideoConfig::write(ByteWriter& w) const {
     w.f32(content_w);
     w.f32(content_h);
     w.u8(static_cast<uint8_t>(mode));
+    w.u32(full_width);
+    w.u32(full_height);
 }
 bool VideoConfig::read(ByteReader& r) {
     codec = static_cast<Codec>(r.u8());
@@ -126,6 +148,11 @@ bool VideoConfig::read(ByteReader& r) {
     content_w = r.f32();
     content_h = r.f32();
     mode = static_cast<DisplayMode>(r.u8());
+    full_width = full_height = 0;
+    if (r.remaining() >= 8) {
+        full_width = r.u32();
+        full_height = r.u32();
+    }
     return r.ok();
 }
 

@@ -43,13 +43,31 @@ VideoPipeline::Init VideoPipeline::init(const PipelineParams& p) {
     ID3D11Device* device = capture_->device();
     adapter_luid_ = luid_of(device);
 
-    video_w_ = (p.video_w ? p.video_w : capture_->width()) & ~1u;
-    video_h_ = (p.video_h ? p.video_h : capture_->height()) & ~1u;
+    const Size full{(p.video_w ? p.video_w : capture_->width()) & ~1u, (p.video_h ? p.video_h : capture_->height()) & ~1u};
+    video_w_ = full.w;
+    video_h_ = full.h;
+    full_w_ = full_h_ = 0;
     fps_ = p.fps;
     if (!setup_converter(p)) return Init::Failed;
 
     std::vector<EncoderAttempt> attempts;
     for (auto c : p.codecs) {
+        // The device's decoder for this codec may play less than the full size (a Snapdragon 662
+        // stops at 1920x1088, its Galaxy Tab A7 has 2000x1200): send what it can play.
+        Size size = full;
+        const proto::DecodeLimit* limit = nullptr;
+        for (const auto& l : p.decode_limits)
+            if (l.codec == c) limit = &l;
+        if (limit) size = fit_into_boxes(full, {limit->landscape_w, limit->landscape_h}, {limit->portrait_w, limit->portrait_h});
+        if (size.w != video_w_ || size.h != video_h_) {
+            video_w_ = size.w;
+            video_h_ = size.h;
+            if (!setup_converter(p)) return Init::Failed;
+        }
+        const bool smaller = size != full;
+        full_w_ = smaller ? full.w : 0;
+        full_h_ = smaller ? full.h : 0;
+
         EncoderConfig cfg;
         cfg.codec = c;
         cfg.width = video_w_;
@@ -59,6 +77,10 @@ VideoPipeline::Init VideoPipeline::init(const PipelineParams& p) {
         EncoderAttempt attempt;
         encoder_ = create_encoder(device, cfg, p.backend, &attempt);
         if (encoder_) {
+            if (smaller)
+                DM_LOGI("The device's %s decoder plays at most %ux%u (upright %ux%u): sending %ux%u instead of %ux%u",
+                        codec_name(c), limit->landscape_w, limit->landscape_h, limit->portrait_w, limit->portrait_h,
+                        size.w, size.h, full.w, full.h);
             if (encoder_->software() && !fit_for_cpu(p, cfg)) return Init::Failed;
             codec_ = c;
             bitrate_kbps_ = cfg.bitrate_kbps;

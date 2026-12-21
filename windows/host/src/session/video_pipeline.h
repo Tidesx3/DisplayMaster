@@ -21,6 +21,9 @@ struct PipelineParams {
     uint32_t bitrate_kbps = 0;         // 0 = automatic
     bool usb = true;                   // affects automatic bitrate
     EncoderBackend backend = EncoderBackend::Auto;
+    // What the device's decoders can play (Hello.decode_limits). A codec whose decoder can't
+    // play the full size gets a smaller picture; the device scales it up.
+    std::vector<proto::DecodeLimit> decode_limits;
     // Tests: encode even before the screen delivered a frame (a blank picture), so tests run
     // with the monitors off or locked, when Desktop Duplication delivers nothing.
     bool blank_start = false;
@@ -50,6 +53,9 @@ public:
     proto::Codec codec() const { return codec_; }
     uint32_t video_width() const { return video_w_; }
     uint32_t video_height() const { return video_h_; }
+    // The size the video would have had if the device's decoder could play it (0: it can).
+    uint32_t full_width() const { return full_w_; }
+    uint32_t full_height() const { return full_h_; }
     uint32_t fps() const { return fps_; }
     uint32_t bitrate_kbps() const { return bitrate_kbps_; }
     RectF content() const { return content_; }
@@ -74,6 +80,7 @@ private:
     uint64_t last_work_us_ = 0;
     proto::Codec codec_ = proto::Codec::HEVC;
     uint32_t video_w_ = 0, video_h_ = 0, fps_ = 60, bitrate_kbps_ = 0;
+    uint32_t full_w_ = 0, full_h_ = 0;
     RectF content_;
     EncoderProblem problem_;
     uint64_t adapter_luid_ = 0;
