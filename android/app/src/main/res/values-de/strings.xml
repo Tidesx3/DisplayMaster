@@ -115,6 +115,7 @@
     <string-array name="tips_decode">
         <item>Schließe andere Apps, die Video oder die Kamera nutzen, und tippe dann auf „Erneut versuchen“.</item>
         <item>Öffne auf dem PC DisplayMaster › Einstellungen und stelle das Videoformat auf H.264.</item>
+        <item>Stelle auf derselben Seite die Auflösung auf „Ausgewogen – 75 %“.</item>
         <item>Wähle auf derselben Seite eine niedrigere Bildrate.</item>
         <item>Starte dieses Gerät neu.</item>
     </string-array>
@@ -195,4 +196,5 @@
     <string name="move_not_responding">„%1$s“ reagiert nicht</string>
     <string name="move_not_extended">Fenster verschieben geht nur im Modus Erweitern</string>
     <string name="move_failed">Das Fenster ließ sich nicht verschieben</string>
+    <string name="size_notice">Dieses Gerät kann kein Video abspielen, das so groß ist wie sein Bildschirm (%2$s), deshalb sendet der PC %1$s. Schrift kann etwas unschärfer wirken.</string>
 </resources>

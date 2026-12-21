@@ -125,6 +125,16 @@ enum HelloFlags : uint8_t {
     kHelloOffersUpdates = 1u << 2,
 };
 
+// The largest pictures the device's decoder for `codec` plays, as two boxes: every size that
+// fits into one of them works. Decoders often allow less height than width (1920x1088 on a
+// Snapdragon 662), so a portrait picture gets its own box. 0x0: no box for that orientation.
+struct DecodeLimit {
+    Codec codec = Codec::H264;
+    uint16_t landscape_w = 0, landscape_h = 0;
+    uint16_t portrait_w = 0, portrait_h = 0;
+    bool operator==(const DecodeLimit&) const = default;
+};
+
 struct Hello {
     static constexpr MsgType kType = MsgType::Hello;
     uint32_t magic = kMagic;
@@ -142,6 +152,15 @@ struct Hello {
     uint8_t flags = 0;        // HelloFlags; optional trailing field (older apps omit it)
     uint16_t udp_port = 0;    // Wi-Fi: the device's UDP port for video (0: none); trailing too
     std::string app_version;  // "0.7.1", for the log; trailing too
+    // Size limits of the decoders, per codec (trailing; apps before 0.7.2 send none). A codec
+    // without an entry: unknown, the PC sends its full size.
+    std::vector<DecodeLimit> decode_limits;
+
+    const DecodeLimit* decode_limit(Codec c) const {
+        for (const auto& l : decode_limits)
+            if (l.codec == c) return &l;
+        return nullptr;
+    }
 
     void write(ByteWriter& w) const;
     bool read(ByteReader& r);
@@ -207,6 +226,10 @@ struct VideoConfig {
     // normalized to the video size. Input outside it is ignored by the host.
     float content_x = 0, content_y = 0, content_w = 1, content_h = 1;
     DisplayMode mode = DisplayMode::Extend;
+    // The device's decoder can't play the full picture (Hello.decode_limits), so this video is
+    // smaller than full_width x full_height, the size it would have had. 0: not made smaller
+    // for the decoder. Trailing (engines before 0.7.2 omit it).
+    uint32_t full_width = 0, full_height = 0;
 
     void write(ByteWriter& w) const;
     bool read(ByteReader& r);

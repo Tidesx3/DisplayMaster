@@ -80,7 +80,18 @@ data class VideoConfig(
     val contentW: Float,
     val contentH: Float,
     val mode: DisplayMode,
+    // This device's decoder can't play the full picture (see [DecodeLimit]), so the PC sends
+    // width x height instead of fullWidth x fullHeight. 0: not made smaller for the decoder.
+    val fullWidth: Int = 0,
+    val fullHeight: Int = 0,
 ) {
+    val smallerForDecoder: Boolean
+        get() = fullWidth > 0 && fullHeight > 0 && (fullWidth != width || fullHeight != height)
+
+    /** Tells this situation apart for "don't show again": format, size and full size. */
+    val sizeNoticeKey: String
+        get() = "$codec:${width}x$height/${fullWidth}x$fullHeight"
+
     val codecName: String
         get() = when (codec) {
             Proto.CODEC_H264 -> "H.264"
@@ -137,6 +148,7 @@ class NativeClient(private val listener: Listener) : AutoCloseable {
         info.geometry.rotation, info.geometry.posture, info.codecMask, info.inputCaps, info.transport,
         settings.displayMode.wire, settings.touchMode.wire, settings.maxFps, settings.preferredCodec, identity,
         info.appVersion,
+        info.decodeLimits.flatMap { listOf(it.codec, it.landscapeW, it.landscapeH, it.portraitW, it.portraitH) }.toIntArray(),
     )
 
     fun confirmPairing(codesMatch: Boolean) = nativeConfirmPairing(handle, codesMatch)
@@ -188,8 +200,9 @@ class NativeClient(private val listener: Listener) : AutoCloseable {
     @Suppress("unused")
     private fun onNativeVideoConfig(
         codec: Int, w: Int, h: Int, fps: Int, kbps: Int, cx: Float, cy: Float, cw: Float, ch: Float, mode: Int,
+        fullW: Int, fullH: Int,
     ) = listener.onVideoConfig(
-        VideoConfig(codec, w, h, fps, kbps, cx, cy, cw, ch, DisplayMode.entries.getOrElse(mode) { DisplayMode.Extend }),
+        VideoConfig(codec, w, h, fps, kbps, cx, cy, cw, ch, DisplayMode.entries.getOrElse(mode) { DisplayMode.Extend }, fullW, fullH),
     )
 
     @Suppress("unused")
@@ -235,6 +248,7 @@ class NativeClient(private val listener: Listener) : AutoCloseable {
         width: Int, height: Int, dpi: Int, refreshMhz: Int, rotation: Int, posture: Int,
         codecs: Int, inputCaps: Int, transport: Int, mode: Int, touchMode: Int, maxFps: Int, codec: Int,
         identity: ByteArray?, appVersion: String,
+        decodeLimits: IntArray,  // codec, wide w, h, upright w, h; codec, ...
     )
     private external fun nativeDisconnect(handle: Long)
     private external fun nativeConfirmPairing(handle: Long, codesMatch: Boolean)

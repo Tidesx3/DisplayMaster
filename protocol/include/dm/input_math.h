@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <initializer_list>
 #include <optional>
 
 namespace dm {
@@ -117,6 +118,27 @@ inline Size virtual_mode_for_panel(uint32_t panel_w, uint32_t panel_h, float sca
     }
     auto even = [](double v) { return std::max<uint32_t>(2u, static_cast<uint32_t>(v) & ~1u); };
     return {even(w), even(h)};
+}
+
+// The largest even size with `want`'s shape that fits into box `a` or box `b` (a decoder's
+// limits, see proto::DecodeLimit). `want` itself if it fits, or if both boxes are empty (0x0).
+inline Size fit_into_boxes(Size want, Size a, Size b) {
+    if (!want.w || !want.h) return want;
+    Size best;
+    bool any = false;
+    for (const Size box : {a, b}) {
+        if (!box.w || !box.h) continue;
+        any = true;
+        if (want.w <= box.w && want.h <= box.h) return want;
+        const double s = std::min(static_cast<double>(box.w) / want.w, static_cast<double>(box.h) / want.h);
+        // + a little: 1200 * (1088 / 1200.0) must give 1088, not 1087.9999.
+        auto even = [](double v, uint32_t max) {
+            return std::max<uint32_t>(2u, std::min(static_cast<uint32_t>(v + 1e-6), max) & ~1u);
+        };
+        const Size fit{even(want.w * s, box.w), even(want.h * s, box.h)};
+        if (static_cast<uint64_t>(fit.w) * fit.h > static_cast<uint64_t>(best.w) * best.h) best = fit;
+    }
+    return any ? best : want;
 }
 
 }  // namespace dm

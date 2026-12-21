@@ -106,6 +106,8 @@ fun StreamScreen(
     windowSheet: WindowSheet?,
     moveNotice: MoveNotice?,
     windows: WindowActions,
+    closedSizeNotices: Set<String>,
+    onCloseSizeNotice: (String) -> Unit,
     onSettings: ((Settings) -> Settings) -> Unit,
     onDisconnect: () -> Unit,
 ) {
@@ -151,7 +153,14 @@ fun StreamScreen(
                 modifier = Modifier.align(Alignment.CenterStart),
             )
         }
-        MoveNoticePill(moveNotice, windows.noticeShown, Modifier.align(Alignment.TopCenter).padding(top = 16.dp))
+        Column(
+            Modifier.align(Alignment.TopCenter).padding(top = 16.dp, start = 16.dp, end = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            SizeNotice(video, closedSizeNotices, onCloseSizeNotice)
+            MoveNoticePill(moveNotice, windows.noticeShown)
+        }
 
         EdgeHandle(visible = !panelOpen, onOpen = { panelOpen = true }, modifier = Modifier.align(Alignment.CenterEnd))
 

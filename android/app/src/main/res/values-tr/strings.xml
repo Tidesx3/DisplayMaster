@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>Video veya kamera kullanan diğer uygulamaları kapatın, sonra Yeniden dene\'ye dokunun.</item>
         <item>Bilgisayarda DisplayMaster › Ayarlar\'ı açın ve Video biçimi ayarını H.264 yapın.</item>
+        <item>Aynı sayfada Çözünürlük ayarını Dengeli - % 75 yapın.</item>
         <item>Aynı sayfada daha düşük bir kare hızı seçin.</item>
         <item>Bu cihazı yeniden başlatın.</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">“%1$s” yanıt vermiyor</string>
     <string name="move_not_extended">Pencereleri taşımak için Genişlet modu gerekir</string>
     <string name="move_failed">Pencere taşınamadı</string>
+    <string name="size_notice">Bu cihaz ekranı kadar büyük video oynatamıyor (%2$s), bu yüzden bilgisayar %1$s gönderiyor. Yazılar biraz daha az net görünebilir.</string>
 </resources>

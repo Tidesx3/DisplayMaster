@@ -524,6 +524,7 @@ bool Session::setup_pipeline(VideoPipeline& pipe, bool& no_encoder) {
     proto::DisplayGeometry geo;
     proto::ClientSettings settings;
     std::vector<proto::Codec> codecs;
+    std::vector<proto::DecodeLimit> decode_limits;
     uint32_t max_fps, bitrate_kbps;
     float scale;
     Placement placement;
@@ -533,6 +534,14 @@ bool Session::setup_pipeline(VideoPipeline& pipe, bool& no_encoder) {
         geo = hello_.geometry;
         settings = settings_;
         codecs = codec_order();
+        decode_limits = hello_.decode_limits;
+        if (opts_.test_decode_limit) {
+            decode_limits.clear();
+            for (auto c : {proto::Codec::H264, proto::Codec::HEVC, proto::Codec::AV1}) {
+                decode_limits.push_back(*opts_.test_decode_limit);
+                decode_limits.back().codec = c;
+            }
+        }
         max_fps = opts_.max_fps;
         bitrate_kbps = opts_.bitrate_kbps;
         scale = opts_.resolution_scale;
@@ -547,6 +556,7 @@ bool Session::setup_pipeline(VideoPipeline& pipe, bool& no_encoder) {
     p.bitrate_kbps = settings.bitrate_kbps ? settings.bitrate_kbps : bitrate_kbps;
     p.usb = usb_;
     p.backend = opts_.backend;
+    p.decode_limits = std::move(decode_limits);
     p.blank_start = opts_.test_mode || opts_.test_frames;
 
     std::optional<MonitorInfo> mon;
@@ -589,6 +599,8 @@ bool Session::setup_pipeline(VideoPipeline& pipe, bool& no_encoder) {
     vc.content_w = pipe.content().w;
     vc.content_h = pipe.content().h;
     vc.mode = settings.mode;
+    vc.full_width = pipe.full_width();
+    vc.full_height = pipe.full_height();
     DM_LOGI("Session %u: streaming %s %ux%u@%u %u kbps via %s on %s", id_, codec_name(vc.codec), vc.width, vc.height,
             vc.fps, vc.bitrate_kbps, pipe.encoder_name(), pipe.adapter_name().c_str());
     {

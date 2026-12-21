@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>Feche outros aplicativos que usam vídeo ou a câmera e toque em Tentar de novo.</item>
         <item>No PC, abra DisplayMaster › Configurações e defina Formato de vídeo como H.264.</item>
+        <item>Na mesma página, defina Resolução como Equilibrada - 75 %.</item>
         <item>Na mesma página, escolha uma taxa de quadros menor.</item>
         <item>Reinicie este dispositivo.</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">“%1$s” não está respondendo</string>
     <string name="move_not_extended">Mover janelas exige o modo Estender</string>
     <string name="move_failed">Não foi possível mover a janela</string>
+    <string name="size_notice">Este dispositivo não consegue reproduzir vídeo do tamanho da tela (%2$s), então o PC envia %1$s. O texto pode parecer um pouco menos nítido.</string>
 </resources>

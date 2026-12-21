@@ -12,6 +12,8 @@
 //   (run the engine with --no-input: it answers without moving anything).
 //   --device-id <id>: the device id in Hello (default testclient-<n>); two runs with the same
 //   id act like one phone connecting twice.
+//   --decode-limit WxH[,WxH]: the device's decoders play at most this (landscape box, then
+//   the upright one; default: the same box), like a Galaxy Tab A7's 1920x1088.
 //
 // Exit code 0 when every client passed.
 #include <winsock2.h>
@@ -55,6 +57,7 @@ struct Options {
     std::string device_id;  // --device-id: the same for every client (default: one per client)
     std::string app_version;    // --app-version: the version the app claims to be
     bool offers_updates = false;  // --offers-updates: an app that tells the user about the PC's version
+    std::vector<proto::DecodeLimit> decode_limits;  // --decode-limit
 };
 
 struct Result {
@@ -178,6 +181,7 @@ Result run_client(const Options& o, int index) {
     if (us != INVALID_SOCKET && o.rfi) hello.flags |= proto::kHelloRecoveryFrames;
     hello.app_version = o.app_version;
     if (o.offers_updates) hello.flags |= proto::kHelloOffersUpdates;
+    hello.decode_limits = o.decode_limits;
     if (us != INVALID_SOCKET) {
         sockaddr_in a{};
         int len = sizeof a;
@@ -455,6 +459,16 @@ int main(int argc, char** argv) {
             o.app_version = next();
         } else if (a == "--offers-updates") {
             o.offers_updates = true;
+        } else if (a == "--decode-limit") {
+            const auto v = next();
+            auto size = [](const std::string& s) {
+                return std::pair{static_cast<uint16_t>(std::stoul(s.substr(0, s.find('x')))),
+                                 static_cast<uint16_t>(std::stoul(s.substr(s.find('x') + 1)))};
+            };
+            const auto land = size(v.substr(0, v.find(',')));
+            const auto port = v.find(',') == std::string::npos ? land : size(v.substr(v.find(',') + 1));
+            for (auto c : {proto::Codec::H264, proto::Codec::HEVC, proto::Codec::AV1})
+                o.decode_limits.push_back({c, land.first, land.second, port.first, port.second});
         }
     }
     WSADATA wsa;
@@ -490,6 +504,9 @@ int main(int argc, char** argv) {
             printf("client %zu: encrypted, pairing code %s%s\n", i + 1, r.pairing_code.c_str(),
                    r.approval_requested ? "" : ", already paired");
         if (!r.offered_app.empty()) printf("client %zu: the PC has app version %s\n", i + 1, r.offered_app.c_str());
+        if (r.config.full_width)
+            printf("client %zu: smaller for the decoder: %ux%u instead of %ux%u\n", i + 1, r.config.width,
+                   r.config.height, r.config.full_width, r.config.full_height);
         failed += !r.ok;
     }
     WSACleanup();

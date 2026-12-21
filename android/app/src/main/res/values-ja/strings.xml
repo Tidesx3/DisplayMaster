@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>映像やカメラを使うほかのアプリを閉じてから、［再試行］をタップしてください。</item>
         <item>PC で DisplayMaster › 設定 を開き、［ビデオ形式］を H.264 にしてください。</item>
+        <item>同じページで、［解像度］を［バランス - 75 %］にしてください。</item>
         <item>同じページで、より低いフレーム レートを選んでください。</item>
         <item>このデバイスを再起動してください。</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">「%1$s」は応答していません</string>
     <string name="move_not_extended">ウィンドウを移動するには拡張モードが必要です</string>
     <string name="move_failed">ウィンドウを移動できませんでした</string>
+    <string name="size_notice">このデバイスは画面と同じ大きさ（%2$s）の映像を再生できないため、PC は %1$s で送っています。文字が少しぼやけて見えることがあります。</string>
 </resources>

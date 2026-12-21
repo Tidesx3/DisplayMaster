@@ -160,6 +160,23 @@ TEST(Protocol, VideoConfigAndKeyRoundtrip) {
     EXPECT_EQ(oc.fps, 120u);
     EXPECT_FLOAT_EQ(oc.content_h, 0.8f);
     EXPECT_EQ(oc.mode, DisplayMode::Mirror);
+    EXPECT_EQ(oc.full_width, 0u);
+
+    c.width = 1812;
+    c.height = 1088;
+    c.full_width = 2000;
+    c.full_height = 1200;
+    const auto small = roundtrip(c);
+    EXPECT_EQ(small.width, 1812u);
+    EXPECT_EQ(small.full_width, 2000u);
+    EXPECT_EQ(small.full_height, 1200u);
+    // From an engine before 0.7.2: no full size.
+    const auto frame = encode(c);
+    const auto old = decode<VideoConfig>(std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 8));
+    ASSERT_TRUE(old);
+    EXPECT_EQ(old->width, 1812u);
+    EXPECT_EQ(old->full_width, 0u);
+    EXPECT_EQ(old->full_height, 0u);
 
     Key k;
     k.scancode = 0x1D;
@@ -247,8 +264,9 @@ TEST(Protocol, HelloTrailingFieldsAreOptional) {
     EXPECT_EQ(got->flags, kHelloConfirmPairing);
     EXPECT_EQ(got->udp_port, 50123);
 
-    // An app from before these fields ends right after the settings.
-    const auto old = std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 5);
+    // An app from before these fields ends right after the settings (flags, port, version
+    // and the count of decoder limits: 1 + 2 + 2 + 1 bytes).
+    const auto old = std::span<const uint8_t>(frame).subspan(kHeaderSize, frame.size() - kHeaderSize - 6);
     got = decode<Hello>(old);
     ASSERT_TRUE(got);
     EXPECT_EQ(got->flags, 0);
@@ -279,10 +297,34 @@ TEST(Protocol, HelloAppVersionIsOptional) {
     auto got = decode<Hello>(payload);
     ASSERT_TRUE(got);
     EXPECT_EQ(got->app_version, "1.2.3");
-    got = decode<Hello>(payload.first(payload.size() - 7));  // app 0.7.0 ends with the UDP port
+    got = decode<Hello>(payload.first(payload.size() - 8));  // app 0.7.0 ends with the UDP port
     ASSERT_TRUE(got);
     EXPECT_EQ(got->udp_port, 5000);
     EXPECT_TRUE(got->app_version.empty());
+}
+
+TEST(Protocol, HelloDecodeLimits) {
+    Hello h;
+    h.device_name = "Galaxy Tab A7";
+    h.app_version = "0.7.2";
+    h.decode_limits = {{Codec::H264, 1920, 1088, 1920, 1088}, {Codec::HEVC, 4096, 2176, 2176, 4096}};
+    const auto frame = encode(h);
+    const auto payload = std::span<const uint8_t>(frame).subspan(kHeaderSize);
+    auto got = decode<Hello>(payload);
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->decode_limits, h.decode_limits);
+    ASSERT_NE(got->decode_limit(Codec::HEVC), nullptr);
+    EXPECT_EQ(got->decode_limit(Codec::HEVC)->portrait_h, 4096);
+    EXPECT_EQ(got->decode_limit(Codec::AV1), nullptr);
+
+    // App 0.7.1 ends with its version: no limits known.
+    got = decode<Hello>(payload.first(payload.size() - 1 - 2 * 9));
+    ASSERT_TRUE(got);
+    EXPECT_EQ(got->app_version, "0.7.2");
+    EXPECT_TRUE(got->decode_limits.empty());
+
+    // A count that promises more than arrives is an error, not half a limit.
+    EXPECT_FALSE(decode<Hello>(payload.first(payload.size() - 3)));
 }
 
 TEST(Protocol, ClientStatsTrailingFieldsAreOptional) {

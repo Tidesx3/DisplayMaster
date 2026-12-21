@@ -2,7 +2,7 @@
 #include <android/log.h>
 #include <android/native_window_jni.h>
 #include <jni.h>
-
+#include <algorithm>
 #include <memory>
 #include <vector>
 #include <string>
@@ -52,7 +52,7 @@ public:
     JavaListener(JNIEnv* env, jobject obj) : obj_(env->NewGlobalRef(obj)) {
         jclass cls = env->GetObjectClass(obj);
         on_state_ = env->GetMethodID(cls, "onNativeState", "(ILjava/lang/String;)V");
-        on_config_ = env->GetMethodID(cls, "onNativeVideoConfig", "(IIIIIFFFFI)V");
+        on_config_ = env->GetMethodID(cls, "onNativeVideoConfig", "(IIIIIFFFFIII)V");
         on_stats_ = env->GetMethodID(cls, "onNativeStats", "(FFFFIZI)V");
         is_known_pc_ = env->GetMethodID(cls, "isNativeKnownPc", "(Ljava/lang/String;)Z");
         on_pairing_ = env->GetMethodID(cls, "onNativePairing", "(Ljava/lang/String;Ljava/lang/String;)V");
@@ -80,7 +80,8 @@ public:
         JniEnv env;
         env->CallVoidMethod(obj_, on_config_, static_cast<jint>(c.codec), static_cast<jint>(c.width),
                             static_cast<jint>(c.height), static_cast<jint>(c.fps), static_cast<jint>(c.bitrate_kbps),
-                            c.content_x, c.content_y, c.content_w, c.content_h, static_cast<jint>(c.mode));
+                            c.content_x, c.content_y, c.content_w, c.content_h, static_cast<jint>(c.mode),
+                            static_cast<jint>(c.full_width), static_cast<jint>(c.full_height));
     }
     void on_stats(const Stats& s) override {
         JniEnv env;
@@ -231,7 +232,7 @@ JNIEXPORT void JNICALL Java_com_displaymaster_client_NativeClient_nativeConnect(
     JNIEnv* env, jobject, jlong h, jstring host, jint port, jstring device_id, jstring name, jstring model, jint sdk,
     jint width, jint height, jint dpi, jint refresh_mhz, jint rotation, jint posture, jint codecs, jint input_caps,
     jint transport, jint mode, jint touch_mode, jint max_fps, jint preferred_codec, jbyteArray identity,
-    jstring app_version) {
+    jstring app_version, jintArray decode_limits) {
     proto::Hello hello;
     hello.device_id = to_string(env, device_id);
     hello.device_name = to_string(env, name);
@@ -249,6 +250,16 @@ JNIEXPORT void JNICALL Java_com_displaymaster_client_NativeClient_nativeConnect(
     hello.settings.touch_mode = static_cast<proto::TouchMode>(touch_mode);
     hello.settings.max_fps = static_cast<uint32_t>(max_fps);
     hello.settings.preferred_codec = static_cast<proto::Codec>(preferred_codec);
+    // codec, wide w, h, upright w, h; codec, ...
+    if (decode_limits) {
+        const jsize n = env->GetArrayLength(decode_limits);
+        std::vector<jint> v(static_cast<size_t>(n));
+        if (n) env->GetIntArrayRegion(decode_limits, 0, n, v.data());
+        auto side = [](jint x) { return static_cast<uint16_t>(std::clamp<jint>(x, 0, 65535)); };
+        for (size_t i = 0; i + 5 <= v.size(); i += 5)
+            hello.decode_limits.push_back({static_cast<proto::Codec>(v[i]), side(v[i + 1]), side(v[i + 2]),
+                                           side(v[i + 3]), side(v[i + 4])});
+    }
     // This device's long-term key: present means encrypt (always over Wi-Fi).
     std::optional<noise::Key> key;
     if (identity && env->GetArrayLength(identity) == static_cast<jsize>(noise::kKeySize)) {

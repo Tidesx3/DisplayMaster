@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>Zamknij inne aplikacje, które używają wideo lub aparatu, i stuknij Ponów.</item>
         <item>Na komputerze otwórz DisplayMaster › Ustawienia i ustaw Format wideo na H.264.</item>
+        <item>Na tej samej stronie ustaw Rozdzielczość na Zrównoważony - 75 %.</item>
         <item>Na tej samej stronie wybierz mniejszą liczbę klatek.</item>
         <item>Uruchom ponownie to urządzenie.</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">„%1$s” nie odpowiada</string>
     <string name="move_not_extended">Przenoszenie okien wymaga trybu Rozszerz</string>
     <string name="move_failed">Nie udało się przenieść okna</string>
+    <string name="size_notice">To urządzenie nie odtwarza wideo tak dużego jak jego ekran (%2$s), więc komputer wysyła %1$s. Tekst może wyglądać na nieco mniej ostry.</string>
 </resources>

@@ -114,6 +114,7 @@ private:
     Decoder decoder_;
     ANativeWindow* window_ = nullptr;
     proto::VideoConfig config_;
+    std::vector<proto::DecodeLimit> decode_limits_;  // this device's, from the Hello
     bool have_config_ = false;
     bool decoder_failed_ = false;  // reported once by run(), after cleanup
     uint64_t decoder_restart_us_ = 0;  // when a broken decoder was last replaced (0: never)

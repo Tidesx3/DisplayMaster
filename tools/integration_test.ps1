@@ -81,6 +81,24 @@ try {
         if ($r.Code) { throw 'the new connection failed' }
         if ($firstOut -notmatch 'Connected again from this device') { throw 'the older session was not ended' }
     }
+    Check "a decoder that plays less than the device's screen gets a smaller picture" {
+        # Galaxy Tab A7: 2000x1200 screen, its decoders stop at 1920x1088.
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 2000x1200 --codec h264 --decode-limit 1920x1088"
+        if ($r.Code) { throw 'client failed' }
+        if ($r.Output -notmatch 'PASS\s+H\.264 1812x1088') { throw 'not sent at 1812x1088' }
+        if ($r.Output -notmatch 'smaller for the decoder: 1812x1088 instead of 2000x1200') { throw 'the device was not told the full size' }
+        if (-not (Select-String -Path $log -Pattern 'H\.264 decoder plays at most 1920x1088 .*: sending 1812x1088 instead of 2000x1200' -Quiet)) {
+            throw 'not in the log'
+        }
+        # Held upright, with a decoder that allows either orientation.
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1200x2000 --codec hevc --decode-limit 1920x1088,1088x1920"
+        if ($r.Code) { throw 'client failed (upright)' }
+        if ($r.Output -notmatch 'PASS\s+HEVC 1088x1812') { throw 'upright: not sent at 1088x1812' }
+        # A picture that fits stays as it is.
+        $r = Run-Client "--port $Port --clients 1 --seconds 3 --size 1600x1000 --codec h264 --decode-limit 1920x1088"
+        if ($r.Code) { throw 'client failed (fits)' }
+        if ($r.Output -notmatch 'PASS\s+H\.264 1600x1000' -or $r.Output -match 'smaller for the decoder') { throw 'a fitting picture was changed' }
+    }
     Check 'the log says why each session ended' {
         Start-Sleep -Seconds 1
         $ended = @(Select-String -Path $log -Pattern 'Session \d+ \(.*\) ended' | ForEach-Object Line)

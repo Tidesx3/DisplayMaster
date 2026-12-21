@@ -1,6 +1,7 @@
 #include "client.h"
 
 #include "app_log.h"
+#include "dm/input_math.h"
 
 #include <algorithm>
 #include <android/log.h>
@@ -25,6 +26,12 @@ uint64_t mono_us() {
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return static_cast<uint64_t>(ts.tv_sec) * 1000000 + ts.tv_nsec / 1000;
 }
+
+const char* codec_label(proto::Codec c) {
+    return c == proto::Codec::H264 ? "H.264" : c == proto::Codec::AV1 ? "AV1" : "HEVC";
+}
+
+std::string size_text(uint32_t w, uint32_t h) { return std::to_string(w) + "x" + std::to_string(h); }
 
 int connect_tcp(const std::string& host, uint16_t port, std::string& error) {
     int why = ETIMEDOUT;
@@ -151,9 +158,17 @@ void Client::decoder_failed_locked() {
     std::lock_guard lock(state_mu_);
     const int fd = sock_;
     if (fd < 0) return;
-    const char* codec = config_.codec == proto::Codec::H264 ? "H.264" : config_.codec == proto::Codec::AV1 ? "AV1" : "HEVC";
-    say_bye_locked(fd, std::string("the device can't play the video (") + codec + " " + std::to_string(config_.width) +
-                           "x" + std::to_string(config_.height) + ", " + decoder_.error() + ")");
+    // A PC from before 0.7.2 doesn't know the decoder's limits and may send too big a picture.
+    std::string limit;
+    for (const auto& l : decode_limits_) {
+        const Size want{config_.width, config_.height};
+        if (l.codec == config_.codec &&
+            fit_into_boxes(want, {l.landscape_w, l.landscape_h}, {l.portrait_w, l.portrait_h}) != want)
+            limit = ", its decoder plays at most " + size_text(l.landscape_w, l.landscape_h) + ", upright " +
+                    size_text(l.portrait_w, l.portrait_h);
+    }
+    say_bye_locked(fd, std::string("the device can't play the video (") + codec_label(config_.codec) + " " +
+                           size_text(config_.width, config_.height) + ", " + decoder_.error() + limit + ")");
     shutdown(fd, SHUT_RDWR);
 }
 
@@ -236,6 +251,15 @@ void Client::run(std::string host, uint16_t port, proto::Hello hello, std::optio
     sdk_int_ = hello.sdk_int;
     pairing_code_.clear();  // USB has none; don't show a previous Wi-Fi connection's code
     LOGI("connecting over %s, app %s", hello.transport == proto::Transport::UsbAdb ? "USB" : "Wi-Fi", hello.app_version.c_str());
+    {
+        std::string limits;
+        for (const auto& l : hello.decode_limits)
+            limits += std::string(limits.empty() ? "" : ", ") + codec_label(l.codec) + " " +
+                      size_text(l.landscape_w, l.landscape_h) + " (upright " + size_text(l.portrait_w, l.portrait_h) + ")";
+        if (!limits.empty()) LOGI("decoders play up to %s", limits.c_str());
+        std::lock_guard lock(dec_mu_);
+        decode_limits_ = hello.decode_limits;
+    }
     listener_->on_state(ClientListener::kConnecting, host);
     std::string error;
     const int fd = connect_tcp(host, port, error);
@@ -379,6 +403,9 @@ void Client::handle(const proto::RawMessage& m) {
         case proto::MsgType::VideoConfig:
             if (auto c = proto::decode<proto::VideoConfig>(m.payload)) {
                 video_config_us_ = mono_us();
+                if (c->full_width)
+                    LOGI("smaller picture for this device's decoder: %s instead of %s",
+                         size_text(c->width, c->height).c_str(), size_text(c->full_width, c->full_height).c_str());
                 {
                     std::lock_guard lock(dec_mu_);
                     config_ = *c;

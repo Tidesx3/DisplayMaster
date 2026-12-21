@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>비디오나 카메라를 사용하는 다른 앱을 닫은 다음 다시 시도를 탭하세요.</item>
         <item>PC에서 DisplayMaster › 설정을 열고 비디오 형식을 H.264로 설정하세요.</item>
+        <item>같은 페이지에서 해상도를 균형 - 75%로 설정하세요.</item>
         <item>같은 페이지에서 더 낮은 프레임 속도를 선택하세요.</item>
         <item>이 기기를 다시 시작하세요.</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">“%1$s”이(가) 응답하지 않습니다</string>
     <string name="move_not_extended">창을 옮기려면 확장 모드가 필요합니다</string>
     <string name="move_failed">창을 옮길 수 없습니다</string>
+    <string name="size_notice">이 기기는 화면 크기(%2$s)만큼 큰 영상을 재생할 수 없어서 PC가 %1$s 크기로 보냅니다. 글자가 조금 흐릿해 보일 수 있습니다.</string>
 </resources>

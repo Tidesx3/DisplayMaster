@@ -24,6 +24,8 @@
 //     --test-mode               automated tests: separate data folder and control pipe,
 //                               local connections count as Wi-Fi, pairings auto-approved
 //     --test-frames             tests: keep sending frames, a blank one if the screen is off
+//     --decode-limit WxH[,WxH]  tests: every device acts as if its decoders played at most WxH
+//                               (then the box for upright pictures; default: the same)
 //     --log <file>|auto         also log to a file (auto: %LOCALAPPDATA%\DisplayMaster\host.log)
 //     -v                        verbose logging
 //   Diagnostics:
@@ -145,6 +147,13 @@ int wmain(int argc, wchar_t** argv) {
             opts.test_mode = true;
         } else if (a == "--test-frames") {
             opts.test_frames = true;
+        } else if (a == "--decode-limit") {
+            const auto v = next();
+            auto side = [](const std::string& s) { return static_cast<uint16_t>(std::stoul(s)); };
+            auto box = [&](const std::string& s) { return std::pair{side(s.substr(0, s.find('x'))), side(s.substr(s.find('x') + 1))}; };
+            const auto wide = box(v.substr(0, v.find(',')));
+            const auto upright = v.find(',') == std::string::npos ? wide : box(v.substr(v.find(',') + 1));
+            opts.test_decode_limit = proto::DecodeLimit{proto::Codec::H264, wide.first, wide.second, upright.first, upright.second};
         } else if (a == "--no-launch") {
             opts.adb_auto_launch = false;
         } else if (a == "--no-install") {
