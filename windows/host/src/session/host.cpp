@@ -411,7 +411,7 @@ std::string Host::status_json() {
     std::error_code ec;
     w.field("elevated", is_elevated()).field("vdd", vdm_.available()).field("adb", !adb_.adb_path().empty());
     // Phones download the Android app from http://<address>:<port><apk_path> (Wi-Fi on).
-    w.field("apk_path", std::filesystem::exists(bundled_apk_path(), ec) ? kApkUrlPath : "");
+    w.field("apk_path", std::filesystem::exists(bundled_apk_path(), ec) ? apk_url_path() : std::string());
     w.key("addresses").begin_array();
     for (const auto& a : lan_ipv4_addresses()) w.value(a);
     w.end_array();

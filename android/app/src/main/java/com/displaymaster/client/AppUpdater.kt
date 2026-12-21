@@ -37,6 +37,17 @@ fun compareVersions(a: String, b: String): Int {
 }
 
 /**
+ * Where the PC at [address] hands out [version] of this app. The version is in the link because
+ * some browsers name the file after the link and ignore the name the PC sends. PCs that are newer
+ * than this app know these links (from 0.7.2 on); they send older ones on to their own version.
+ */
+fun updateUrl(address: String, port: Int, version: String): String {
+    val host = if (':' in address) "[$address]" else address
+    val file = if (version.matches(Regex("[0-9A-Za-z.-]+"))) "DisplayMaster-$version.apk" else "DisplayMaster.apk"
+    return "http://$host:$port/$file"
+}
+
+/**
  * Offers the PC's version of this app when it's newer: the PC says which one it has when the app
  * connects over Wi-Fi, and hands it out over HTTP (windows/host/src/transport/apk_server.h), the
  * same address as in the QR code on its Connection page. The browser downloads and installs it.
@@ -63,9 +74,8 @@ class AppUpdater(app: Application, private val scope: CoroutineScope) {
     /** The PC at [address] has [version] of this app. Called on any thread. */
     fun offer(version: String, address: String, port: Int) {
         if (compareVersions(version, installed) <= 0) return
-        val host = if (':' in address) "[$address]" else address
         NativeClient.nativeLog("update: the PC has version $version, this app is $installed")
-        prefs.edit().putString(VERSION, version).putString(URL_KEY, "http://$host:$port/DisplayMaster.apk").apply()
+        prefs.edit().putString(VERSION, version).putString(URL_KEY, updateUrl(address, port, version)).apply()
         _state.value = AppUpdate(version)
     }
 
