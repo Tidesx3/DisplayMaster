@@ -45,7 +45,7 @@ public static class ProblemReport
         var fields = new List<(string Key, string Value)>
         {
             ("template", "bug_report.yml"),
-            ("version", UpdateService.CurrentVersion.ToString(3)),
+            ("version", UpdateService.CurrentVersion.ToString()),
             ("gpu", graphicsCards),
         };
         if (problem.Length > 0)

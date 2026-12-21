@@ -74,9 +74,28 @@ powershell -ExecutionPolicy Bypass -File tools\package.ps1 -Version 0.1.0
 powershell -ExecutionPolicy Bypass -File tools\package.ps1 -Version 0.2.0 -Publish
 # also creates GitHub release v0.2.0 -> installed apps offer the update
 ```
-`-Version` sets the engine, PC app and Android app versions alike. The Android app is signed with
+`-Version` sets the engine, PC app and Android app versions alike (see below). The Android app is signed with
 the project's release keys, which only the maintainer has ([android-signing.md](android-signing.md));
 without them, add `-SkipAndroid`.
+
+### Version numbers
+| | Version | Android build number |
+|---|---|---|
+| Release | `0.7.1` | 70100 |
+| First test build after it | `0.7.2-test1` | 70101 |
+| Second test build | `0.7.2-test2` | 70102 |
+| The release they lead up to | `0.7.2` | 70200 |
+
+A build that doesn't go to GitHub is a test build: name it after the next release and count up, up
+to `-test99`. Give every installer somebody gets its own number. Releases then have no gaps, logs and
+bug reports say which build they come from, and the release counts as newer than all of its test
+builds, so PCs and devices with a test build are offered it like everybody else.
+
+`package.ps1` doesn't publish test builds, and the PC app ignores them on GitHub. If the next release
+gets a higher number after all (`0.8.0`), that works too; a lower one doesn't.
+
+The order is implemented in four places: `version.h` (engine), `ProductVersion.cs` (PC app),
+`AppUpdater.kt` (Android app) and `build.gradle.kts` (Android build number).
 
 Silent install: `DisplayMaster-Setup-<version>.exe /VERYSILENT /TASKS="vdd,firewall"`
 Silent uninstall: `unins000.exe /VERYSILENT`

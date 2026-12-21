@@ -3,6 +3,7 @@ package com.displaymaster.client
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
+import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.os.Build
 import android.provider.Settings
@@ -32,19 +33,24 @@ object DeviceInfo {
         val inputCaps: Int,
         val transport: Int,
         val appVersion: String,
+        val decodeLimits: List<DecodeLimit> = emptyList(),
     )
 
-    fun hello(activity: Activity, transport: Int, posture: Int): Hello = Hello(
-        deviceId = deviceId(activity),
-        name = deviceName(activity),
-        model = "${Build.MANUFACTURER} ${Build.MODEL}",
-        sdk = Build.VERSION.SDK_INT,
-        geometry = geometry(activity, posture),
-        codecMask = decodableCodecs(),
-        inputCaps = inputCaps(activity),
-        transport = transport,
-        appVersion = appVersion(activity),
-    )
+    fun hello(activity: Activity, transport: Int, posture: Int): Hello {
+        val decoders = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.filter { !it.isEncoder }
+        return Hello(
+            deviceId = deviceId(activity),
+            name = deviceName(activity),
+            model = "${Build.MANUFACTURER} ${Build.MODEL}",
+            sdk = Build.VERSION.SDK_INT,
+            geometry = geometry(activity, posture),
+            codecMask = decodableCodecs(decoders),
+            inputCaps = inputCaps(activity),
+            transport = transport,
+            appVersion = appVersion(activity),
+            decodeLimits = decodeLimits(decoders),
+        )
+    }
 
     fun appVersion(context: Context): String =
         context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
@@ -68,24 +74,37 @@ object DeviceInfo {
         )
     }
 
+    private val MIMES = listOf(
+        "video/avc" to Proto.CODEC_H264,
+        "video/hevc" to Proto.CODEC_HEVC,
+        "video/av01" to Proto.CODEC_AV1,
+    )
+
+    private fun MediaCodecInfo.plays(mime: String) = supportedTypes.any { it.equals(mime, ignoreCase = true) }
+
     /** Hardware decoders only: software decoding can't keep up with a 120 Hz desktop. */
-    fun decodableCodecs(): Int {
+    fun decodableCodecs(decoders: List<MediaCodecInfo>): Int {
         var mask = 0
-        val infos = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.filter { !it.isEncoder }
-        fun hw(info: android.media.MediaCodecInfo): Boolean =
+        fun hw(info: MediaCodecInfo): Boolean =
             if (Build.VERSION.SDK_INT >= 29) info.isHardwareAccelerated
             else !info.name.startsWith("OMX.google.") && !info.name.startsWith("c2.android.")
-        for ((mime, codec) in listOf(
-            "video/avc" to Proto.CODEC_H264,
-            "video/hevc" to Proto.CODEC_HEVC,
-            "video/av01" to Proto.CODEC_AV1,
-        )) {
-            if (infos.any { info -> hw(info) && info.supportedTypes.any { it.equals(mime, ignoreCase = true) } }) {
+        for ((mime, codec) in MIMES) {
+            if (decoders.any { info -> hw(info) && info.plays(mime) }) {
                 mask = mask or Proto.codecBit(codec)
             }
         }
         // H.264 is always decodable, even if only in software.
         return mask or Proto.codecBit(Proto.CODEC_H264)
+    }
+
+    /**
+     * How big a picture each decoder plays. Asks the decoder the native client will get: the
+     * first one in the list for that format (AMediaCodec_createDecoderByType picks it).
+     */
+    fun decodeLimits(decoders: List<MediaCodecInfo>): List<DecodeLimit> = MIMES.mapNotNull { (mime, codec) ->
+        val info = decoders.firstOrNull { it.plays(mime) } ?: return@mapNotNull null
+        val caps = runCatching { info.getCapabilitiesForType(mime).videoCapabilities }.getOrNull() ?: return@mapNotNull null
+        decodeLimitOf(codec, CapabilitySizes(caps)).takeIf { it.landscapeW > 0 || it.portraitW > 0 }
     }
 
     fun inputCaps(context: Context): Int {

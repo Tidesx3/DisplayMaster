@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>Chiudi le altre app che usano video o fotocamera, poi tocca Riprova.</item>
         <item>Sul PC, apri DisplayMaster › Impostazioni e imposta Formato video su H.264.</item>
+        <item>Nella stessa pagina, imposta Risoluzione su Bilanciata - 75 %.</item>
         <item>Nella stessa pagina, scegli una frequenza dei fotogrammi più bassa.</item>
         <item>Riavvia questo dispositivo.</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">“%1$s” non risponde</string>
     <string name="move_not_extended">Per spostare le finestre serve la modalità Estendi</string>
     <string name="move_failed">Impossibile spostare la finestra</string>
+    <string name="size_notice">Questo dispositivo non può riprodurre video grandi quanto il suo schermo (%2$s), quindi il PC invia %1$s. Il testo può sembrare un po\' meno nitido.</string>
 </resources>

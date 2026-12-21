@@ -14,6 +14,15 @@ class AppUpdaterTest {
         assertTrue(compareVersions("0.7.4", "") > 0)
     }
 
+    @Test fun testBuildsComeBeforeTheirRelease() {
+        val order = listOf("0.7.1", "0.7.2-test1", "0.7.2-test2", "0.7.2-test10", "0.7.2", "0.7.10", "0.8.0-test1", "0.8.0")
+        order.zipWithNext { a, b ->
+            assertTrue("$a, $b", compareVersions(a, b) < 0)
+            assertTrue("$b, $a", compareVersions(b, a) > 0)
+        }
+        assertEquals(0, compareVersions("0.7.2-test2", "0.7.2-test2"))
+    }
+
     @Test fun theUpdateLinkNamesTheVersion() {
         assertEquals("http://192.168.0.101:47800/DisplayMaster-0.7.2.apk", updateUrl("192.168.0.101", 47800, "0.7.2"))
         assertEquals("http://[fe80::1]:47800/DisplayMaster-0.7.2-test4.apk", updateUrl("fe80::1", 47800, "0.7.2-test4"))

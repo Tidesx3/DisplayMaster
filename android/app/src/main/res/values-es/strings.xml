@@ -116,6 +116,7 @@
     <string-array name="tips_decode">
         <item>Cierra otras aplicaciones que usen vídeo o la cámara y toca Reintentar.</item>
         <item>En el PC, abre DisplayMaster › Configuración y pon Formato de vídeo en H.264.</item>
+        <item>En la misma página, pon Resolución en Equilibrada - 75 %.</item>
         <item>En la misma página, elige menos fotogramas por segundo.</item>
         <item>Reinicia este dispositivo.</item>
     </string-array>
@@ -196,4 +197,5 @@
     <string name="move_not_responding">“%1$s” no responde</string>
     <string name="move_not_extended">Para mover ventanas se necesita el modo Extender</string>
     <string name="move_failed">No se pudo mover la ventana</string>
+    <string name="size_notice">Este dispositivo no puede reproducir vídeo tan grande como su pantalla (%2$s), así que el PC envía %1$s. El texto puede verse un poco menos nítido.</string>
 </resources>

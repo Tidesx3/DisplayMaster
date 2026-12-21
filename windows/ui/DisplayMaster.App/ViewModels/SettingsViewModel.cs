@@ -65,7 +65,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>Not before the engine reported its saved values: a change would overwrite the others.</summary>
     public bool CanEdit => _loaded && !Locked;
     public string BitrateText => $"{BitrateMbps:0} Mbit/s";
-    public string VersionText => Loc.F("About_Version", UpdateService.CurrentVersion.ToString(3));
+    public string VersionText => Loc.F("About_Version", UpdateService.CurrentVersion.ToString());
 
     public SettingsViewModel(HostClient host, DispatcherQueue dispatcher)
     {

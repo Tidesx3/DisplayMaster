@@ -10,6 +10,8 @@
 #     setup\setup-helpers.ps1                                    used by the installer
 #
 # Usage: powershell -ExecutionPolicy Bypass -File tools\package.ps1 [-Version 0.1.0] [-SkipAndroid] [-Publish] [-Signing <dir>]
+#   -Version  x.y.z for a release, x.y.z-testN for a test build that leads up to it and stays local
+#             (docs\development.md, Version numbers).
 #   -Publish  also creates GitHub release v<Version> with the installer (needs `gh auth login`).
 #             Installed apps find it through their update check (Services\UpdateService.cs).
 #   -Signing  folder with the Android signing keys (default %USERPROFILE%\DisplayMaster-signing,
@@ -22,6 +24,11 @@ param(
     [string] $Signing = (Join-Path $env:USERPROFILE 'DisplayMaster-signing')
 )
 $ErrorActionPreference = 'Stop'
+# Two digits at most: the Android build number has no room for more (android\app\build.gradle.kts).
+if ($Version -cnotmatch '^\d+\.\d{1,2}\.\d{1,2}(-test[1-9]\d?)?$') {
+    throw "-Version must look like 0.7.2 (release) or 0.7.2-test1 (test build), not '$Version'"
+}
+if ($Publish -and $Version -match 'test') { throw "$Version is a test build: those are never published" }
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 Set-Location $root  # CMake presets are resolved from the working directory
 if (-not $SkipAndroid -and -not (Test-Path (Join-Path $Signing 'signing.properties'))) {
