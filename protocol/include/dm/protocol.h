@@ -161,7 +161,7 @@ struct Welcome {
     uint32_t session_id = 0;
     uint32_t features = 0;  // HostFeatures; optional trailing field (older engines omit it)
     // Wi-Fi: version of the Android app this PC hands out over HTTP on the same port
-    // (/DisplayMaster.apk). Empty: none, or USB, where adb updates the app. Trailing too.
+    // (/DisplayMaster-<version>.apk). Empty: none, or USB, where adb updates the app. Trailing too.
     std::string app_version;
 
     void write(ByteWriter& w) const;

@@ -314,12 +314,42 @@ try {
         if ($new.Output -notmatch 'the PC has app version \d+\.\d+') { throw 'the PC did not name its app version' }
         if (-not (Select-String -Path $slog -Pattern 'older than this PC.*update it with the QR code' -Quiet)) { throw 'no hint for an app that does not offer updates' }
         if (-not (Select-String -Path $slog -Pattern 'older than this PC.*it offers the update' -Quiet)) { throw 'the log does not say that the app offers the update' }
+        # The link names the version (some browsers name the file after it); the QR code shows it.
+        $link = (Send-Engine '{"cmd":"status"}').host.apk_path
+        if ($link -notmatch '^/DisplayMaster-\d+\.\d+[^/]*\.apk$') { throw "no version in the link: '$link'" }
         $web = [Net.WebClient]::new()
-        $got = $web.DownloadData("http://127.0.0.1:$SecurePort/DisplayMaster.apk").Length
+        $got = $web.DownloadData("http://127.0.0.1:$SecurePort$link").Length
         if ($got -ne (Get-Item $apk).Length) { throw "downloaded $got bytes" }
         $name = $web.ResponseHeaders['Content-Disposition']
-        if ($name -notmatch 'DisplayMaster-\d+\.\d+.*\.apk') { throw "no version in the file name: $name" }
-        Write-Host "downloaded $got bytes, $name"
+        if ($name -notmatch [regex]::Escape("filename=`"$($link.Substring(1))`"")) { throw "file name '$name' is not the link's" }
+        Write-Host "downloaded $got bytes from $link, $name"
+    }
+    Check 'Wi-Fi: older app links are sent on to the current one' {
+        # Apps and QR codes up to 0.7.1 use /DisplayMaster.apk; an app may hold an earlier version's link.
+        $link = (Send-Engine '{"cmd":"status"}').host.apk_path
+        foreach ($old in '/DisplayMaster.apk', '/DisplayMaster-0.0.1.apk') {
+            foreach ($method in 'HEAD', 'GET') {  # HEAD: the update check of apps up to 0.7.1
+                $req = [Net.HttpWebRequest]::Create("http://127.0.0.1:$SecurePort$old")
+                $req.Method = $method
+                $req.AllowAutoRedirect = $false
+                $res = $req.GetResponse()
+                try {
+                    if ([int]$res.StatusCode -ne 302 -or $res.Headers['Location'] -ne $link) {
+                        throw "$method $old -> $([int]$res.StatusCode) $($res.Headers['Location'])"
+                    }
+                } finally { $res.Close() }
+            }
+        }
+        $web = [Net.WebClient]::new()
+        $got = $web.DownloadData("http://127.0.0.1:$SecurePort/DisplayMaster.apk").Length  # follows the link
+        if ($got -ne (Get-Item $apk).Length) { throw "downloaded $got bytes through the old link" }
+        try {
+            $null = $web.DownloadData("http://127.0.0.1:$SecurePort/favicon.ico")
+            throw 'an unknown link was answered'
+        } catch [Net.WebException] {
+            if ([int]$_.Exception.Response.StatusCode -ne 404) { throw }
+        }
+        Write-Host "old links -> $link"
     }
     Check 'Wi-Fi: app without encryption is told to update' {
         $r = Run-Client "--port $SecurePort --clients 1 --seconds 2"

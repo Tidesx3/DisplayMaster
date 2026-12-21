@@ -38,6 +38,16 @@ std::string bundled_app_version() {
     return fs::exists(bundled_apk_path(), ec) ? DM_VERSION : "";
 }
 
+std::string apk_url_path() { return "/DisplayMaster-" DM_VERSION ".apk"; }
+
+ApkRequest classify_apk_request(const std::string& path) {
+    if (path == apk_url_path()) return ApkRequest::Current;
+    const std::string prefix = "/DisplayMaster-", suffix = ".apk";
+    const bool versioned = path.size() > prefix.size() + suffix.size() && path.rfind(prefix, 0) == 0 &&
+                           path.compare(path.size() - suffix.size(), suffix.size(), suffix) == 0;
+    return path == kLegacyApkUrlPath || versioned ? ApkRequest::Moved : ApkRequest::Unknown;
+}
+
 bool looks_like_http(const uint8_t* data, size_t n) {
     return (n >= 4 && std::memcmp(data, "GET ", 4) == 0) || (n >= 5 && std::memcmp(data, "HEAD ", 5) == 0);
 }
@@ -50,7 +60,8 @@ void serve_http(Connection& conn, const uint8_t* data, size_t n) {
     const size_t end = head.find(' ', start);
     const std::string path = end == std::string::npos ? "" : head.substr(start, end - start);
 
-    if (path != kApkUrlPath) {
+    const ApkRequest request = classify_apk_request(path);
+    if (request == ApkRequest::Unknown) {
         respond(conn, "404 Not Found", "DisplayMaster: scan the QR code in the DisplayMaster app on the PC.\n");
         conn.close_gracefully();
         return;
@@ -61,6 +72,15 @@ void serve_http(Connection& conn, const uint8_t* data, size_t n) {
     const auto size = fs::file_size(apk, ec);
     if (!f || ec) {
         respond(conn, "404 Not Found", "The Android app isn't bundled with this installation.\n");
+        conn.close_gracefully();
+        return;
+    }
+    if (request == ApkRequest::Moved) {
+        // Browsers follow a relative Location, and so does the update check of apps up to 0.7.1
+        // (HttpURLConnection, HEAD). The browser then names the file after the new link.
+        DM_LOGI("An older app link from %s: sent on to %s", conn.peer().c_str(), apk_url_path().c_str());
+        send_text(conn, "HTTP/1.1 302 Found\r\nLocation: " + apk_url_path() +
+                            "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
         conn.close_gracefully();
         return;
     }

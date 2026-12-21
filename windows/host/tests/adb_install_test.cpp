@@ -36,3 +36,21 @@ TEST(AdbInstall, DetailNamesNeitherTheDeviceNorThisPcsFolders) {
               "adb: can't read DisplayMaster.apk for (device)");
     EXPECT_EQ(install_failure_detail("Performing Streamed Install\r\n", "R52R30ABCDE"), "no output from adb");
 }
+
+TEST(ApkDownload, TheLinkNamesTheVersion) {
+    EXPECT_EQ(apk_url_path(), "/DisplayMaster-" DM_VERSION ".apk");
+    EXPECT_EQ(classify_apk_request(apk_url_path()), ApkRequest::Current);
+}
+
+TEST(ApkDownload, OlderLinksAreSentOnToTheCurrentOne) {
+    // Apps and QR codes up to 0.7.1, and an app that still holds the link of an earlier version.
+    EXPECT_EQ(classify_apk_request("/DisplayMaster.apk"), ApkRequest::Moved);
+    EXPECT_EQ(classify_apk_request("/DisplayMaster-0.0.1.apk"), ApkRequest::Moved);
+    EXPECT_EQ(classify_apk_request("/DisplayMaster-0.0.1-test1.apk"), ApkRequest::Moved);
+}
+
+TEST(ApkDownload, AnythingElseIsUnknown) {
+    for (const char* path : {"/", "", "/favicon.ico", "/DisplayMaster-.apk", "/DisplayMaster.apk?x=1",
+                             "/displaymaster.apk", "/DisplayMaster-0.7.1.apk/x", "/x/DisplayMaster-0.7.1.apk"})
+        EXPECT_EQ(classify_apk_request(path), ApkRequest::Unknown) << path;
+}

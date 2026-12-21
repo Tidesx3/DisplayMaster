@@ -13,4 +13,12 @@ class AppUpdaterTest {
         assertEquals(0, compareVersions("0.8", "0.8.0"))
         assertTrue(compareVersions("0.7.4", "") > 0)
     }
+
+    @Test fun theUpdateLinkNamesTheVersion() {
+        assertEquals("http://192.168.0.101:47800/DisplayMaster-0.7.2.apk", updateUrl("192.168.0.101", 47800, "0.7.2"))
+        assertEquals("http://[fe80::1]:47800/DisplayMaster-0.7.2-test4.apk", updateUrl("fe80::1", 47800, "0.7.2-test4"))
+        // Not a version: the old link, which the PC sends on to its own version.
+        assertEquals("http://10.0.0.2:47800/DisplayMaster.apk", updateUrl("10.0.0.2", 47800, "0.7/../x?y"))
+        assertEquals("http://10.0.0.2:47800/DisplayMaster.apk", updateUrl("10.0.0.2", 47800, ""))
+    }
 }
