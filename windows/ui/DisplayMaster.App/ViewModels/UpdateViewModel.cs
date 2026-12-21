@@ -49,7 +49,7 @@ public sealed partial class UpdateViewModel : ObservableObject
                 return;
             }
             Show(update);
-            CheckResult = Loc.F("Update_Found", update.Version.ToString(3));
+            CheckResult = Loc.F("Update_Found", update.Version);
         }
         catch (Exception e)
         {
@@ -69,7 +69,7 @@ public sealed partial class UpdateViewModel : ObservableObject
     private void Show(UpdateInfo update)
     {
         _update = update;
-        Message = Loc.F("Update_Available", update.Version.ToString(3), UpdateService.CurrentVersion.ToString(3));
+        Message = Loc.F("Update_Available", update.Version, UpdateService.CurrentVersion);
         OnPropertyChanged(nameof(NotesUrl));
         IsAvailable = true;
     }

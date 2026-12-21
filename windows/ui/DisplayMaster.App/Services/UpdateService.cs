@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 
 namespace DisplayMaster.Services;
 
-public sealed record UpdateInfo(Version Version, string SetupUrl, string SetupName, string Sha256, string NotesUrl);
+public sealed record UpdateInfo(ProductVersion Version, string SetupUrl, string SetupName, string Sha256, string NotesUrl);
 
 /// <summary>
 /// Updates come from the GitHub releases of <see cref="Repository"/>: the newest release's
@@ -22,9 +22,9 @@ public static class UpdateService
     private static readonly HttpClient Http = CreateClient();
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
 
-    public static Version CurrentVersion { get; } = ParseVersion(
+    public static ProductVersion CurrentVersion { get; } = ProductVersion.Parse(
         Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion)
-        ?? new Version(0, 0, 0);
+        ?? new ProductVersion(0, 0, 0);
 
     private static HttpClient CreateClient()
     {
@@ -33,14 +33,6 @@ public static class UpdateService
         client.DefaultRequestHeaders.UserAgent.ParseAdd($"DisplayMaster/{Assembly.GetExecutingAssembly().GetName().Version}");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return client;
-    }
-
-    /// <summary>"v1.2.3", "1.2.3+abc" -> 1.2.3; null if it isn't a version.</summary>
-    public static Version? ParseVersion(string? text)
-    {
-        if (string.IsNullOrWhiteSpace(text)) return null;
-        var core = text.Trim().TrimStart('v', 'V').Split('+', '-')[0];
-        return Version.TryParse(core, out var v) ? new Version(v.Major, v.Minor, Math.Max(0, v.Build)) : null;
     }
 
     /// <summary>The newest release if it is newer than this app, otherwise null. Never throws.</summary>
@@ -64,8 +56,8 @@ public static class UpdateService
             var release = await Http.GetFromJsonAsync<Release>(
                 $"https://api.github.com/repos/{Repository}/releases/latest", Json, ct);
             if (release is null || release.Draft || release.Prerelease) return null;
-            var version = ParseVersion(release.TagName);
-            if (version is null || version <= CurrentVersion) return null;
+            var version = ProductVersion.Parse(release.TagName);
+            if (version is null || version.Test is not null || version.CompareTo(CurrentVersion) <= 0) return null;
             var setup = release.Assets?.FirstOrDefault(a =>
                 a.Name.StartsWith("DisplayMaster-Setup-", StringComparison.OrdinalIgnoreCase) &&
                 a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));

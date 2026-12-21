@@ -13,13 +13,15 @@ android {
         applicationId = "com.displaymaster.client"
         minSdk = 24
         targetSdk = 36
-        // Release version from tools\package.ps1 (-PdmVersion=x.y.z), shared with the PC app:
+        // Version from tools\package.ps1 (-PdmVersion=x.y.z or x.y.z-testN), shared with the PC app:
         // the engine reinstalls the app over USB when the device has a different version.
         val dmVersion = (project.findProperty("dmVersion") as String?) ?: "0.1.0"
-        val (major, minor, patch) = dmVersion.split(".").map { it.toInt() }
-        // Android only installs over an app with a lower or equal number. Up to 0.7.0 and in the test
-        // builds after it the number was 100 times smaller. Same formula: app_build() in version.h.
-        versionCode = major * 1_000_000 + minor * 10_000 + patch * 100
+        val (major, minor, patch, test) = Regex("""(\d+)\.(\d+)\.(\d+)(?:-test(\d+))?""").matchEntire(dmVersion)
+            ?.destructured ?: error("dmVersion must look like 0.7.2 or 0.7.2-test1, not $dmVersion")
+        // Android only installs over an app with a lower or equal number: 0.7.1 is 70100, 0.7.2-test1 is
+        // 70101, 0.7.2 is 70200. Up to 0.7.0 it was 100 times smaller. Same formula: app_build() in version.h.
+        versionCode = major.toInt() * 1_000_000 + minor.toInt() * 10_000 + patch.toInt() * 100 +
+            if (test.isEmpty()) 0 else test.toInt() - 100
         versionName = dmVersion
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild {

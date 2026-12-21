@@ -23,12 +23,17 @@ import kotlinx.coroutines.withContext
  */
 data class AppUpdate(val version: String, val checking: Boolean = false, val problem: String? = null)
 
-/** Below 0: [a] is older than [b]. Numbers, not text: 0.7.10 is newer than 0.7.9. */
+/**
+ * Below 0: [a] is older than [b]. Numbers, not text: 0.7.10 is newer than 0.7.9. Test builds come
+ * before the release they lead up to: 0.7.1, 0.7.2-test1, 0.7.2-test2, 0.7.2.
+ */
 fun compareVersions(a: String, b: String): Int {
-    fun parts(s: String) = s.split('.').map { it.toIntOrNull() ?: 0 }
-    val x = parts(a)
-    val y = parts(b)
-    return (0 until maxOf(x.size, y.size)).map { (x.getOrElse(it) { 0 }).compareTo(y.getOrElse(it) { 0 }) }.firstOrNull { it != 0 } ?: 0
+    fun parts(s: String): List<Int> {
+        val numbers = s.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+        val test = s.substringAfter("-test", "").toIntOrNull() ?: Int.MAX_VALUE
+        return List(3) { numbers.getOrElse(it) { 0 } } + test
+    }
+    return parts(a).zip(parts(b), Int::compareTo).firstOrNull { it != 0 } ?: 0
 }
 
 /**
